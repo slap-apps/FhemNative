@@ -1,16 +1,28 @@
 <script setup lang="ts">
+	import { writeSharedConfig } from '@org/fhem';
+
 	const { locale } = useI18n();
 	const palette = usePalette();
 	const colorMode = useColorMode();
-	const { informedVersion } = useSettings();
+	const { informedVersion, grid, sharedConfig } = useSettings();
 	const { version } = useRuntimeConfig().public;
 
 	// the connection runs as long as the app does
-	useFhem();
-	// a Button Menu in a room switches the room on screen; it names the room as the old app stored it (by name)
+	const { client } = useFhem();
 	const { rooms, currentUID } = useRooms();
+	// the room editor (@org/rooms) edits these rooms; when done they are stored here and, with a shared config, in FHEM
+	provideEditor({
+		rooms,
+		grid,
+		save(edited) {
+			rooms.value = edited;
+			writeSharedConfig(client, sharedConfig.value, { versionCode: version, rooms: edited });
+		},
+	});
+	// a Button Menu in a room switches the room on screen; it names the room as the old app stored it (by name)
+	const editor = useEditor();
 	provideRoomNavigation((target) => {
-		const room = rooms.value.find((r) => r.UID === target || r.name === target);
+		const room = editor.rooms.value.find((r) => r.UID === target || r.name === target);
 		if (room) currentUID.value = room.UID;
 	});
 

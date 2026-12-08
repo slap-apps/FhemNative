@@ -41,6 +41,8 @@ export const useFhem = createSharedComposable(() => {
 
 	// shared config: the rooms from FHEM replace the local ones, now and on every change of the reading
 	function applySharedConfig(device: FhemDevice | null) {
+		// while editing, the editor's draft wins: it is written back when editing ends
+		if (useEditor().editing.value) return;
 		const { reading } = settings.sharedConfig.value;
 		const value = device?.readings[reading]?.Value;
 		if (value === undefined) return;

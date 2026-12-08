@@ -41,7 +41,7 @@
 				ref="scroller" class="flex size-full snap-mandatory overscroll-contain [scrollbar-width:none]"
 				:class="vertical ? 'snap-y flex-col overflow-y-auto' : 'snap-x overflow-x-auto'" @scroll.passive="onScroll">
 				<div v-for="container in pages" :key="container.containerUID" class="size-full flex-none snap-start snap-always" :style="{ background: i.backgroundColor || undefined }">
-					<RoomCanvas :components="container.components"/>
+					<RoomCanvas :components="container.components" :container="container.containerUID"/>
 				</div>
 			</div>
 			<div

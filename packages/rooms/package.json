@@ -9,7 +9,9 @@
 		"@iconify-json/ion": "catalog:icons",
 		"@iconify-json/mdi": "catalog:icons",
 		"@org/fhem": "workspace:*",
-		"@org/ui": "workspace:*"
+		"@org/ui": "workspace:*",
+		"barcode-detector": "catalog:qr",
+		"uqr": "catalog:qr"
 	},
 	"peerDependencies": {
 		"nuxt": "^4.0.0"

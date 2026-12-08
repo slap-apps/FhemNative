@@ -22,7 +22,7 @@
 	<div class="flex size-full flex-col bg-elevated" :style="box">
 		<p v-if="i.showHeader" class="h-10 flex-none truncate rounded-t-[inherit] px-4 text-xs leading-10 text-muted" :style="header">{{ i.headline }}</p>
 		<div class="relative min-h-0 flex-1" :class="i.showHeader ? 'rounded-b-[inherit]' : 'rounded-[inherit]'" :style="{ background: i.backgroundColor || undefined }">
-			<RoomCanvas :components="containers?.[0]?.components ?? []"/>
+			<RoomCanvas :components="containers?.[0]?.components ?? []" :container="containers?.[0]?.containerUID ?? uid"/>
 		</div>
 	</div>
 </template>

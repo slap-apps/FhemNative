@@ -288,10 +288,30 @@ Decided (2026-12-08), reviewed in `design/preview.html` (plain HTML, open in a b
      thermostat's tube look and wave animation became the dial; Input's old command favourites aren't migrated.
 5. **Editor**: component creator, settings forms (driven by the existing `_settings` definitions), move/resize/snap,
    multi-select, context menu, group/ungroup, z-order, undo/redo, copy/paste, hotkeys, room CRUD.
+   *Done*, in `@org/rooms` so the website demo edits too:
+   - `useEditor()` holds a draft of the host's rooms (`provideEditor({ rooms, grid, save })`); undo/redo are JSON
+     snapshots, cancel drops the draft, done calls `save` once. The app stores the rooms and, with a shared config,
+     writes them to FHEM (`writeSharedConfig`); incoming shared config is ignored while editing. The demo keeps them
+     until reload.
+   - Edit mode: tap selects (Ctrl/Cmd/Shift adds), drag moves the selection, the corner handle resizes, all in grid
+     steps (gridSize/10 %, as before). A container's own controls (tabs, popup button) work once it is selected;
+     a group moves as one. A tap on a container's empty inside targets it for new and pasted components.
+   - Toolbar (`EditorToolbar`), right-click menu (`EditorContextMenu`) and shortcuts (Ctrl/Cmd Z/Y/A/C/V/D/G,
+     Delete, Escape, arrows).
+   - Sheets: component catalogue and settings form (old categories, labels and info texts ported to
+     `components.*.json`; colours any CSS colour or '' for the theme; Image local upload as the old
+     `url(data:…)`), room sheet (name, icon, group in the old `groupRooms [{ID,name}]` format, delete), details
+     with QR code and file export, import from file, QR picture or camera. QR and file hold the old
+     `{type: 'Components', versionCode, data}` export, so codes work both ways with the old app.
+   - New dependencies (catalog `qr`): `uqr` (drawing) and `barcode-detector` (scanning where the browser has no
+     `BarcodeDetector`). Its fallback loads ZXing wasm from jsdelivr at scan time, so camera scanning needs internet
+     on Safari/Firefox.
+   - Known differences: new components start at their minimum size top left, as before; one level of room groups;
+     imported Html/IFrame components render unsanitised, as before.
 6. **Sandbox/demo mode** on the demo backend. *Started*: `@org/rooms` `utils/demo.ts` has demo devices (lamps,
    dimmer, RGB, thermostat, AV, fan, timer, sensor, a 4-day Proplanta forecast) and two demo rooms using nearly every
-   component; the website's `/demo` runs them against `createDemoSocket` in the browser. Still to do: the app's own
-   demo mode and the playground (editing) once the editor exists.
+   component; the website's `/demo` runs them against `createDemoSocket` in the browser. The editor works in `/demo`.
+   Still to do: the app's own demo mode.
 7. **Accounts + subscriptions**: Supabase dev project, `infra/` + `tools/sb.sh`, auth, `subscriptions` table,
    the three Stripe functions, `useEntitlement`, account page (subscribe, manage, sign out). Stripe test mode on dev.
    The first paid feature comes after launch, once chosen.

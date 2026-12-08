@@ -18,8 +18,9 @@ export default defineNuxtConfig({
 	},
 	i18n: {
 		locales: [
-			{ code: 'de', file: 'de.json' },
-			{ code: 'en', file: 'en.json' },
+			// editor texts in their own files: components.* (component catalogue and settings), manage.* (rooms, sharing)
+			{ code: 'de', files: ['de.json', 'components.de.json', 'manage.de.json'] },
+			{ code: 'en', files: ['en.json', 'components.en.json', 'manage.en.json'] },
 		],
 	},
 });

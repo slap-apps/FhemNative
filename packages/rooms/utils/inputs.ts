@@ -10,6 +10,14 @@ export function resolveInputs(component: FhemComponentSettings): Record<string, 
 	return settings ? { ...defaultInputs(settings), ...component.inputs } : { ...component.inputs };
 }
 
+/** The inputs to store: only what differs from the definition's defaults (the old getCompressedFhemComponentConfig). */
+export function compressInputs(name: string, inputs: Record<string, unknown>): Record<string, unknown> {
+	const settings = definitions[name];
+	if (!settings) return { ...inputs };
+	const defaults = defaultInputs(settings);
+	return Object.fromEntries(Object.entries(inputs).filter(([key, value]) => key in defaults && JSON.stringify(value) !== JSON.stringify(defaults[key])));
+}
+
 /**
  * The old radius inputs (borderRadius, or the four corners with customBorder) as CSS border-radius. Their default 5
  * stands for the design's 26px: rooms store only values that differ, so 5 almost always means "not set".

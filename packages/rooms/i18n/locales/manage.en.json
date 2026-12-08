@@ -1,0 +1,44 @@
+{
+	"manage": {
+		"room": {
+			"new": "New room",
+			"edit": "Edit room",
+			"name": "Room name",
+			"namePlaceholder": "Living room",
+			"icon": "Room icon",
+			"group": "In group",
+			"noGroup": "No group",
+			"groupHint": "Listed under the group's room in the room list",
+			"create": "Create room",
+			"save": "Save room",
+			"delete": "Delete room",
+			"confirmDelete": "Delete for good",
+			"deleteHint": "The room and its components go. Undo brings them back while editing.",
+			"cancel": "Cancel"
+		},
+		"details": {
+			"title": "Component details",
+			"subtitle": "No components | One component | {n} components",
+			"qr": "QR code",
+			"qrHint": "Scan the QR code with FhemNative on another device to import the components there.",
+			"qrTooLarge": "Too much for one QR code: export as a file instead.",
+			"export": "Export as file",
+			"close": "Close"
+		},
+		"import": {
+			"title": "Import components",
+			"subtitle": "From an export file or a component's QR code",
+			"file": "From file",
+			"fileHint": "An export file or a picture of a QR code",
+			"scan": "Scan QR code",
+			"scanHint": "Hold the QR code in front of the camera",
+			"stop": "Stop",
+			"close": "Close",
+			"invalid": "Not a FhemNative export",
+			"wrongType": "This is a room export: import rooms in the settings",
+			"noQr": "No QR code found",
+			"noCamera": "No access to the camera",
+			"done": "No components imported | One component imported | {n} components imported"
+		}
+	}
+}

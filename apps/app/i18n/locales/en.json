@@ -15,13 +15,16 @@
 			"title": "No rooms yet",
 			"text": "Import the export file from the old app or load the rooms from a FHEM reading (shared configuration).",
 			"action": "Go to settings"
-		}
+		},
+		"edit": "Edit rooms"
 	},
 	"rooms": {
 		"title": "Rooms",
 		"subtitle": "No rooms | One room | {n} rooms",
 		"open": "Open rooms",
-		"components": "No components | One component | {n} components"
+		"components": "No components | One component | {n} components",
+		"edit": "Edit {name}",
+		"new": "New room"
 	},
 	"settings": {
 		"title": "Settings",

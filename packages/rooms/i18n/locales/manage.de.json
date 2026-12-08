@@ -1,0 +1,44 @@
+{
+	"manage": {
+		"room": {
+			"new": "Neuer Raum",
+			"edit": "Raum bearbeiten",
+			"name": "Raumname",
+			"namePlaceholder": "Wohnzimmer",
+			"icon": "Raum-Icon",
+			"group": "In Gruppe",
+			"noGroup": "Keine Gruppe",
+			"groupHint": "In der Raumliste unter dem Raum der Gruppe",
+			"create": "Raum erstellen",
+			"save": "Raum speichern",
+			"delete": "Raum löschen",
+			"confirmDelete": "Endgültig löschen",
+			"deleteHint": "Der Raum und seine Komponenten werden entfernt. Rückgängig holt sie während des Bearbeitens zurück.",
+			"cancel": "Abbrechen"
+		},
+		"details": {
+			"title": "Komponenten-Details",
+			"subtitle": "Keine Komponenten | Eine Komponente | {n} Komponenten",
+			"qr": "QR-Code",
+			"qrHint": "Scanne den QR-Code mit FhemNative auf einem anderen Gerät, um die Komponenten dort zu importieren.",
+			"qrTooLarge": "Zu viel für einen QR-Code: exportiere stattdessen als Datei.",
+			"export": "Als Datei exportieren",
+			"close": "Schließen"
+		},
+		"import": {
+			"title": "Komponenten importieren",
+			"subtitle": "Aus einer Export-Datei oder dem QR-Code einer Komponente",
+			"file": "Aus Datei",
+			"fileHint": "Eine Export-Datei oder ein Bild eines QR-Codes",
+			"scan": "QR-Code scannen",
+			"scanHint": "Halte den QR-Code vor die Kamera",
+			"stop": "Stopp",
+			"close": "Schließen",
+			"invalid": "Kein FhemNative-Export",
+			"wrongType": "Das ist ein Raum-Export: Räume importierst du in den Einstellungen",
+			"noQr": "Kein QR-Code gefunden",
+			"noCamera": "Kein Zugriff auf die Kamera",
+			"done": "Keine Komponenten importiert | Eine Komponente importiert | {n} Komponenten importiert"
+		}
+	}
+}

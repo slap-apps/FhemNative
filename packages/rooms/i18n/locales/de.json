@@ -16,5 +16,29 @@
 		"hue": "Farbton",
 		"lightness": "Helligkeit",
 		"favorite": "Als Favorit merken"
+	},
+	"editor": {
+		"cancel": "Änderungen verwerfen",
+		"undo": "Rückgängig",
+		"redo": "Wiederholen",
+		"add": "Komponente hinzufügen",
+		"done": "Fertig",
+		"more": "Weitere Aktionen",
+		"selection": "Keine Auswahl | 1 Komponente ausgewählt | {n} Komponenten ausgewählt",
+		"resize": "Größe ändern",
+		"settings": "Einstellungen",
+		"details": "Details und QR-Code",
+		"copy": "Kopieren",
+		"paste": "Einfügen",
+		"duplicate": "Duplizieren",
+		"delete": "Löschen",
+		"front": "Nach vorne",
+		"back": "Nach hinten",
+		"group": "Gruppieren",
+		"ungroup": "Gruppierung aufheben",
+		"import": "Importieren",
+		"selectAll": "Alle auswählen",
+		"editRoom": "Raum bearbeiten",
+		"newRoom": "Neuer Raum"
 	}
 }

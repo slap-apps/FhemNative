@@ -16,5 +16,29 @@
 		"hue": "Hue",
 		"lightness": "Lightness",
 		"favorite": "Keep as favourite"
+	},
+	"editor": {
+		"cancel": "Discard changes",
+		"undo": "Undo",
+		"redo": "Redo",
+		"add": "Add component",
+		"done": "Done",
+		"more": "More actions",
+		"selection": "Nothing selected | 1 component selected | {n} components selected",
+		"resize": "Resize",
+		"settings": "Settings",
+		"details": "Details and QR code",
+		"copy": "Copy",
+		"paste": "Paste",
+		"duplicate": "Duplicate",
+		"delete": "Delete",
+		"front": "Bring to front",
+		"back": "Send to back",
+		"group": "Group",
+		"ungroup": "Ungroup",
+		"import": "Import",
+		"selectAll": "Select all",
+		"editRoom": "Edit room",
+		"newRoom": "New room"
 	}
 }

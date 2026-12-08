@@ -33,7 +33,7 @@
 	<UModal v-model:open="open" :title="i.headline || 'Popup'" :ui="{ content: 'w-fit max-w-none divide-none rounded-[26px] bg-elevated ring-0', body: 'p-0 sm:p-0' }">
 		<template #body>
 			<div class="relative overflow-y-auto" :style="area">
-				<RoomCanvas :components="containers?.[0]?.components ?? []"/>
+				<RoomCanvas :components="containers?.[0]?.components ?? []" :container="containers?.[0]?.containerUID ?? uid"/>
 			</div>
 		</template>
 	</UModal>

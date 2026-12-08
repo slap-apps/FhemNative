@@ -41,7 +41,7 @@
 				<h2 v-if="i.headline" class="text-[22px] font-medium tracking-tight break-words">{{ i.headline }}</h2>
 			</div>
 			<div class="relative mx-auto overflow-y-auto" :style="area">
-				<RoomCanvas :components="containers?.[0]?.components ?? []"/>
+				<RoomCanvas :components="containers?.[0]?.components ?? []" :container="containers?.[0]?.containerUID ?? uid"/>
 			</div>
 		</template>
 	</UDrawer>

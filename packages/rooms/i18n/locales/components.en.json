@@ -1,0 +1,2050 @@
+{
+	"components": {
+		"GENERAL": {
+			"SETTINGS": {
+				"data": "Settings",
+				"bool": "Switches",
+				"icon": "Icons",
+				"style": "Styles",
+				"arr_data": "Choices",
+				"arr_icon": "Multi icons",
+				"arr_style": "Multi styles",
+				"arr_style_grad": "Gradients"
+			},
+			"TYPES": {
+				"fhem": "FHEM",
+				"style": "Style",
+				"container": "Container"
+			}
+		},
+		"categories": {
+			"OBJECTS": "Objects",
+			"BUTTONS": "Buttons and switches",
+			"PICKER": "Pickers & inputs",
+			"SLIDER": "Sliders",
+			"CHARTS": "Charts",
+			"GRAPHICS": "Graphics",
+			"CONTAINERS": "Containers"
+		},
+		"form": {
+			"new": "New component",
+			"edit": "Edit component",
+			"save": "Save component",
+			"add": "Add",
+			"back": "Back",
+			"cancel": "Cancel",
+			"search": "Search components",
+			"themeColor": "Theme colour",
+			"addEntry": "Add entry",
+			"removeEntry": "Remove entry",
+			"colorValue": "Colour (#hex or rgba)",
+			"uploadImage": "Choose an image from the device",
+			"removeImage": "Remove image",
+			"imageTooLarge": "The image is larger than 1 MB and bloats the configuration a lot.",
+			"notFound": "This component no longer exists.",
+			"preview": "Preview"
+		},
+		"Box": {
+			"NAME": "Box",
+			"INFO": "A simple Box, to structure components in rooms.",
+			"INPUTS": {
+				"data": {
+					"headline": {
+						"name": "Headline",
+						"info": "Header label"
+					},
+					"borderRadius": {
+						"name": "Border radius",
+						"info": "Border radius of the box"
+					},
+					"borderRadiusTopLeft": {
+						"name": "Border radius top left",
+						"info": "Border radius of the box top left"
+					},
+					"borderRadiusTopRight": {
+						"name": "Border radius top right",
+						"info": "Border radius of the box top right"
+					},
+					"borderRadiusBottomLeft": {
+						"name": "Border radius bottom left",
+						"info": "Border radius of the box bottom left"
+					},
+					"borderRadiusBottomRight": {
+						"name": "Border radius bottom right",
+						"info": "Border radius of the box bottom right"
+					},
+					"notchDefinition": {
+						"name": "Notch definition",
+						"info": "Details available here: https://css-tricks.com/notched-boxes/"
+					}
+				},
+				"arr_data": {
+					"headerStyle": {
+						"name": "Header text style",
+						"info": "Style of the header text"
+					},
+					"headerPosition": {
+						"name": "Header text position",
+						"info": "Position of the header text"
+					}
+				},
+				"bool": {
+					"showHeader": {
+						"name": "Show header",
+						"info": "Show/hide box header"
+					},
+					"showShadow": {
+						"name": "Show shadow",
+						"info": "Show/hide box shadow"
+					},
+					"customBorder": {
+						"name": "Custom border radius",
+						"info": "Custom border radius for each corner"
+					},
+					"customNotch": {
+						"name": "Custom notch",
+						"info": "Custom notch for each corner"
+					},
+					"gradientBackground": {
+						"name": "Use gradient",
+						"info": "Use a gradient as the background colour of the box"
+					}
+				},
+				"style": {
+					"headerColor": {
+						"name": "Header color",
+						"info": "Header background color"
+					},
+					"backgroundColor": {
+						"name": "Background color",
+						"info": "Content background color"
+					}
+				},
+				"arr_style_grad": {
+					"gradientBackgroundColor": {
+						"name": "Background gradient",
+						"info": "Gradient of the box background colour"
+					}
+				}
+			}
+		},
+		"BoxContainer": {
+			"NAME": "Box Container",
+			"INFO": "A box that holds components, to structure rooms.",
+			"INPUTS": {
+				"data": {
+					"headline": {
+						"name": "Headline",
+						"info": "Header label"
+					},
+					"borderRadius": {
+						"name": "Border radius",
+						"info": "Border radius of the box"
+					},
+					"borderRadiusTopLeft": {
+						"name": "Border radius top left",
+						"info": "Border radius of the box top left"
+					},
+					"borderRadiusTopRight": {
+						"name": "Border radius top right",
+						"info": "Border radius of the box top right"
+					},
+					"borderRadiusBottomLeft": {
+						"name": "Border radius bottom left",
+						"info": "Border radius of the box bottom left"
+					},
+					"borderRadiusBottomRight": {
+						"name": "Border radius bottom right",
+						"info": "Border radius of the box bottom right"
+					},
+					"notchDefinition": {
+						"name": "Notch definition",
+						"info": "Details available here: https://css-tricks.com/notched-boxes/"
+					}
+				},
+				"arr_data": {
+					"headerStyle": {
+						"name": "Header text style",
+						"info": "Style of the header text"
+					},
+					"headerPosition": {
+						"name": "Header text position",
+						"info": "Position of the header text"
+					}
+				},
+				"bool": {
+					"showHeader": {
+						"name": "Show header",
+						"info": "Show/hide box header"
+					},
+					"showShadow": {
+						"name": "Show shadow",
+						"info": "Show/hide box shadow"
+					},
+					"customBorder": {
+						"name": "Custom border radius",
+						"info": "Custom border radius for each corner"
+					},
+					"customNotch": {
+						"name": "Custom notch",
+						"info": "Custom notch for each corner"
+					}
+				},
+				"style": {
+					"headerColor": {
+						"name": "Header color",
+						"info": "Header background color"
+					},
+					"backgroundColor": {
+						"name": "Background color",
+						"info": "Content background color"
+					}
+				}
+			}
+		},
+		"Button": {
+			"NAME": "Button",
+			"INFO": "A simple Button to toggle 2 different states in FHEM, or directly send a command to FHEM.",
+			"INPUTS": {
+				"data": {
+					"device": {
+						"name": "Device name",
+						"info": "Name of the Fhem device"
+					},
+					"reading": {
+						"name": "Reading name",
+						"info": "Name of the Fhem Device Reading"
+					},
+					"setReading": {
+						"name": "Set Reading",
+						"info": "Name of the set command (if needed)"
+					},
+					"getOn": {
+						"name": "Get on",
+						"info": "State of the reading in ON state"
+					},
+					"getOff": {
+						"name": "Get off",
+						"info": "State of the reading in OFF state"
+					},
+					"setOn": {
+						"name": "Set on",
+						"info": "ON value that should be sended"
+					},
+					"setOff": {
+						"name": "Set off",
+						"info": "OFF value that should be sended"
+					},
+					"label": {
+						"name": "Label",
+						"info": "Label to display in the button (default: Fhem device name)"
+					},
+					"iconSize": {
+						"name": "Icon size",
+						"info": "Size of the icon in the button"
+					},
+					"borderRadius": {
+						"name": "Border radius",
+						"info": "Border Radius of the button"
+					},
+					"borderRadiusTopLeft": {
+						"name": "Border radius top left",
+						"info": "Border radius of the button top left"
+					},
+					"borderRadiusTopRight": {
+						"name": "Border radius top right",
+						"info": "Border radius of the button top right"
+					},
+					"borderRadiusBottomLeft": {
+						"name": "Border radius bottom left",
+						"info": "Border radius of the button bottom left"
+					},
+					"borderRadiusBottomRight": {
+						"name": "Border radius bottom right",
+						"info": "Border radius of the button bottom right"
+					},
+					"sendCommand": {
+						"name": "Send command",
+						"info": "A single command that should be send to Fhem"
+					}
+				},
+				"bool": {
+					"iconOnly": {
+						"name": "Show icon only",
+						"info": "Enable/disable to display icon only"
+					},
+					"customBorder": {
+						"name": "Custom border radius",
+						"info": "Custom border radius for each corner"
+					}
+				},
+				"icon": {
+					"iconOn": {
+						"name": "Icon on",
+						"info": "Desired Icon for ON state"
+					},
+					"iconOff": {
+						"name": "Icon off",
+						"info": "Desired Icon for OFF state"
+					}
+				},
+				"style": {
+					"iconColorOn": {
+						"name": "Icon color on",
+						"info": "Icon color for ON state"
+					},
+					"iconColorOff": {
+						"name": "Icon color off",
+						"info": "Icon color for OFF state"
+					},
+					"buttonColor": {
+						"name": "Background color",
+						"info": "Button background color"
+					},
+					"labelColor": {
+						"name": "Label color",
+						"info": "Color of the label"
+					}
+				}
+			}
+		},
+		"ButtonMenu": {
+			"NAME": "Button Menu",
+			"INFO": "A simple Button to switch rooms.",
+			"INPUTS": {
+				"data": {
+					"room": {
+						"name": "Room",
+						"info": "Room to switch to (Roomname)"
+					},
+					"label": {
+						"name": "Label",
+						"info": "Label to display in the button (default: Fhem device name)"
+					},
+					"iconSize": {
+						"name": "Icon size",
+						"info": "Size of the icon in the button"
+					},
+					"borderRadius": {
+						"name": "Border radius",
+						"info": "Border Radius of the button"
+					},
+					"borderRadiusTopLeft": {
+						"name": "Border radius top left",
+						"info": "Border radius of the button top left"
+					},
+					"borderRadiusTopRight": {
+						"name": "Border radius top right",
+						"info": "Border radius of the button top right"
+					},
+					"borderRadiusBottomLeft": {
+						"name": "Border radius bottom left",
+						"info": "Border radius of the button bottom left"
+					},
+					"borderRadiusBottomRight": {
+						"name": "Border radius bottom right",
+						"info": "Border radius of the button bottom right"
+					},
+					"sendCommand": {
+						"name": "Send command",
+						"info": "A single command that should be send to Fhem"
+					}
+				},
+				"bool": {
+					"iconOnly": {
+						"name": "Show icon only",
+						"info": "Enable/disable to display icon only"
+					},
+					"customBorder": {
+						"name": "Custom border radius",
+						"info": "Custom border radius for each corner"
+					}
+				},
+				"icon": {
+					"icon": {
+						"name": "Icon",
+						"info": "Icon in the button"
+					}
+				},
+				"style": {
+					"iconColor": {
+						"name": "Icon colour",
+						"info": "Colour of the icon"
+					},
+					"buttonColor": {
+						"name": "Background color",
+						"info": "Button background color"
+					},
+					"labelColor": {
+						"name": "Label color",
+						"info": "Color of the label"
+					}
+				}
+			}
+		},
+		"ButtonMultistate": {
+			"NAME": "Button Multistate",
+			"INFO": "A Button to switch between different states in FHEM.",
+			"INPUTS": {
+				"data": {
+					"device": {
+						"name": "Device name",
+						"info": "Name of the Fhem device"
+					},
+					"reading": {
+						"name": "Reading name",
+						"info": "Name of the Fhem Device Reading"
+					},
+					"setReading": {
+						"name": "Set Reading",
+						"info": "Name of the set command (if needed)"
+					},
+					"getOn": {
+						"name": "Get on",
+						"info": "List of get values to rotate"
+					},
+					"setOn": {
+						"name": "Set on",
+						"info": "List of set values to rotate"
+					},
+					"label": {
+						"name": "Label",
+						"info": "Label to display in the button (default: Fhem device name)"
+					},
+					"iconSize": {
+						"name": "Icon size",
+						"info": "Size of the icon in the button"
+					},
+					"borderRadius": {
+						"name": "Border radius",
+						"info": "Border Radius of the button"
+					},
+					"borderRadiusTopLeft": {
+						"name": "Border radius top left",
+						"info": "Border radius of the button top left"
+					},
+					"borderRadiusTopRight": {
+						"name": "Border radius top right",
+						"info": "Border radius of the button top right"
+					},
+					"borderRadiusBottomLeft": {
+						"name": "Border radius bottom left",
+						"info": "Border radius of the button bottom left"
+					},
+					"borderRadiusBottomRight": {
+						"name": "Border radius bottom right",
+						"info": "Border radius of the button bottom right"
+					},
+					"sendCommand": {
+						"name": "Send command",
+						"info": "A single command that should be send to Fhem"
+					}
+				},
+				"bool": {
+					"iconOnly": {
+						"name": "Show icon only",
+						"info": "Enable/disable to display icon only"
+					},
+					"customBorder": {
+						"name": "Custom border radius",
+						"info": "Custom border radius for each corner"
+					}
+				},
+				"arr_icon": {
+					"icons": {
+						"name": "Icons",
+						"info": "List of icons to rotate"
+					}
+				},
+				"arr_style": {
+					"labelColors": {
+						"name": "Label colors",
+						"info": "Colors of the label to rotate"
+					},
+					"buttonColors": {
+						"name": "Background colors",
+						"info": "Button background colors to rotate"
+					},
+					"iconColors": {
+						"name": "Icon colors",
+						"info": "Icon color to rotate"
+					}
+				}
+			}
+		},
+		"CircleMenu": {
+			"NAME": "Circle Menu",
+			"INFO": "A menu, that can hold up to six values and expands in a desired direction.",
+			"INPUTS": {
+				"data": {
+					"device": {
+						"name": "Device name",
+						"info": "Name of the Fhem device"
+					},
+					"reading": {
+						"name": "Reading name",
+						"info": "Name of the Fhem Device Reading"
+					},
+					"setReading": {
+						"name": "Set Reading",
+						"info": "Name of the set command (if needed)"
+					},
+					"values": {
+						"name": "Reading values",
+						"info": "Comma separated list of reading values for the circle menu"
+					},
+					"borderRadius": {
+						"name": "Border radius",
+						"info": "Border Radius of the button"
+					},
+					"borderRadiusTopLeft": {
+						"name": "Border radius top left",
+						"info": "Border radius of the button top left"
+					},
+					"borderRadiusTopRight": {
+						"name": "Border radius top right",
+						"info": "Border radius of the button top right"
+					},
+					"borderRadiusBottomLeft": {
+						"name": "Border radius bottom left",
+						"info": "Border radius of the button bottom left"
+					},
+					"borderRadiusBottomRight": {
+						"name": "Border radius bottom right",
+						"info": "Border radius of the button bottom right"
+					}
+				},
+				"arr_data": {
+					"expandStyle": {
+						"name": "Expand style",
+						"info": "Direction where the menu should unfold"
+					}
+				},
+				"bool": {
+					"useIcons": {
+						"name": "Icons instead of values",
+						"info": "Use Icons instead of values in multi menu"
+					},
+					"customBorder": {
+						"name": "Custom border radius",
+						"info": "Custom border radius for each corner"
+					}
+				},
+				"icon": {
+					"icon": {
+						"name": "Icon",
+						"info": "Desired icon of the menu"
+					}
+				},
+				"arr_icon": {
+					"icons": {
+						"name": "Icons",
+						"info": "List of icons for multi menu"
+					}
+				},
+				"style": {
+					"iconColorOn": {
+						"name": "Icon color on",
+						"info": "Icon color for ON state"
+					},
+					"iconColorOff": {
+						"name": "Icon color off",
+						"info": "Icon color for OFF state"
+					},
+					"buttonColor": {
+						"name": "Background color",
+						"info": "Button background color"
+					},
+					"labelColor": {
+						"name": "Label color",
+						"info": "Color of the labels in the button"
+					},
+					"activeColor": {
+						"name": "Active color",
+						"info": "Color of the active item"
+					}
+				},
+				"arr_style": {
+					"iconColors": {
+						"name": "Icon colors",
+						"info": "List of icon colors for the multi menu"
+					}
+				}
+			}
+		},
+		"CircleSlider": {
+			"NAME": "Circle Slider",
+			"INFO": "A circular slider, to send numeric values to FHEM.",
+			"INPUTS": {
+				"data": {
+					"device": {
+						"name": "Device name",
+						"info": "Name of the Fhem device"
+					},
+					"reading": {
+						"name": "Reading name",
+						"info": "Name of the Fhem Device Reading"
+					},
+					"setReading": {
+						"name": "Set Reading",
+						"info": "Name of the set command (if needed)"
+					},
+					"threshold": {
+						"name": "Threshold",
+						"info": "Event reduction. Only send every n command to FHEM (in combination with updateOnMove)"
+					},
+					"label": {
+						"name": "Label",
+						"info": "Subline label in the slider"
+					},
+					"labelExtension": {
+						"name": "Label extension",
+						"info": "Ending of the value label (Exp. %)"
+					},
+					"textSize": {
+						"name": "Text size",
+						"info": "Size of the value label in the slider"
+					},
+					"labelTopPos": {
+						"name": "Label position top (px / %)",
+						"info": "Label position from top"
+					},
+					"labelLeftPos": {
+						"name": "Label position left (px / %)",
+						"info": "Label position from left"
+					},
+					"bottomAngle": {
+						"name": "Bottom angle",
+						"info": "Angle of the circle opening on the bottom of the slider"
+					},
+					"arcThickness": {
+						"name": "Arc thickness",
+						"info": "Width of the slider arc"
+					},
+					"thumbRadius": {
+						"name": "Thumb radius",
+						"info": "Radius of the slider thumb"
+					},
+					"thumbBorder": {
+						"name": "Thumb border",
+						"info": "Width of the border of the thumb"
+					},
+					"step": {
+						"name": "Steps",
+						"info": "Steps for the slider to move and set values"
+					},
+					"min": {
+						"name": "Min value",
+						"info": "Min. value of the slider"
+					},
+					"max": {
+						"name": "Max value",
+						"info": "Max. value of the slider"
+					}
+				},
+				"bool": {
+					"updateOnMove": {
+						"name": "Update on move",
+						"info": "Activate/deactivate sending of values continiously on move"
+					},
+					"customLabelPosition": {
+						"name": "Custom label position (px/%)",
+						"info": "Activate/deactivate custom label positioning"
+					}
+				},
+				"style": {
+					"backgroundColor": {
+						"name": "Arc background",
+						"info": "Background color of the slider arc"
+					},
+					"circleBackgroundColor": {
+						"name": "Background color",
+						"info": "Background color of the inner circle"
+					},
+					"thumbColor": {
+						"name": "Thumb color",
+						"info": "Background color of the slider thumb"
+					},
+					"labelColor": {
+						"name": "Label colour",
+						"info": "Colour of the label in the slider"
+					}
+				},
+				"arr_style_grad": {
+					"fillColors": {
+						"name": "Fill colours",
+						"info": "Gradient of the arc"
+					}
+				}
+			}
+		},
+		"Clock": {
+			"NAME": "Clock",
+			"INFO": "A clock, that can be either digital or analog.",
+			"INPUTS": {
+				"data": {
+					"info": {
+						"name": "Clock info",
+						"info": "Information about the component (only for your own orientation)"
+					}
+				},
+				"arr_data": {
+					"style": {
+						"name": "Clock style",
+						"info": "Clock tyle"
+					},
+					"digitalStyle": {
+						"name": "Digital clock type",
+						"info": "Style of the digital clock"
+					},
+					"format": {
+						"name": "Format",
+						"info": "Time format of the clock"
+					}
+				},
+				"bool": {
+					"showTicks": {
+						"name": "Show ticks",
+						"info": "Show/hide hourly ticks"
+					}
+				},
+				"style": {
+					"color": {
+						"name": "Clock color",
+						"info": "Primary color of the clock"
+					},
+					"hourColor": {
+						"name": "Hour color",
+						"info": "Color of the hours display"
+					},
+					"minuteColor": {
+						"name": "Minute color",
+						"info": "Color of the minutes display"
+					},
+					"secondColor": {
+						"name": "Second color",
+						"info": "Color of the seconds display"
+					}
+				}
+			}
+		},
+		"ColorPicker": {
+			"NAME": "Color Picker",
+			"INFO": "A color selection menu, to change colors and brightness in FHEM.",
+			"INPUTS": {
+				"data": {
+					"device": {
+						"name": "Device name",
+						"info": "Name of the Fhem device"
+					},
+					"reading": {
+						"name": "Reading name",
+						"info": "Name of the Fhem Device Reading"
+					},
+					"setReading": {
+						"name": "Set Reading",
+						"info": "Name of the set command (if needed)"
+					},
+					"threshold": {
+						"name": "Threshold",
+						"info": "Event reduction. Only send every n command to FHEM (in combination with updateOnMove)"
+					},
+					"headline": {
+						"name": "Headline",
+						"info": "Headline of the popup"
+					},
+					"popupWidth": {
+						"name": "Popup width",
+						"info": "Breite of the color picker popup"
+					},
+					"popupHeight": {
+						"name": "Popup height",
+						"info": "Höhe of the color picker popup"
+					},
+					"borderRadius": {
+						"name": "Border radius",
+						"info": "Border radius of the color preview"
+					},
+					"borderRadiusTopLeft": {
+						"name": "Border radius top left",
+						"info": "Border radius of the color preview top left"
+					},
+					"borderRadiusTopRight": {
+						"name": "Border radius top right",
+						"info": "Border radius of the color preview top right"
+					},
+					"borderRadiusBottomLeft": {
+						"name": "Border radius bottom left",
+						"info": "Border radius of the color preview bottom left"
+					},
+					"borderRadiusBottomRight": {
+						"name": "Border radius bottom right",
+						"info": "Border radius of the color preview bottom right"
+					}
+				},
+				"arr_data": {
+					"colorInput": {
+						"name": "Color input",
+						"info": "Definition of the color input"
+					},
+					"colorOutput": {
+						"name": "Color output",
+						"info": "Definition of the color output"
+					}
+				},
+				"bool": {
+					"usePopup": {
+						"name": "Colorpicker in popup",
+						"info": "Activate/deactivate to use Colorpicker in Popup"
+					},
+					"showFavMenu": {
+						"name": "Favourites menu",
+						"info": "Show/Hide color favourites menu"
+					},
+					"customBorder": {
+						"name": "Custom border radius",
+						"info": "Custom border radius for each corner"
+					},
+					"updateOnMove": {
+						"name": "Update on move",
+						"info": "Activate/deactivate sending of values continiously on move"
+					}
+				}
+			}
+		},
+		"Grouper": {
+			"NAME": "Grouper",
+			"INFO": "Groups components so they can be moved and resized together.",
+			"INPUTS": {
+				"data": {
+					"info": {
+						"name": "Group info",
+						"info": "Information about the group (only for your own orientation)"
+					}
+				}
+			}
+		},
+		"Html": {
+			"NAME": "Html",
+			"INFO": "A component, that can display HTML texts.",
+			"INPUTS": {
+				"data": {
+					"device": {
+						"name": "Device name",
+						"info": "Name of the Fhem device (if needed)"
+					},
+					"reading": {
+						"name": "Reading name",
+						"info": "Name of the Fhem Device Reading (if needed)"
+					},
+					"rawHtml": {
+						"name": "Raw HTML",
+						"info": "Define HTML text directly"
+					}
+				},
+				"arr_data": {
+					"textAlign": {
+						"name": "Text alignment",
+						"info": "Alignment of the HTML component"
+					},
+					"textStyle": {
+						"name": "Text style",
+						"info": "Text style of the HTML component"
+					}
+				},
+				"style": {
+					"textColor": {
+						"name": "Text colour",
+						"info": "Text colour of the HTML component"
+					}
+				},
+				"bool": {
+					"customTextProperties": {
+						"name": "Extended text options",
+						"info": "Enable/disable extended text options of the HTML component"
+					}
+				}
+			}
+		},
+		"Icon": {
+			"NAME": "Icon",
+			"INFO": "An icon, that can respond to different values in FHEM.",
+			"INPUTS": {
+				"data": {
+					"device": {
+						"name": "Device name",
+						"info": "Name of the Fhem device (if needed)"
+					},
+					"reading": {
+						"name": "Reading name",
+						"info": "Name of the Fhem Device Reading (if needed)"
+					},
+					"indicatorReading": {
+						"name": "Indicator Reading Name",
+						"info": "Name of the Fhem indicator Reading (if needed)"
+					},
+					"getOn": {
+						"name": "Get on",
+						"info": "State of the reading in ON state"
+					},
+					"getOff": {
+						"name": "Get off",
+						"info": "State of the reading in OFF state"
+					},
+					"rotation": {
+						"name": "Rotation",
+						"info": "Rotation of the icon in degrees"
+					},
+					"min": {
+						"name": "Min value",
+						"info": "Minimal value (if needed for min color)"
+					},
+					"max": {
+						"name": "Max value",
+						"info": "Maximal value (if needed for max color)"
+					}
+				},
+				"arr_data": {
+					"indicatorPosition": {
+						"name": "Indicator position",
+						"info": "Position of the indicator"
+					}
+				},
+				"bool": {
+					"showIndicator": {
+						"name": "Show/hide indicator",
+						"info": "Show/hide indicator for seperate reading"
+					}
+				},
+				"icon": {
+					"iconOn": {
+						"name": "Icon on",
+						"info": "Desired Icon for ON state"
+					},
+					"iconOff": {
+						"name": "Icon off",
+						"info": "Desired Icon for OFF state"
+					}
+				},
+				"style": {
+					"iconColorOn": {
+						"name": "Icon color on",
+						"info": "Icon color for ON state"
+					},
+					"iconColorOff": {
+						"name": "Icon color off",
+						"info": "Icon color for OFF state"
+					},
+					"indicatorColor": {
+						"name": "Indicator color",
+						"info": "Text color of the indicator"
+					},
+					"indicatorBackgroundColor": {
+						"name": "Indicator background color",
+						"info": "Background color of the indicator"
+					},
+					"minColor": {
+						"name": "Min color",
+						"info": "color for < min value"
+					},
+					"maxColor": {
+						"name": "Max color",
+						"info": "Color for > max value"
+					}
+				}
+			}
+		},
+		"IFrame": {
+			"NAME": "I Frame",
+			"INFO": "A frame, to implement other web interfaces.",
+			"INPUTS": {
+				"data": {
+					"device": {
+						"name": "Device name",
+						"info": "Name of the Fhem device (if needed)"
+					},
+					"reading": {
+						"name": "Reading name",
+						"info": "Name of the Fhem Device Reading (if needed)"
+					},
+					"url": {
+						"name": "Url",
+						"info": "External URL (otherwise IFrame tries to find the URL in the reading)"
+					}
+				},
+				"bool": {
+					"showBorder": {
+						"name": "Show border",
+						"info": "Show/hide IFrame border"
+					}
+				}
+			}
+		},
+		"Image": {
+			"NAME": "Image",
+			"INFO": "An image, that can display FHEM reading URL´s, external URL´s or images from the device.",
+			"INPUTS": {
+				"data": {
+					"device": {
+						"name": "Device name",
+						"info": "Name of the Fhem device (if needed)"
+					},
+					"reading": {
+						"name": "Reading name",
+						"info": "Name of the Fhem Device Reading (if needed)"
+					},
+					"url": {
+						"name": "Url",
+						"info": "External URL (otherwise it tries to find the URL in the reading)"
+					},
+					"imageUrl": {
+						"name": "Device Image",
+						"info": "After saving the component, selection of local image is possible (leave blank on creation)"
+					},
+					"updateInterval": {
+						"name": "Update interval",
+						"info": "Image update interval in seconds (in combination with no cache)"
+					}
+				},
+				"arr_data": {
+					"defaultImage": {
+						"name": "Defauult image",
+						"info": "Default image that should be used, if no URL is present"
+					}
+				},
+				"bool": {
+					"useCache": {
+						"name": "Cache",
+						"info": "Enable/disable caching of images"
+					},
+					"useLocalImage": {
+						"name": "Use image from device",
+						"info": "Enabe/disable to load local image from device"
+					},
+					"useDefaultImage": {
+						"name": "Use default image",
+						"info": "Enable/disable the default image"
+					}
+				}
+			}
+		},
+		"Input": {
+			"NAME": "Input",
+			"INFO": "An input field, that can send values to Fhem.",
+			"INPUTS": {
+				"data": {
+					"device": {
+						"name": "Device name",
+						"info": "Name of the Fhem device (if needed)"
+					},
+					"setReading": {
+						"name": "Set Reading",
+						"info": "Name of the set command (if needed)"
+					},
+					"borderRadius": {
+						"name": "Border radius",
+						"info": "Border radius of the input field"
+					},
+					"borderRadiusTopLeft": {
+						"name": "Border radius top left",
+						"info": "Border radius of the box top left"
+					},
+					"borderRadiusTopRight": {
+						"name": "Border radius top right",
+						"info": "Border radius of the input field top right"
+					},
+					"borderRadiusBottomLeft": {
+						"name": "Border radius bottom left",
+						"info": "Border radius of the input field bottom left"
+					},
+					"borderRadiusBottomRight": {
+						"name": "Border radius bottom right",
+						"info": "Border radius of the input field bottom right"
+					}
+				},
+				"bool": {
+					"customBorder": {
+						"name": "Custom border radius",
+						"info": "Custom border radius for each corner"
+					},
+					"showFavorites": {
+						"name": "Show last commands",
+						"info": "Show/hide last send commands and save them"
+					}
+				},
+				"icon": {
+					"sendIcon": {
+						"name": "Send icon",
+						"info": "Icon for the send button"
+					}
+				},
+				"style": {
+					"backgroundColor": {
+						"name": "Background color",
+						"info": "Background color of the input field"
+					},
+					"textColor": {
+						"name": "Text color",
+						"info": "Text color of the input field"
+					},
+					"iconColor": {
+						"name": "Icon color",
+						"info": "Icon color of the buttons"
+					},
+					"borderColor": {
+						"name": "Border color",
+						"info": "Border color of the input"
+					},
+					"buttonColor": {
+						"name": "Button background color",
+						"info": "Background color of the buttons"
+					}
+				}
+			}
+		},
+		"Label": {
+			"NAME": "Label",
+			"INFO": "A label, that can display FHEM values or own text.",
+			"INPUTS": {
+				"data": {
+					"device": {
+						"name": "Device name",
+						"info": "Name of the Fhem device (if needed)"
+					},
+					"reading": {
+						"name": "Reading name",
+						"info": "Name of the Fhem Device Reading (if needed)"
+					},
+					"label": {
+						"name": "Label",
+						"info": "Label to display (if needed)"
+					},
+					"items": {
+						"name": "Items",
+						"info": "Manual list of selectable items (comma seperated)"
+					},
+					"alias": {
+						"name": "Alias",
+						"info": "List of alias values (comma seperated)"
+					},
+					"labelExtension": {
+						"name": "Label extension",
+						"info": "Ending of the value label (Exp. %)"
+					},
+					"size": {
+						"name": "Size",
+						"info": "Size of the label"
+					},
+					"rotation": {
+						"name": "Rotation",
+						"info": "Rotation of the label in degrees"
+					},
+					"min": {
+						"name": "Min value",
+						"info": "Minimal value (if needed for min color)"
+					},
+					"max": {
+						"name": "Max value",
+						"info": "Maximal value (if needed for max color)"
+					}
+				},
+				"arr_data": {
+					"textAlign": {
+						"name": "Text align",
+						"info": "Alignment of the label text"
+					},
+					"textAlignVert": {
+						"name": "Vertical text alignment",
+						"info": "Vertical alignment of the label text"
+					},
+					"textStyle": {
+						"name": "Text-Style",
+						"info": "Text-Style of the label"
+					}
+				},
+				"bool": {
+					"useAlias": {
+						"name": "Use alias",
+						"info": "Activate/deactivate alias list for readings"
+					},
+					"useMinMax": {
+						"name": "Use min/max",
+						"info": "Use min and max values to change the label colour at min/max"
+					}
+				},
+				"style": {
+					"color": {
+						"name": "Color",
+						"info": "Color of the label"
+					},
+					"minColor": {
+						"name": "Min color",
+						"info": "color for < min value"
+					},
+					"maxColor": {
+						"name": "Max color",
+						"info": "Color for > max value"
+					}
+				}
+			}
+		},
+		"Line": {
+			"NAME": "Line",
+			"INFO": "A line, that can be used to structure rooms.",
+			"INPUTS": {
+				"data": {
+					"height": {
+						"name": "Width/Height",
+						"info": "Width/Height  of the line"
+					},
+					"rotation": {
+						"name": "Rotation",
+						"info": "Degrees of line rotation"
+					},
+					"curvePercentage": {
+						"name": "Curve",
+						"info": "Bend in percent"
+					}
+				},
+				"arr_data": {
+					"orientation": {
+						"name": "Orientation",
+						"info": "Orientation of the line"
+					}
+				},
+				"style": {
+					"color": {
+						"name": "Color",
+						"info": "Color of the line"
+					}
+				}
+			}
+		},
+		"Picker": {
+			"NAME": "Picker",
+			"INFO": "A picker, that can be filled with other components.",
+			"INPUTS": {
+				"data": {
+					"device": {
+						"name": "Device name",
+						"info": "Name of the Fhem device (if needed)"
+					},
+					"reading": {
+						"name": "Reading name",
+						"info": "Name of the Fhem Device Reading (if needed)"
+					},
+					"getOn": {
+						"name": "Get on",
+						"info": "State of the reading in ON state"
+					},
+					"getOff": {
+						"name": "Get off",
+						"info": "State of the reading in OFF state"
+					},
+					"headline": {
+						"name": "Headline",
+						"info": "Headline of the picker"
+					},
+					"width": {
+						"name": "Picker width",
+						"info": "Width of the picker in %"
+					},
+					"height": {
+						"name": "Picker Height",
+						"info": "Height of the picker in %"
+					},
+					"borderRadius": {
+						"name": "Border radius",
+						"info": "Border Radius of the button"
+					},
+					"borderRadiusTopLeft": {
+						"name": "Border radius top left",
+						"info": "Border radius of the button top left"
+					},
+					"borderRadiusTopRight": {
+						"name": "Border radius top right",
+						"info": "Border radius of the button top right"
+					},
+					"borderRadiusBottomLeft": {
+						"name": "Border radius bottom left",
+						"info": "Border radius of the button bottom left"
+					},
+					"borderRadiusBottomRight": {
+						"name": "Border radius bottom right",
+						"info": "Border radius of the button bottom right"
+					}
+				},
+				"bool": {
+					"openOnReading": {
+						"name": "Open on reading",
+						"info": "Enable/disable to open picker on reading"
+					},
+					"customBorder": {
+						"name": "Custom border radius",
+						"info": "Custom border radius for each corner"
+					}
+				},
+				"icon": {
+					"iconOn": {
+						"name": "Icon on",
+						"info": "Desired Icon for ON state"
+					},
+					"iconOff": {
+						"name": "Icon off",
+						"info": "Desired Icon for OFF state"
+					}
+				},
+				"style": {
+					"iconColorOn": {
+						"name": "Icon color on",
+						"info": "Icon color for ON state"
+					},
+					"iconColorOff": {
+						"name": "Icon color off",
+						"info": "Icon color for OFF state"
+					},
+					"backgroundColorOn": {
+						"name": "Background color on",
+						"info": "Background color for ON state"
+					},
+					"backgroundColorOff": {
+						"name": "Background color off",
+						"info": "Background color for OFF state"
+					}
+				}
+			}
+		},
+		"Popup": {
+			"NAME": "Popup",
+			"INFO": "A popup, that can be filled with other components.",
+			"INPUTS": {
+				"data": {
+					"device": {
+						"name": "Device name",
+						"info": "Name of the Fhem device (if needed)"
+					},
+					"reading": {
+						"name": "Reading name",
+						"info": "Name of the Fhem Device Reading (if needed)"
+					},
+					"getOn": {
+						"name": "Get on",
+						"info": "State of the reading in ON state"
+					},
+					"getOff": {
+						"name": "Get off",
+						"info": "State of the reading in OFF state"
+					},
+					"headline": {
+						"name": "Headline",
+						"info": "Headline of the popup"
+					},
+					"width": {
+						"name": "Popup Width",
+						"info": "Width of the popup in %"
+					},
+					"height": {
+						"name": "Popup Height",
+						"info": "Height of the popup in %"
+					},
+					"borderRadius": {
+						"name": "Border radius",
+						"info": "Border Radius of the button"
+					},
+					"borderRadiusTopLeft": {
+						"name": "Border radius top left",
+						"info": "Border radius of the button top left"
+					},
+					"borderRadiusTopRight": {
+						"name": "Border radius top right",
+						"info": "Border radius of the button top right"
+					},
+					"borderRadiusBottomLeft": {
+						"name": "Border radius bottom left",
+						"info": "Border radius of the button bottom left"
+					},
+					"borderRadiusBottomRight": {
+						"name": "Border radius bottom right",
+						"info": "Border radius of the button bottom right"
+					}
+				},
+				"bool": {
+					"openOnReading": {
+						"name": "Open on reading",
+						"info": "Enable/disable to open popup on reading"
+					},
+					"customBorder": {
+						"name": "Custom border radius",
+						"info": "Custom border radius for each corner"
+					}
+				},
+				"icon": {
+					"iconOn": {
+						"name": "Icon on",
+						"info": "Desired Icon for ON state"
+					},
+					"iconOff": {
+						"name": "Icon off",
+						"info": "Desired Icon for OFF state"
+					}
+				},
+				"style": {
+					"iconColorOn": {
+						"name": "Icon color on",
+						"info": "Icon color for ON state"
+					},
+					"iconColorOff": {
+						"name": "Icon color off",
+						"info": "Icon color for OFF state"
+					},
+					"backgroundColorOn": {
+						"name": "Background color on",
+						"info": "Background color for ON state"
+					},
+					"backgroundColorOff": {
+						"name": "Background color off",
+						"info": "Background color for OFF state"
+					}
+				}
+			}
+		},
+		"Select": {
+			"NAME": "Select",
+			"INFO": "A selection menu, that can hold FHEM or manual lists.",
+			"INPUTS": {
+				"data": {
+					"device": {
+						"name": "Device name",
+						"info": "Name of the Fhem device"
+					},
+					"reading": {
+						"name": "Reading name",
+						"info": "Name of the Fhem Device Reading"
+					},
+					"setReading": {
+						"name": "Set Reading",
+						"info": "Name of the set command (if needed)"
+					},
+					"options": {
+						"name": "Options reading",
+						"info": "FHEM reading with the list of available select options"
+					},
+					"seperator": {
+						"name": "Seperator",
+						"info": "List seperator of the reading"
+					},
+					"items": {
+						"name": "Items",
+						"info": "Manual list of selectable items"
+					},
+					"alias": {
+						"name": "Alias",
+						"info": "List of alias values"
+					},
+					"placehoder": {
+						"name": "Placeholder",
+						"info": "Placeholder. if no current value is available"
+					}
+				},
+				"style": {
+					"selectColor": {
+						"name": "Background colour",
+						"info": "Background colour of the select component"
+					},
+					"selectActiveColor": {
+						"name": "Active colour",
+						"info": "Background colour of the item that is active"
+					},
+					"labelColor": {
+						"name": "Label colour",
+						"info": "Colour of the labels in the select component"
+					},
+					"iconColor": {
+						"name": "Icon colour",
+						"info": "Colour of the icons in the select component"
+					}
+				}
+			}
+		},
+		"Slider": {
+			"NAME": "Slider",
+			"INFO": "A linear slider, that can change numeric and time values.",
+			"INPUTS": {
+				"data": {
+					"device": {
+						"name": "Device name",
+						"info": "Name of the Fhem device"
+					},
+					"reading": {
+						"name": "Reading name",
+						"info": "Name of the Fhem Device Reading"
+					},
+					"setReading": {
+						"name": "Set Reading",
+						"info": "Name of the set command (if needed)"
+					},
+					"threshold": {
+						"name": "Threshold",
+						"info": "Event reduction. Only send every n command to FHEM (in combination with updateOnMove)"
+					},
+					"labelExtension": {
+						"name": "Label extension",
+						"info": "Ending of the value label (Exp. %)"
+					},
+					"steps": {
+						"name": "Steps",
+						"info": "Steps for the slider to move and set values"
+					},
+					"min": {
+						"name": "Min value",
+						"info": "Min. value of the slider"
+					},
+					"max": {
+						"name": "Max value",
+						"info": "Max. value of the slider"
+					},
+					"sliderHeight": {
+						"name": "Slider height/width",
+						"info": "Slider height/width based on the orientation"
+					},
+					"thumbWidth": {
+						"name": "Thumb width",
+						"info": "Width of the slider thumb"
+					},
+					"thumbHeight": {
+						"name": "Thumb height",
+						"info": "height of the slider thumb"
+					}
+				},
+				"arr_data": {
+					"sliderType": {
+						"name": "Style",
+						"info": "Style of the slider"
+					},
+					"orientation": {
+						"name": "Orientation",
+						"info": "Orientation of the slider"
+					}
+				},
+				"bool": {
+					"updateOnMove": {
+						"name": "Update on move",
+						"info": "Activate/deactivate sending of values continiously on move"
+					},
+					"showPin": {
+						"name": "Show pin",
+						"info": "Show/hide value pin on move"
+					},
+					"showValueInThumb": {
+						"name": "Show value in thumb",
+						"info": "Show/hide to display current value in thumb"
+					}
+				},
+				"icon": {
+					"sliderIcon": {
+						"name": "Slider icon",
+						"info": "Icon in slider (for style in ios-mode)"
+					}
+				},
+				"style": {
+					"backgroundColor": {
+						"name": "Background color",
+						"info": "Background color of the slider"
+					},
+					"boxBackgroundColor": {
+						"name": "Box background colour",
+						"info": "Background colour of the slider box"
+					},
+					"thumbColor": {
+						"name": "Thumb color",
+						"info": "Background color of the slider thumb"
+					},
+					"thumbValueColor": {
+						"name": "Thumb value color",
+						"info": "Color of the value in thumb"
+					},
+					"fillColor": {
+						"name": "Fill color",
+						"info": "Fill color of the slider"
+					},
+					"iconColor": {
+						"name": "Icon color",
+						"info": "Color of the slider icon"
+					},
+					"buttonColor": {
+						"name": "Button background colour",
+						"info": "Background colour of the slider buttons"
+					}
+				}
+			}
+		},
+		"Swiper": {
+			"NAME": "Swiper",
+			"INFO": "A swipable container, that can have different pages and can hold components.",
+			"INPUTS": {
+				"data": {
+					"headline": {
+						"name": "Headline",
+						"info": "Header label"
+					},
+					"borderRadius": {
+						"name": "Border radius",
+						"info": "Border Radius of the Swiper"
+					},
+					"containerPages": {
+						"name": "Pages",
+						"info": "Number of pages of the swiper"
+					},
+					"device": {
+						"name": "Device name",
+						"info": "Name of the Fhem device"
+					},
+					"pageIndexReading": {
+						"name": "Start page reading",
+						"info": "Name of the FHEM reading that defines the start page of the swiper"
+					}
+				},
+				"bool": {
+					"showPager": {
+						"name": "Show pager",
+						"info": "Show/hide swiper page indicator"
+					},
+					"showHeader": {
+						"name": "Show header",
+						"info": "Show/hide box header"
+					},
+					"usePageIndexReading": {
+						"name": "Start page reading",
+						"info": "Use/don't use a reading for the start page of the swiper"
+					}
+				},
+				"arr_data": {
+					"headerStyle": {
+						"name": "Header text style",
+						"info": "Style of the header text"
+					},
+					"headerPosition": {
+						"name": "Header text position",
+						"info": "Position of the header text"
+					},
+					"orientation": {
+						"name": "Orientation",
+						"info": "Orientation of the swiper"
+					}
+				},
+				"style": {
+					"headerColor": {
+						"name": "Header color",
+						"info": "Header background color"
+					},
+					"backgroundColor": {
+						"name": "Background color",
+						"info": "Content background color"
+					},
+					"pagerOnColor": {
+						"name": "Pager On color",
+						"info": "On color of the pager"
+					},
+					"pagerOffColor": {
+						"name": "Pager Off color",
+						"info": "Off color of the pager"
+					}
+				}
+			}
+		},
+		"Switch": {
+			"NAME": "Switch",
+			"INFO": "A simple switch to toggle 2 different states in FHEM.",
+			"INPUTS": {
+				"data": {
+					"device": {
+						"name": "Device name",
+						"info": "Name of the Fhem device"
+					},
+					"reading": {
+						"name": "Reading name",
+						"info": "Name of the Fhem Device Reading"
+					},
+					"setReading": {
+						"name": "Set Reading",
+						"info": "Name of the set command (if needed)"
+					},
+					"getOn": {
+						"name": "Get on",
+						"info": "State of the reading in ON state"
+					},
+					"getOff": {
+						"name": "Get off",
+						"info": "State of the reading in OFF state"
+					},
+					"setOn": {
+						"name": "Set on",
+						"info": "ON value that should be sended"
+					},
+					"setOff": {
+						"name": "Set off",
+						"info": "OFF value that should be sended"
+					},
+					"label": {
+						"name": "Label",
+						"info": "Label to display in the switch (default: Fhem device name)"
+					},
+					"info": {
+						"name": "Info",
+						"info": "Info label to show"
+					}
+				},
+				"bool": {
+					"customLabels": {
+						"name": "Custom labels",
+						"info": "Enable/disable user defined labels"
+					},
+					"customLabelColors": {
+						"name": "Custom label colours",
+						"info": "Enable/disable custom label colours"
+					}
+				},
+				"arr_data": {
+					"style": {
+						"name": "Switch style",
+						"info": "Style of the switch"
+					}
+				},
+				"style": {
+					"labelColor": {
+						"name": "Label colour",
+						"info": "Colour of the label in the switch"
+					},
+					"infoColor": {
+						"name": "Info colour",
+						"info": "Colour of the info label in the switch"
+					},
+					"backgroundColorOn": {
+						"name": "Background colour on",
+						"info": "Background colour of the switch when on"
+					},
+					"backgroundColorOff": {
+						"name": "Background colour off",
+						"info": "Background colour of the switch when off"
+					},
+					"knobColorOn": {
+						"name": "Thumb colour on",
+						"info": "Colour of the thumb when on"
+					},
+					"knobColorOff": {
+						"name": "Thumb colour off",
+						"info": "Colour of the thumb when off"
+					}
+				}
+			}
+		},
+		"Table": {
+			"NAME": "Table",
+			"INFO": "A table, that displays readings from FHEM.",
+			"INPUTS": {
+				"data": {
+					"device": {
+						"name": "Device name",
+						"info": "Name of the Fhem device"
+					},
+					"readingValues": {
+						"name": "Device readings",
+						"info": "Comma separated list of readings to show in the table"
+					},
+					"headerValues": {
+						"name": "Header aliases",
+						"info": "Comma separated list of aliases for the header (max. 3 values)"
+					}
+				},
+				"bool": {
+					"showAllReadings": {
+						"name": "Show all readings",
+						"info": "Show/hide all values of the device in the table"
+					},
+					"showReading": {
+						"name": "Show reading names",
+						"info": "Show/hide reading names in the table"
+					},
+					"showValue": {
+						"name": "Show values",
+						"info": "Show/hide reading values in the table"
+					},
+					"showTime": {
+						"name": "Show times",
+						"info": "Show/hide when reading values changed in the table"
+					}
+				}
+			}
+		},
+		"Tabs": {
+			"NAME": "Tabs",
+			"INFO": "A tabs container, that can be filled with other components",
+			"INPUTS": {
+				"data": {
+					"containerPages": {
+						"name": "Pages",
+						"info": "Number of tabs"
+					},
+					"borderRadius": {
+						"name": "Border radius",
+						"info": "Border radius of the tabs"
+					},
+					"borderRadiusTopLeft": {
+						"name": "Border radius top left",
+						"info": "Border radius of the tabs top left"
+					},
+					"borderRadiusTopRight": {
+						"name": "Border radius top right",
+						"info": "Border radius of the tabs top right"
+					},
+					"borderRadiusBottomLeft": {
+						"name": "Border radius bottom left",
+						"info": "Border radius of the tabs bottom left"
+					},
+					"borderRadiusBottomRight": {
+						"name": "Border radius bottom right",
+						"info": "Border radius of the tabs bottom right"
+					}
+				},
+				"bool": {
+					"customBorder": {
+						"name": "Custom border radius",
+						"info": "Custom border radius for each corner"
+					}
+				},
+				"arr_data": {
+					"tabPosition": {
+						"name": "Tabs position",
+						"info": "Position of the tab selection"
+					}
+				},
+				"arr_icon": {
+					"icons": {
+						"name": "Icons",
+						"info": "A list of icons (for every tab)"
+					}
+				},
+				"style": {
+					"activeTabColor": {
+						"name": "Active colour",
+						"info": "Background colour of the active tab"
+					}
+				},
+				"arr_style": {
+					"iconColors": {
+						"name": "Icon colors",
+						"info": "A list of icon colors"
+					},
+					"headerColors": {
+						"name": "Header colours",
+						"info": "Header colours of the tabs"
+					},
+					"backgroundColors": {
+						"name": "Background colours",
+						"info": "Background colours of the tabs"
+					}
+				}
+			}
+		},
+		"Thermostat": {
+			"NAME": "Thermostat",
+			"INFO": "A thermostat, that can display and animate temperature values.",
+			"INPUTS": {
+				"data": {
+					"device": {
+						"name": "Device name",
+						"info": "Name of the Fhem device"
+					},
+					"reading": {
+						"name": "Reading name",
+						"info": "Name of the Fhem Device Reading (exp. desired-temp)"
+					},
+					"setReading": {
+						"name": "Set Reading",
+						"info": "Name of the set command (if needed, exp. desired-temp)"
+					},
+					"displayReading": {
+						"name": "Display reading",
+						"info": "Reading value that should be displayed (bsp. measured-temp)"
+					},
+					"alias": {
+						"name": "Alias",
+						"info": "Alias for the device name"
+					},
+					"threshold": {
+						"name": "Threshold",
+						"info": "Event reduction. Only send every n command to FHEM (in combination with updateOnMove)"
+					},
+					"labelExtension": {
+						"name": "Label extension",
+						"info": "Ending of the value label (Exp. %)"
+					},
+					"steps": {
+						"name": "Steps",
+						"info": "Steps for the thermostat to move and set values"
+					},
+					"min": {
+						"name": "Min value",
+						"info": "Min. value of the thermostat"
+					},
+					"max": {
+						"name": "Max value",
+						"info": "Max. value of the thermostat"
+					}
+				},
+				"bool": {
+					"updateOnMove": {
+						"name": "Update on move",
+						"info": "Activate/deactivate sending of values continiously on move"
+					},
+					"enableAnimation": {
+						"name": "Thermostat animation",
+						"info": "Enable/disable thermostat animation"
+					}
+				},
+				"arr_data": {
+					"sliderType": {
+						"name": "Style",
+						"info": "Style of the thermostat"
+					}
+				},
+				"style": {
+					"backgroundColor": {
+						"name": "Background colour",
+						"info": "Background colour of the round thermostat"
+					},
+					"tickColor": {
+						"name": "Tick color",
+						"info": "Tick color of the round slider"
+					},
+					"heatingColor": {
+						"name": "Heating color",
+						"info": "Color during the heating process"
+					},
+					"coolingColor": {
+						"name": "Cooling color",
+						"info": "Color during the cooling process"
+					},
+					"labelColor": {
+						"name": "Label colour",
+						"info": "Colour of the labels in the round thermostat"
+					},
+					"gradientColor1": {
+						"name": "Gradient color 1",
+						"info": "Color of ther 1. gradient step"
+					},
+					"gradientColor2": {
+						"name": "Gradient color 2",
+						"info": "Color of ther 2. gradient step"
+					},
+					"gradientColor3": {
+						"name": "Gradient color 3",
+						"info": "Color of ther 3. gradient step"
+					},
+					"gradientColor4": {
+						"name": "Gradient color 4",
+						"info": "Color of ther 4. gradient step"
+					},
+					"tickGradientColor1": {
+						"name": "Gradient colour 1",
+						"info": "Gradient colour 1 of the round thermostat"
+					},
+					"tickGradientColor2": {
+						"name": "Gradient colour 2",
+						"info": "Gradient colour 2 of the round thermostat"
+					}
+				}
+			}
+		},
+		"TimePicker": {
+			"NAME": "Time Picker",
+			"INFO": "A menu, for time selection.",
+			"INPUTS": {
+				"data": {
+					"device": {
+						"name": "Device name",
+						"info": "Name of the Fhem device"
+					},
+					"reading": {
+						"name": "Reading name",
+						"info": "Name of the Fhem Device Reading"
+					},
+					"setReading": {
+						"name": "Set Reading",
+						"info": "Name of the set command (if needed)"
+					},
+					"label": {
+						"name": "Label",
+						"info": "Label to display in the timepicker (default: Fhem device name)"
+					},
+					"info": {
+						"name": "Info",
+						"info": "Info label to show"
+					},
+					"confirmBtn": {
+						"name": "Confirm Button",
+						"info": "Label for the confirm button"
+					},
+					"cancelBtn": {
+						"name": "Cancel Button",
+						"info": "Label for the cancel button"
+					},
+					"maxHours": {
+						"name": "Max hours",
+						"info": "Maximal hours for the timepicker"
+					},
+					"maxMinutes": {
+						"name": "Max minutes",
+						"info": "Maximal minutes for the timepicker"
+					}
+				},
+				"bool": {
+					"customLabels": {
+						"name": "Custom labels",
+						"info": "Enable/disable user defined labels"
+					},
+					"customLabelColors": {
+						"name": "Custom label colours",
+						"info": "Enable/disable custom label colours"
+					}
+				},
+				"style": {
+					"labelColor": {
+						"name": "Label colour",
+						"info": "Colour of the label in the time picker"
+					},
+					"infoColor": {
+						"name": "Info colour",
+						"info": "Colour of the info label in the time picker"
+					},
+					"timeColor": {
+						"name": "Time colour",
+						"info": "Colour of the time label in the time picker"
+					}
+				}
+			}
+		},
+		"Weather": {
+			"NAME": "Weather",
+			"INFO": "A component, to display the weather forecast from FHEM modules.",
+			"INPUTS": {
+				"data": {
+					"device": {
+						"name": "Device name",
+						"info": "Name of the Fhem device"
+					}
+				},
+				"arr_data": {
+					"fhemModule": {
+						"name": "Fhem module",
+						"info": "Name of the fhem weather module"
+					},
+					"displayType": {
+						"name": "Style",
+						"info": "Display of the weather component"
+					}
+				}
+			}
+		}
+	}
+}

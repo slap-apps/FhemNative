@@ -15,13 +15,16 @@
 			"title": "Noch keine Räume",
 			"text": "Importiere die Export-Datei aus der alten App oder lade die Räume aus einem FHEM-Reading (geteilte Konfiguration).",
 			"action": "Zu den Einstellungen"
-		}
+		},
+		"edit": "Räume bearbeiten"
 	},
 	"rooms": {
 		"title": "Räume",
 		"subtitle": "Keine Räume | Ein Raum | {n} Räume",
 		"open": "Räume öffnen",
-		"components": "Keine Komponenten | Eine Komponente | {n} Komponenten"
+		"components": "Keine Komponenten | Eine Komponente | {n} Komponenten",
+		"edit": "{name} bearbeiten",
+		"new": "Neuer Raum"
 	},
 	"settings": {
 		"title": "Einstellungen",

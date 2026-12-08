@@ -27,7 +27,7 @@
 			</button>
 		</div>
 		<div role="tabpanel" class="relative min-h-0 min-w-0 flex-1" :style="{ background: pick(i.backgroundColors, tab) }">
-			<RoomCanvas :key="tab" :components="containers?.[tab]?.components ?? []"/>
+			<RoomCanvas :key="tab" :components="containers?.[tab]?.components ?? []" :container="containers?.[tab]?.containerUID ?? uid"/>
 		</div>
 	</div>
 </template>

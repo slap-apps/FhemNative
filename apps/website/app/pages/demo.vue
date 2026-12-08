@@ -1,6 +1,7 @@
 <script setup lang="ts">
 	// The demo: the app's real rooms and components against a fake FHEM in this browser (@org/rooms utils/demo.ts).
 	// Nothing leaves the page; reloading starts over. Rendered in the browser only (routeRules in nuxt.config.ts).
+	// The editor works here too; its changes last until the page reloads.
 	const { t } = useI18n();
 	useHead({ title: () => t('demo.title') });
 
@@ -9,11 +10,15 @@
 	client.connect();
 	onBeforeUnmount(() => client.disconnect());
 
-	const rooms = demoRooms();
-	const currentUID = ref(rooms[0]!.UID);
-	const current = computed(() => rooms.find((room) => room.UID === currentUID.value)!);
+	const editor = useEditor();
+	const saved = ref(demoRooms());
+	provideEditor({ rooms: saved, grid: ref({ enabled: true, gridSize: 20 }), save: (edited) => { saved.value = edited; } });
+	const rooms = editor.rooms;
+	const currentUID = ref(saved.value[0]!.UID);
+	const current = computed(() => rooms.value.find((room) => room.UID === currentUID.value) ?? rooms.value[0]!);
+	onBeforeUnmount(() => editor.cancel());
 	provideRoomNavigation((target) => {
-		const room = rooms.find((r) => r.UID === target || r.name === target);
+		const room = rooms.value.find((r) => r.UID === target || r.name === target);
 		if (room) currentUID.value = room.UID;
 	});
 </script>
@@ -26,6 +31,11 @@
 				<p class="flex items-center gap-1.5 truncate text-xs text-muted"><i class="size-1.5 flex-none rounded-full bg-primary"/>{{ t('demo.note') }}</p>
 				<p class="truncate text-[17px] leading-snug font-medium">{{ current.name }}</p>
 			</div>
+			<button
+				v-if="!editor.editing.value" type="button" :aria-label="t('demo.edit')"
+				class="flex size-11 flex-none items-center justify-center rounded-full bg-elevated" @click="editor.start()">
+				<UIcon name="i-lucide-pencil-ruler" class="size-5"/>
+			</button>
 		</header>
 		<nav class="flex gap-2 pb-2" :aria-label="t('demo.rooms')">
 			<button
@@ -37,7 +47,12 @@
 		</nav>
 		<!-- the room as the app shows it: percent of this box, from below the header to the screen's bottom -->
 		<div class="-mx-4 h-[calc(100dvh-8rem)] min-h-[560px] flex-none overflow-x-hidden overflow-y-auto">
-			<RoomCanvas :key="currentUID" :components="current.components"/>
+			<EditorContextMenu :room="current.UID">
+				<RoomCanvas :key="current.UID" :components="current.components" :container="current.UID"/>
+			</EditorContextMenu>
+		</div>
+		<div v-if="editor.editing.value" class="fixed inset-x-0 bottom-[max(0.875rem,env(safe-area-inset-bottom))] mx-auto max-w-[440px] px-3.5">
+			<EditorToolbar :room="current.UID"/>
 		</div>
 	</main>
 </template>

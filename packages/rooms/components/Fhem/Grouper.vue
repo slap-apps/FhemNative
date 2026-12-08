@@ -7,5 +7,5 @@
 </script>
 
 <template>
-	<RoomCanvas :components="props.containers?.[0]?.components ?? []"/>
+	<RoomCanvas :components="props.containers?.[0]?.components ?? []" :container="props.containers?.[0]?.containerUID ?? props.uid"/>
 </template>
