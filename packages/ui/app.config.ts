@@ -7,11 +7,20 @@ export default defineAppConfig({
 			secondary: 'amber',
 			neutral: 'stone',
 		},
+		// as in the design and Smart-Sprinkler's zone cards: off an outlined track with a light knob, on the primary fill
+		// with a dark knob. No fill when off, so it reads the same on cards and in sheets.
 		switch: {
 			slots: {
-				// off: a sunken track with an outline, visible on cards (elevated) and in sheets (accented) alike
-				base: 'data-[state=unchecked]:bg-muted data-[state=unchecked]:ring-1 data-[state=unchecked]:ring-inset data-[state=unchecked]:ring-(--ui-border-accented)',
+				base: 'data-[state=unchecked]:bg-transparent data-[state=unchecked]:border-(--ui-text-dimmed) data-[state=checked]:border-transparent',
+				thumb: 'shadow-none data-[state=unchecked]:bg-(--ui-text-muted) data-[state=checked]:bg-default',
 			},
+			defaultVariants: {
+				size: 'xl',
+			},
+			compoundVariants: [
+				// 48 × 28 with 3px around the 20px knob: 48 − 2 (border) − 6 (padding) leaves 40, so xl's 20px travel fits
+				{ size: 'xl', class: { base: 'w-12 border p-[3px]', container: 'h-7' } },
+			],
 		},
 		button: {
 			slots: {
