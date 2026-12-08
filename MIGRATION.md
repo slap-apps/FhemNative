@@ -95,8 +95,22 @@ release ships two builds from the same code:
 Calls from the bundle to Supabase/Stripe are plain HTTPS from an HTTP page, which browsers allow. Stripe Checkout
 always returns to `app.fhemnative.de/account`; the bundle opens it in a new tab and picks up the subscription on focus.
 
-To verify in the phase 1 spike: the URL FHEMWEB serves `www/fhemnative/` under, FHEM's CSRF token (`fwcsrf`)
-over the websocket, and whether `wss://` with a self-signed cert is usable at all.
+Checked against a real FHEM (rev. 29494, 2026-12-08):
+- **Hosted over `ws://` is impossible**: the browser throws `SecurityError` before connecting from any HTTPS page.
+  The app should say so when a profile without WSS is used on app.fhemnative.de (phase 3).
+- **Same origin works**: a page served by FHEMWEB opens the websocket on `/` and `/fhem` and gets answers in ~25 ms.
+- **Where the bundle lives**: FHEMWEB serves `www/<dir>/<file>` at `/fhem/<dir>/<file>`, so the bundle is opened as
+  `http://<fhem>:8083/fhem/fhemnative/index.html`. The file name is required (`/fhem/fhemnative/` alone is a 404).
+  So the bundle build needs relative asset paths, a hash router (no fallback to `index.html`) and no service worker.
+- **Files**: `js`, `css`, `html`, `png`, `svg` get correct MIME types; anything else is served as `text/<ext>`
+  (fonts as `text/woff2`), so the bundle sticks to those types where it can. Static files are cacheable for 15
+  minutes with an ETag, so an update shows up within 15 minutes at most.
+- **CSRF is no issue**: FHEMWEB checks login once at the websocket handshake and runs websocket frames without a
+  CSRF token (`01_FHEMWEB.pm`, `FW_Read`).
+
+Still open (the test FHEM has neither): `wss://` behind a reverse proxy, a self-signed certificate, and basic auth.
+Browsers can't set an `Authorization` header on a websocket; whether they send `user:pass@` from the URL is untested.
+In the bundle it doesn't matter: the browser already logged in for the page and sends the same login.
 
 ## Subscriptions (Stripe, Slap Apps as merchant)
 
@@ -204,8 +218,18 @@ role colors), colors by role only, dark and light, a self-hosted brand font. Fhe
    (3 false positives in an old bundled `sqlite3.c`, listed in `.gitleaksignore`). The FHEM websocket Perl modules
    moved from `00_Websocket/` to `fhem/websocket/`. `.env.example` comes with the first variable (phase 7).
 1. **`@org/fhem` + connection spike**: types copied from `libs/types`, both protocols, batching, failover/reconnect,
-   `set`/`setReading`, shared-config sync, CSRF token, demo backend. Vitest against a fake socket.
+   `set`/`setReading`, shared-config sync, demo backend. Vitest against a fake socket.
    Check both delivery paths (hosted wss, FHEM bundle) against a real FHEM.
+   *Package done* (`FhemClient`, `protocols`, `parseSharedConfig`/`writeSharedConfig`, `createDemoSocket`; 35 tests).
+   Fixed on the way: multi-device FHEMWEB frames went to the first line's device, websocket subscriptions weren't
+   anchored (`Licht` also got `Licht_Bad`), `;` in `set` values wasn't escaped (broke shared configs with CSS),
+   devices without attributes were ignored on the websocket module, failover never went back to the first profile,
+   empty readings became `NaN`. Changed: `getDevice` returns the device even if the asked reading is missing (the
+   component decides), new readings from updates are added, requests made while offline wait for the connection.
+   *Real FHEM checked* (see "Reaching FHEM"): both connection types fetch devices (one request, ~150 ms), answer
+   unknown devices with null at once, and deliver live updates; the old app's shared config in the `fhemnative`
+   dummy parses (3 rooms, v4.3.8). Read-only: no commands were sent to real devices, so `set` is only covered by
+   tests. Found and fixed: STATE no longer invents a `state` reading on devices that have none (HTTPMOD).
 2. **Design system** (can run alongside 1): directions, choice, tokens and assets in `packages/ui`.
 3. **App shell**: PWA manifest/SW, FHEM bundle build target, i18n, color mode + custom colors, connection profiles
    with "test connection", settings, storage, import/export (file, QR show + scan), release notes.

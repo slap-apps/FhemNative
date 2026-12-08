@@ -1,0 +1,76 @@
+// Field names match the old app's stored data, so exported configs and the shared-config reading import unchanged
+// (MIGRATION.md, compatibility rules). Copied from legacy/libs/types.
+
+export type ConnectionType = 'fhemweb' | 'websocket';
+
+export interface ConnectionProfile {
+	IP: string;
+	PORT: string;
+	WSS: boolean;
+	type: ConnectionType;
+	basicAuth: boolean;
+	USER: string;
+	PASSW: string;
+}
+
+export type ReadingValue = string | number | boolean | null | Record<string, unknown> | unknown[];
+
+export interface Reading {
+	Value: ReadingValue;
+	Time: string;
+}
+
+export interface FhemDevice {
+	id: number;
+	device: string;
+	readings: Record<string, Reading>;
+	internals: Record<string, unknown>;
+	attributes: Record<string, unknown>;
+}
+
+export interface ComponentPosition {
+	top: string;
+	left: string;
+	width: string;
+	height: string;
+	zIndex: number;
+}
+
+export interface FhemComponentContainerSettings {
+	containerUID: string;
+	components: FhemComponentSettings[];
+}
+
+/** One component as stored in a room. */
+export interface FhemComponentSettings {
+	name: string;
+	UID: string;
+	position: ComponentPosition;
+	inputs: Record<string, unknown>;
+	customInputs?: Record<string, string>;
+	components?: FhemComponentContainerSettings[];
+}
+
+export interface Room {
+	ID: number;
+	UID: string;
+	name: string;
+	icon: string;
+	components: FhemComponentSettings[];
+	useRoomAsGroup?: boolean;
+	groupRooms?: unknown[];
+	groupComponents?: unknown;
+	color?: string;
+}
+
+/** The rooms as stored in a FHEM reading, shared by every device that uses it. */
+export interface SharedConfig {
+	versionCode: string;
+	rooms: Room[];
+}
+
+export interface SharedConfigSettings {
+	enabled: boolean;
+	device: string;
+	reading: string;
+}
