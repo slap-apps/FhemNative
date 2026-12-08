@@ -1,8 +1,17 @@
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineNuxtConfig } from 'nuxt/config';
 
-// The FhemNative app at app.fhemnative.de (MIGRATION.md). No server rendering: the service worker precaches the whole
-// shell, so the installed app opens at once. It talks straight to FHEM from the browser; there is no server of ours.
+// The FhemNative app (MIGRATION.md). No server rendering, and it talks straight to FHEM from the browser: there is no
+// server of ours. Two builds of the same code:
+// - app.fhemnative.de (`nx build app`): installable PWA, the service worker precaches the whole shell
+// - the FHEM bundle (`nx build-fhem app`, FHEM_BUNDLE=1): static files for FHEM's www/fhemnative/, opened as
+//   http://<fhem>:8083/fhem/fhemnative/index.html. FHEMWEB has no fallback to index.html, so routes live in the hash;
+//   no service worker, since plain http on a LAN address can't run one.
+const bundle = !!process.env.FHEM_BUNDLE;
+const base = bundle ? '/fhem/fhemnative/' : '/';
+const { version } = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
+
 export default defineNuxtConfig({
 	// absolute, so it also resolves when Nx loads this config from the workspace root
 	extends: [fileURLToPath(new URL('../../packages/ui/nuxt.config.ts', import.meta.url))],
@@ -11,12 +20,27 @@ export default defineNuxtConfig({
 	ssr: false,
 	modules: ['@nuxtjs/i18n', '@nuxt/ui', '@vueuse/nuxt', '@vite-pwa/nuxt'],
 	css: ['~/assets/css/styles.css'],
+	// the bundle builds next to the app, so both can build at once
+	...(bundle && { buildDir: '.nuxt-fhem' }),
+	runtimeConfig: {
+		public: {
+			version,
+			fhemBundle: bundle,
+		},
+	},
 	// dark is home, as in Smart-Sprinkler; settings switch it per device
 	colorMode: {
 		preference: 'dark',
 		fallback: 'dark',
+		storageKey: 'fhemnative.mode',
+	},
+	router: {
+		options: {
+			hashMode: bundle,
+		},
 	},
 	app: {
+		baseURL: base,
 		head: {
 			title: 'FhemNative',
 			meta: [
@@ -29,13 +53,14 @@ export default defineNuxtConfig({
 			],
 			link: [
 				// in the HTML itself, so browsers see it before the app starts and offer to install it
-				{ rel: 'manifest', href: '/manifest.webmanifest' },
-				{ rel: 'icon', type: 'image/png', href: '/favicon.png' },
-				{ rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+				...(bundle ? [] : [{ rel: 'manifest' as const, href: '/manifest.webmanifest' }]),
+				{ rel: 'icon' as const, type: 'image/png', href: `${base}favicon.png` },
+				{ rel: 'apple-touch-icon' as const, href: `${base}apple-touch-icon.png` },
 			],
 		},
 	},
 	pwa: {
+		disable: bundle,
 		registerType: 'autoUpdate',
 		manifest: {
 			name: 'FhemNative',
@@ -64,7 +89,7 @@ export default defineNuxtConfig({
 		defaultLocale: 'de',
 		detectBrowserLanguage: {
 			useCookie: true,
-			cookieKey: 'lang',
+			cookieKey: 'fhemnative.lang',
 			fallbackLocale: 'de',
 		},
 		locales: [
@@ -77,5 +102,6 @@ export default defineNuxtConfig({
 		prerender: {
 			routes: ['/'],
 		},
+		...(bundle && { output: { dir: '.output-fhem' } }),
 	},
 });

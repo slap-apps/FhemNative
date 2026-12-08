@@ -67,7 +67,7 @@ export function createDemoSocket(devices = demoDevices()): SocketFactory {
 			if (!device || (verb !== 'set' && verb !== 'setReading') || !rest.length) {
 				return emit('commandreply', { command, reply: `Unknown command or device: ${command}` });
 			}
-			const reading = rest.length > 1 && (verb === 'setReading' || rest[0] in device.readings) ? rest.shift()! : 'state';
+			const reading = rest.length > 1 && (verb === 'setReading' || rest[0]! in device.readings) ? rest.shift()! : 'state';
 			const value = rest.join(' ');
 			device.readings[reading] = { Value: value, Time: fhemTime() };
 			emit('event', { name, type: 'dummy', arg: name, changed: { [reading]: value } });

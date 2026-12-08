@@ -1,0 +1,57 @@
+import { type ConnectionProfile, type ConnectionStatus, type FhemDevice, FhemClient, parseSharedConfig } from '@org/fhem';
+
+/**
+ * The one connection to FHEM, started with the app (app.vue): status for the header, the client for components, and
+ * the shared config (rooms kept in a FHEM reading) applied whenever that reading changes.
+ */
+export const useFhem = createSharedComposable(() => {
+	const settings = useSettings();
+	const { rooms } = useRooms();
+	const toast = useToast();
+	const { t } = useI18n();
+	const { fhemBundle } = useRuntimeConfig().public;
+
+	// served by FHEMWEB itself and nothing set up yet: connect to that FHEM, the browser already holds its login
+	const profiles = computed<ConnectionProfile[]>(() => {
+		if (settings.profiles.value.length || !fhemBundle) return settings.profiles.value;
+		return [{ ...defaultProfile(), IP: location.hostname, PORT: location.port, WSS: location.protocol === 'https:' }];
+	});
+
+	const status = ref<ConnectionStatus>('idle');
+	const profile = ref<ConnectionProfile>();
+	const client = new FhemClient({
+		profiles: profiles.value,
+		onLog(level, message) {
+			if (!settings.allowToasts.value) return console[level === 'error' ? 'error' : 'info']('[FHEM]', message);
+			toast.add({ title: 'FHEM', description: message, color: level === 'error' ? 'error' : level === 'warn' ? 'warning' : level === 'success' ? 'success' : 'neutral' });
+		},
+	});
+	client.onStatus((value) => {
+		status.value = value;
+		profile.value = client.profile;
+	});
+
+	watch(profiles, (value) => {
+		client.profiles = value;
+		client.reconnect();
+	}, { deep: true });
+	client.connect();
+
+	// shared config: the rooms from FHEM replace the local ones, now and on every change of the reading
+	function applySharedConfig(device: FhemDevice | null) {
+		const { reading } = settings.sharedConfig.value;
+		const value = device?.readings[reading]?.Value;
+		if (value === undefined) return;
+		const config = parseSharedConfig(value);
+		if (!config) return toast.add({ title: t('sharedConfig.invalid'), color: 'error' });
+		rooms.value = config.rooms;
+	}
+	watch([status, () => settings.sharedConfig.value], async ([value, shared]) => {
+		client.unlisten('shared-config');
+		if (value !== 'connected' || !shared.enabled || !shared.device || !shared.reading) return;
+		client.listen('shared-config', shared.device, applySharedConfig);
+		applySharedConfig(await client.getDevice(shared.device, shared.reading));
+	}, { deep: true, immediate: true });
+
+	return { client, status, profile };
+});

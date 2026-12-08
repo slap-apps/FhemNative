@@ -7,7 +7,8 @@
 		"name": "app"
 	},
 	"scripts": {
-		"test": "vitest run --passWithNoTests"
+		"test": "vitest run --passWithNoTests",
+		"build:fhem": "FHEM_BUNDLE=1 nuxi generate"
 	},
 	"dependencies": {
 		"@iconify-json/lucide": "catalog:icons",

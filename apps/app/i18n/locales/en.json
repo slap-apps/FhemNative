@@ -1,5 +1,101 @@
 {
+	"status": {
+		"idle": "not connected",
+		"connecting": "connecting …",
+		"connected": "connected",
+		"reconnecting": "trying again …"
+	},
 	"home": {
-		"comingSoon": "The new FhemNative app is on its way."
+		"noProfile": {
+			"title": "Connect to FHEM",
+			"text": "Add a connection profile and FhemNative loads your devices.",
+			"action": "Add profile"
+		},
+		"noRooms": {
+			"title": "No rooms yet",
+			"text": "Import the export file from the old app or load the rooms from a FHEM reading (shared configuration).",
+			"action": "Go to settings"
+		},
+		"components": "No components | One component | {n} components",
+		"componentsSoon": "FhemNative shows the components themselves with the next update."
+	},
+	"rooms": {
+		"title": "Rooms",
+		"subtitle": "No rooms | One room | {n} rooms",
+		"open": "Open rooms"
+	},
+	"settings": {
+		"title": "Settings",
+		"open": "Open settings",
+		"back": "Back",
+		"connection": "Connection",
+		"display": "Display",
+		"rooms": "Rooms",
+		"app": "App",
+		"active": "active",
+		"addProfile": "Add profile",
+		"mode": "Mode",
+		"dark": "Dark",
+		"light": "Light",
+		"palette": "Colour world",
+		"language": "Language",
+		"allowEditing": "Allow editing",
+		"allowEditingHint": "Move and change components",
+		"grid": "Grid",
+		"gridHint": "snap while moving",
+		"gridSize": "Grid size",
+		"toasts": "Messages",
+		"toastsHint": "Show connection messages",
+		"sharedConfig": "Shared configuration",
+		"sharedConfigHint": "Load the rooms from a FHEM reading",
+		"device": "Device",
+		"reading": "Reading",
+		"export": "Export rooms",
+		"exportHint": "as a file, as in the old app",
+		"import": "Import rooms",
+		"importHint": "Pick an export file, also from the old app",
+		"version": "Version {version}",
+		"releaseNotes": "What's new",
+		"releaseNotesHint": "What changed in this version"
+	},
+	"palettes": {
+		"glut": "Ember",
+		"limette": "Lime",
+		"polar": "Polar",
+		"aurora": "Aurora"
+	},
+	"profile": {
+		"title": "Connection profile",
+		"new": "New profile",
+		"address": "Address",
+		"addressHint": "IP or name, e.g. 192.168.1.20",
+		"port": "Port",
+		"type": "Connection",
+		"wss": "Encrypted (wss)",
+		"basicAuth": "Basic auth",
+		"user": "User",
+		"password": "Password",
+		"test": "Test",
+		"testOk": "Connection works",
+		"testFail": "No connection",
+		"save": "Save",
+		"delete": "Delete",
+		"httpsHint": "From an https page the browser only allows encrypted connections (wss). On a home network without wss, open FhemNative straight from FHEM."
+	},
+	"import": {
+		"confirm": "Import no rooms? | Import one room? | Import {n} rooms?",
+		"confirmText": "The rooms on this device are replaced.",
+		"replace": "Replace",
+		"cancel": "Cancel",
+		"done": "Rooms imported",
+		"invalid": "This is not a FhemNative export file.",
+		"wrongType": "The file holds single components, not rooms."
+	},
+	"sharedConfig": {
+		"invalid": "The shared configuration in FHEM is invalid."
+	},
+	"release": {
+		"title": "New in FhemNative {version}",
+		"ok": "Continue"
 	}
 }

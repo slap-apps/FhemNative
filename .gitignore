@@ -59,3 +59,7 @@ Thumbs.db
 .nuxt
 .nitro
 .cache
+
+# the FHEM bundle build (apps/app, FHEM_BUNDLE=1)
+.nuxt-fhem
+.output-fhem

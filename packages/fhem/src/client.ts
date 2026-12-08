@@ -263,7 +263,7 @@ export class FhemClient {
 		this.queue.clear();
 		if (!names.length) return;
 
-		const arg = names.length > 1 ? `(${names.join('|')})` : names[0];
+		const arg = names.length > 1 ? `(${names.join('|')})` : names[0]!;
 		this.inflight.set(arg, { names, timer: setTimeout(() => this.settle(arg), this.timings.request) });
 		this.send(protocols[profile.type].list(arg));
 	}

@@ -15,3 +15,4 @@ export {
 } from './client';
 export { parseSharedConfig, writeSharedConfig } from './shared-config';
 export { createDemoSocket, demoProfile } from './demo';
+export { createExport, exportFileName, parseExport, type ExportFile } from './export';

@@ -6,7 +6,8 @@
 		"tsBuildInfoFile": "out-tsc/tsconfig.tsbuildinfo",
 		"module": "esnext",
 		"moduleResolution": "bundler",
-		"lib": ["es2022", "dom"]
+		"lib": ["es2022", "dom"],
+		"noUncheckedIndexedAccess": true
 	},
 	"include": ["src/**/*.ts"]
 }

@@ -1,0 +1,28 @@
+<script setup lang="ts">
+	// Every bottom sheet, as in Smart-Sprinkler: a rounded box floating above the screen's bottom edge, the grip, a
+	// centred title and subtitle, then the content and its buttons. `as="form"` makes the content a form that emits
+	// `submit`. Title and subtitle also name the sheet for screen readers.
+	withDefaults(defineProps<{ title: string; subtitle?: string; as?: 'div' | 'form' }>(), { subtitle: '', as: 'div' });
+	const open = defineModel<boolean>('open', { required: true });
+	const emit = defineEmits<{ submit: [] }>();
+</script>
+
+<template>
+	<UDrawer
+		v-model:open="open" inset :title="title" :description="subtitle" :handle="false"
+		:ui="{ content: 'inset-x-2.5 sm:inset-x-6 mx-auto max-w-lg mb-[max(0.625rem,env(safe-area-inset-bottom))] rounded-[40px] bg-elevated ring-0 p-2 pb-5', overlay: 'bg-(--ui-bg)/80' }">
+		<template #content>
+			<div class="relative px-5 pt-6 pb-1 text-center">
+				<span class="absolute top-2.5 left-1/2 h-1 w-9.5 -translate-x-1/2 rounded-full bg-accented"/>
+				<h2 class="text-[22px] font-medium tracking-tight break-words">{{ title }}</h2>
+				<p v-if="subtitle" class="mt-1 text-[13px] text-muted">{{ subtitle }}</p>
+			</div>
+			<component :is="as" class="mx-auto mt-3 flex w-full max-w-md flex-col gap-3 px-1.5" @submit.prevent="emit('submit')">
+				<slot/>
+				<div v-if="$slots.actions" class="mt-1 flex items-center justify-end gap-2 whitespace-nowrap">
+					<slot name="actions"/>
+				</div>
+			</component>
+		</template>
+	</UDrawer>
+</template>

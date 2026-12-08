@@ -47,7 +47,7 @@ function setup(profiles: ConnectionProfile[]) {
 		},
 		onLog: (level, message) => log.push(`${level}: ${message}`),
 	});
-	return { client, sockets, log, last: () => sockets[sockets.length - 1] };
+	return { client, sockets, log, last: () => sockets[sockets.length - 1]! };
 }
 
 /** FHEMWEB's answer to `jsonlist2 <arg>`: one JSON line holding the output as a string */
@@ -77,7 +77,7 @@ describe('FhemClient with FHEMWEB', () => {
 		expect(last().sent).toEqual(['jsonlist2 (Lamp|Heater)']);
 
 		last().receive(jsonlist('(Lamp|Heater)', [{ name: 'Lamp', readings: { state: 'on', level: '42' } }]));
-		expect((await lamp)?.readings.level.Value).toBe(42);
+		expect((await lamp)?.readings.level?.Value).toBe(42);
 		expect(await heater).toBeNull();
 
 		// known now: no second request
@@ -107,8 +107,8 @@ describe('FhemClient with FHEMWEB', () => {
 				.join('\n'),
 		);
 		expect(seen).toHaveLength(1);
-		expect(seen[0].readings.state.Value).toBe('off');
-		expect(seen[0].readings.level).toEqual({ Value: 10, Time: '2026-12-08 10:00:00' });
+		expect(seen[0]!.readings.state?.Value).toBe('off');
+		expect(seen[0]!.readings.level).toEqual({ Value: 10, Time: '2026-12-08 10:00:00' });
 
 		client.unlisten('component-1');
 		last().receive(JSON.stringify(['Lamp-level', '11', '11']));
@@ -125,7 +125,7 @@ describe('FhemClient with FHEMWEB', () => {
 		await tv;
 		last().receive([['TV', 'standby', '<div/>'], ['TV-power', 'standby', 'standby']].map((l) => JSON.stringify(l)).join('\n'));
 		expect(Object.keys(client.devices.get('TV')!.readings)).toEqual(['power']);
-		expect(client.devices.get('TV')!.readings.power.Value).toBe('standby');
+		expect(client.devices.get('TV')!.readings.power?.Value).toBe('standby');
 	});
 
 	it('escapes semicolons in values, but not in raw commands', () => {
@@ -253,7 +253,7 @@ describe('FhemClient with the websocket module', () => {
 		last().open();
 		const lamp = client.getDevice('Lamp');
 		await vi.advanceTimersByTimeAsync(50);
-		expect(JSON.parse(last().sent[0])).toEqual({ type: 'command', payload: { command: 'list', arg: 'Lamp' } });
+		expect(JSON.parse(last().sent[0]!)).toEqual({ type: 'command', payload: { command: 'list', arg: 'Lamp' } });
 
 		last().receive(JSON.stringify({ type: 'listentry', payload: { arg: 'Lamp', name: 'Lamp', index: 0, num: 1, internals: { NR: 4 }, readings: { state: { Value: 'on', Time: '' } } } }));
 		expect((await lamp)?.id).toBe(4);
@@ -261,7 +261,7 @@ describe('FhemClient with the websocket module', () => {
 		expect(last().sent.map((s) => JSON.parse(s).payload.command)).toEqual(['list', 'subscribe']);
 
 		const states: unknown[] = [];
-		client.listen('c', 'Lamp', (device) => states.push(device.readings.state.Value));
+		client.listen('c', 'Lamp', (device) => states.push(device.readings.state?.Value));
 		last().receive(JSON.stringify({ type: 'event', payload: { name: 'Lamp', changed: { STATE: 'off' } } }));
 		expect(states).toEqual(['off']);
 	});
@@ -274,13 +274,13 @@ describe('demo backend', () => {
 		await vi.waitFor(() => expect(client.status).toBe('connected'));
 
 		const [demo, temp, missing] = await Promise.all([client.getDevice('DEMO'), client.getDevice('TEMP'), client.getDevice('NOPE')]);
-		expect(demo?.readings.value_int.Value).toBe(10);
-		expect(temp?.readings.desiredTemp.Value).toBe(25);
+		expect(demo?.readings.value_int?.Value).toBe(10);
+		expect(temp?.readings.desiredTemp?.Value).toBe(25);
 		expect(missing).toBeNull();
 
 		const changes: string[] = [];
-		client.listen('a', 'DEMO', (d) => changes.push(String(d.readings.state.Value)));
-		client.listen('b', 'TEMP', (d) => changes.push(String(d.readings.desiredTemp.Value)));
+		client.listen('a', 'DEMO', (d) => changes.push(String(d.readings.state?.Value)));
+		client.listen('b', 'TEMP', (d) => changes.push(String(d.readings.desiredTemp?.Value)));
 		client.set('DEMO', 'on');
 		client.set('TEMP', 'desiredTemp 22');
 		await vi.waitFor(() => expect(changes).toEqual(['on', '22']));
@@ -316,7 +316,7 @@ describe('shared config', () => {
 		const { client, last } = setup([home]);
 		client.connect();
 		last().open();
-		const withCss = { ...config, rooms: [{ ...config.rooms[0], color: 'a;b' }] };
+		const withCss = { ...config, rooms: [{ ...config.rooms[0]!, color: 'a;b' }] };
 		expect(writeSharedConfig(client, { enabled: true, device: 'FN', reading: 'config' }, withCss)).toBe(true);
 		expect(last().sent[0]).toBe(`set FN config ${JSON.stringify(withCss).replaceAll(';', ';;')}`);
 		expect(writeSharedConfig(client, { enabled: false, device: 'FN', reading: 'config' }, withCss)).toBe(false);

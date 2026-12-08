@@ -34,4 +34,4 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm nx run-many -t typecheck test build
+      - run: pnpm nx run-many -t typecheck test build build:fhem

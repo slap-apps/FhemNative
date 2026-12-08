@@ -7,6 +7,12 @@ export default defineAppConfig({
 			secondary: 'amber',
 			neutral: 'stone',
 		},
+		switch: {
+			slots: {
+				// off: a sunken track with an outline, visible on cards (elevated) and in sheets (accented) alike
+				base: 'data-[state=unchecked]:bg-muted data-[state=unchecked]:ring-1 data-[state=unchecked]:ring-inset data-[state=unchecked]:ring-(--ui-border-accented)',
+			},
+		},
 		button: {
 			slots: {
 				// pills, as in the design and Smart-Sprinkler

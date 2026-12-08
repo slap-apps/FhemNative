@@ -1,5 +1,101 @@
 {
+	"status": {
+		"idle": "nicht verbunden",
+		"connecting": "verbinde …",
+		"connected": "verbunden",
+		"reconnecting": "neuer Versuch …"
+	},
 	"home": {
-		"comingSoon": "Die neue FhemNative App entsteht gerade."
+		"noProfile": {
+			"title": "Mit FHEM verbinden",
+			"text": "Lege ein Verbindungsprofil an, dann lädt FhemNative deine Geräte.",
+			"action": "Profil anlegen"
+		},
+		"noRooms": {
+			"title": "Noch keine Räume",
+			"text": "Importiere die Export-Datei aus der alten App oder lade die Räume aus einem FHEM-Reading (geteilte Konfiguration).",
+			"action": "Zu den Einstellungen"
+		},
+		"components": "Keine Komponenten | Eine Komponente | {n} Komponenten",
+		"componentsSoon": "Die Komponenten selbst zeigt FhemNative mit dem nächsten Update."
+	},
+	"rooms": {
+		"title": "Räume",
+		"subtitle": "Keine Räume | Ein Raum | {n} Räume",
+		"open": "Räume öffnen"
+	},
+	"settings": {
+		"title": "Einstellungen",
+		"open": "Einstellungen öffnen",
+		"back": "Zurück",
+		"connection": "Verbindung",
+		"display": "Darstellung",
+		"rooms": "Räume",
+		"app": "App",
+		"active": "aktiv",
+		"addProfile": "Profil hinzufügen",
+		"mode": "Modus",
+		"dark": "Dunkel",
+		"light": "Hell",
+		"palette": "Farbwelt",
+		"language": "Sprache",
+		"allowEditing": "Bearbeiten erlauben",
+		"allowEditingHint": "Komponenten verschieben und ändern",
+		"grid": "Raster",
+		"gridHint": "beim Verschieben einrasten",
+		"gridSize": "Rastergröße",
+		"toasts": "Meldungen",
+		"toastsHint": "Verbindungsmeldungen einblenden",
+		"sharedConfig": "Geteilte Konfiguration",
+		"sharedConfigHint": "Räume aus einem FHEM-Reading laden",
+		"device": "Gerät",
+		"reading": "Reading",
+		"export": "Räume exportieren",
+		"exportHint": "als Datei, wie in der alten App",
+		"import": "Räume importieren",
+		"importHint": "Export-Datei auswählen, auch aus der alten App",
+		"version": "Version {version}",
+		"releaseNotes": "Neuigkeiten",
+		"releaseNotesHint": "Was sich in dieser Version geändert hat"
+	},
+	"palettes": {
+		"glut": "Glut",
+		"limette": "Limette",
+		"polar": "Polar",
+		"aurora": "Aurora"
+	},
+	"profile": {
+		"title": "Verbindungsprofil",
+		"new": "Neues Profil",
+		"address": "Adresse",
+		"addressHint": "IP oder Name, z. B. 192.168.1.20",
+		"port": "Port",
+		"type": "Verbindung",
+		"wss": "Verschlüsselt (wss)",
+		"basicAuth": "Basic Auth",
+		"user": "Benutzer",
+		"password": "Passwort",
+		"test": "Testen",
+		"testOk": "Verbindung klappt",
+		"testFail": "Keine Verbindung",
+		"save": "Speichern",
+		"delete": "Löschen",
+		"httpsHint": "Von einer https-Seite aus erlaubt der Browser nur verschlüsselte Verbindungen (wss). Im Heimnetz ohne wss öffnest du FhemNative direkt aus FHEM."
+	},
+	"import": {
+		"confirm": "Keine Räume importieren? | Einen Raum importieren? | {n} Räume importieren?",
+		"confirmText": "Die Räume auf diesem Gerät werden ersetzt.",
+		"replace": "Ersetzen",
+		"cancel": "Abbrechen",
+		"done": "Räume importiert",
+		"invalid": "Das ist keine FhemNative-Export-Datei.",
+		"wrongType": "Die Datei enthält einzelne Komponenten, keine Räume."
+	},
+	"sharedConfig": {
+		"invalid": "Die geteilte Konfiguration in FHEM ist ungültig."
+	},
+	"release": {
+		"title": "Neu in FhemNative {version}",
+		"ok": "Weiter"
 	}
 }

@@ -247,6 +247,22 @@ Decided (2026-12-08), reviewed in `design/preview.html` (plain HTML, open in a b
    "New design".
 3. **App shell**: PWA manifest/SW, FHEM bundle build target, i18n, color mode + custom colors, connection profiles
    with "test connection", settings, storage, import/export (file, QR show + scan), release notes.
+   *Done* except QR, which moves to phase 5 (the old app only exported single components as QR, in the editor):
+   - `useSettings` / `useRooms` / `useFhem` (apps/app/app/composables): the old settings with their old shapes in
+     localStorage under `fhemnative.*` (the FHEM bundle shares storage with every FHEMWEB page); one `FhemClient`
+     for the app; the shared config is read and applied live. Writing it back comes with the editor (phase 5).
+   - Pages: room view (header, dock, rooms sheet; components render in phase 4), settings (profiles with test,
+     mode, colour world, language, messages, editing, grid, shared config, export/import, release notes).
+   - Export/import in `@org/fhem` (`createExport`, `parseExport`, `exportFileName`), tested with a 4.3.8 file.
+   - Release notes: `apps/app/release-notes/<version>.<de|en>.md`, shown once per new version (not on first start).
+   - FHEM bundle: `nx run app:build:fhem` (FHEM_BUNDLE=1 → `.output-fhem/public`), base `/fhem/fhemnative/`, hash
+     router, no service worker; without a profile it connects to the FHEM that serves it. Checked with a server that
+     mimics FHEMWEB (MIME table, no folder index): fonts load as `text/woff2`, hash routes survive reloads, and it
+     connects to the real FHEM and loads the shared config. Assumes FHEMWEB's default `webname` (`fhem`).
+   - Checked in the browser against the real FHEM: profile test, connect, shared config (3 rooms), room switching,
+     import of an old-format file. Read-only: nothing was written to FHEM.
+   - Room groups (`useRoomAsGroup`) are listed flat until the room editor (phase 5). Basic-auth passwords sit in
+     localStorage as in the old app.
 4. **Room rendering (read-only)**: rooms, sidebar, groups, absolute-positioned grid, nested containers.
    Port components in batches:
    - simple: label, icon, switch, button, box, line, image, iframe, html, table

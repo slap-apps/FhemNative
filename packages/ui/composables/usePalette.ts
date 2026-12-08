@@ -3,5 +3,5 @@ export const palettes = ['glut', 'limette', 'polar', 'aurora'] as const;
 export type Palette = (typeof palettes)[number];
 
 export function usePalette() {
-	return useLocalStorage<Palette>('fhemnative-palette', 'glut');
+	return useLocalStorage<Palette>('fhemnative.palette', 'glut');
 }
