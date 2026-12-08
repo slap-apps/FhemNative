@@ -21,7 +21,7 @@
 					</span>
 					<span class="min-w-0 flex-1">
 						<b class="block truncate text-[15px] font-medium" :class="room.UID === current?.UID && 'text-primary'">{{ room.name }}</b>
-						<span class="block text-xs text-muted">{{ t('home.components', room.components.length) }}</span>
+						<span class="block text-xs text-muted">{{ t('rooms.components', room.components.length) }}</span>
 					</span>
 					<UIcon name="i-lucide-chevron-right" class="size-5 text-muted"/>
 				</button>

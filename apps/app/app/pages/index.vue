@@ -1,5 +1,5 @@
 <script setup lang="ts">
-	// The room on screen. Until the components are ported (MIGRATION.md, phase 4) it lists what the room holds.
+	// The room on screen, drawn by @org/rooms.
 	const { rooms, current } = useRooms();
 	const { profiles } = useSettings();
 	const { fhemBundle } = useRuntimeConfig().public;
@@ -8,7 +8,7 @@
 </script>
 
 <template>
-	<main class="mx-auto max-w-3xl px-4 pb-32">
+	<main class="px-4">
 		<AppHeader :title="current?.name ?? 'FhemNative'">
 			<NuxtLink to="/settings" :aria-label="t('settings.open')" class="flex size-11 flex-none items-center justify-center rounded-full bg-elevated">
 				<UIcon name="i-lucide-sliders-horizontal" class="size-5"/>
@@ -27,18 +27,11 @@
 			<UButton to="/settings" size="lg">{{ t('home.noRooms.action') }}</UButton>
 		</div>
 
-		<template v-else>
-			<div class="flex items-baseline justify-between px-2 pt-4">
-				<h2 class="text-[17px] font-medium">{{ t('home.components', current.components.length) }}</h2>
-			</div>
-			<div class="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-				<div v-for="component in current.components" :key="component.UID" class="flex h-28 flex-col justify-between rounded-[26px] bg-elevated p-4">
-					<span class="text-xs text-muted">{{ component.name }}</span>
-					<span class="truncate text-[15px] font-medium">{{ component.inputs.headline || component.inputs.device || component.inputs.label || '—' }}</span>
-				</div>
-			</div>
-			<p class="mt-4 px-2 text-xs text-dimmed">{{ t('home.componentsSoon') }}</p>
-		</template>
+		<!-- the room as the old app laid it out: percent of this box, the full width, from below the header to above
+			 the dock; what lies further down scrolls -->
+		<div v-else class="-mx-4 h-[calc(100dvh-4.5rem-env(safe-area-inset-top)-5.5rem)] overflow-x-hidden overflow-y-auto">
+			<RoomCanvas :components="current.components"/>
+		</div>
 
 		<!-- the dock floats above a fade into the page, as in Smart-Sprinkler -->
 		<template v-if="rooms.length">

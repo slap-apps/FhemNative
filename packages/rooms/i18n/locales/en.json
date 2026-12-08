@@ -1,0 +1,20 @@
+{
+	"fhemState": {
+		"offline": "No connection to FHEM",
+		"no-device": "Device {name} not found",
+		"no-reading": "Reading of {name} not found",
+		"unknown": "{name} is not available here yet"
+	},
+	"fhemUi": {
+		"favorites": "Command favourites",
+		"deleteFavorite": "Delete {command}",
+		"noFavorites": "No favourites yet: commands you send show up here.",
+		"decrease": "Less",
+		"increase": "More",
+		"hours": "Hours",
+		"minutes": "Minutes",
+		"hue": "Hue",
+		"lightness": "Lightness",
+		"favorite": "Keep as favourite"
+	}
+}

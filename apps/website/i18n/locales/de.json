@@ -1,5 +1,12 @@
 {
 	"home": {
 		"comingSoon": "Die neue FhemNative App entsteht gerade."
+	},
+	"demo": {
+		"title": "Demo",
+		"home": "Zur Startseite",
+		"rooms": "Räume",
+		"note": "Demo · simuliertes FHEM in deinem Browser",
+		"open": "Demo ausprobieren"
 	}
 }

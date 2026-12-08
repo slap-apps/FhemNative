@@ -15,14 +15,13 @@
 			"title": "Noch keine Räume",
 			"text": "Importiere die Export-Datei aus der alten App oder lade die Räume aus einem FHEM-Reading (geteilte Konfiguration).",
 			"action": "Zu den Einstellungen"
-		},
-		"components": "Keine Komponenten | Eine Komponente | {n} Komponenten",
-		"componentsSoon": "Die Komponenten selbst zeigt FhemNative mit dem nächsten Update."
+		}
 	},
 	"rooms": {
 		"title": "Räume",
 		"subtitle": "Keine Räume | Ein Raum | {n} Räume",
-		"open": "Räume öffnen"
+		"open": "Räume öffnen",
+		"components": "Keine Komponenten | Eine Komponente | {n} Komponenten"
 	},
 	"settings": {
 		"title": "Einstellungen",

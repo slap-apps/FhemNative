@@ -1,5 +1,12 @@
 {
 	"home": {
 		"comingSoon": "The new FhemNative app is on its way."
+	},
+	"demo": {
+		"title": "Demo",
+		"home": "Home",
+		"rooms": "Rooms",
+		"note": "Demo · a simulated FHEM in your browser",
+		"open": "Try the demo"
 	}
 }

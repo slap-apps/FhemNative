@@ -15,6 +15,7 @@
 		"@nuxt/ui": "catalog:nuxt",
 		"@nuxtjs/i18n": "catalog:nuxt",
 		"@org/fhem": "workspace:*",
+		"@org/rooms": "workspace:*",
 		"@org/ui": "workspace:*",
 		"@vite-pwa/nuxt": "catalog:nuxt",
 		"@vueuse/nuxt": "catalog:nuxt"

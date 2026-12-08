@@ -10,6 +10,7 @@ A pnpm workspace run by Nx. Always go through Nx: `pnpm nx <target> <project>`.
 | `apps/website` | `website` | fhemnative.de, landing page and docs |
 | `packages/fhem` | `@org/fhem` | talking to FHEM, framework-free TypeScript |
 | `packages/ui` | `@org/ui` | the design system, a Nuxt layer both apps extend |
+| `packages/rooms` | `@org/rooms` | rooms and the FHEM components, a Nuxt layer both apps extend (the website for its demo) |
 | `fhem/` | | FHEM-side Perl modules (the websocket module) |
 | `legacy/` | | the old Angular app, for reference only; Nx ignores it |
 

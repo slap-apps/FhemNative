@@ -4,7 +4,10 @@ import { defineNuxtConfig } from 'nuxt/config';
 // fhemnative.de: landing page and docs, prerendered (MIGRATION.md, phase 8 brings SEO, docs and legal pages).
 export default defineNuxtConfig({
 	// absolute, so it also resolves when Nx loads this config from the workspace root
-	extends: [fileURLToPath(new URL('../../packages/ui/nuxt.config.ts', import.meta.url))],
+	extends: [
+		fileURLToPath(new URL('../../packages/ui/nuxt.config.ts', import.meta.url)),
+		fileURLToPath(new URL('../../packages/rooms/nuxt.config.ts', import.meta.url)),
+	],
 	workspaceDir: '../../',
 	compatibilityDate: '2026-01-01',
 	modules: ['@nuxtjs/i18n', '@nuxt/ui', '@vueuse/nuxt'],
@@ -28,6 +31,11 @@ export default defineNuxtConfig({
 			{ code: 'de', language: 'de', file: 'de.json', dir: 'ltr' },
 			{ code: 'en', language: 'en', file: 'en.json', dir: 'ltr' },
 		],
+	},
+	// the demo talks to a fake FHEM in the browser: nothing to render on the server
+	routeRules: {
+		'/demo': { ssr: false },
+		'/en/demo': { ssr: false },
 	},
 	nitro: {
 		prerender: {

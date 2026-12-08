@@ -13,6 +13,8 @@
 		"@iconify-json/lucide": "catalog:icons",
 		"@nuxt/ui": "catalog:nuxt",
 		"@nuxtjs/i18n": "catalog:nuxt",
+		"@org/fhem": "workspace:*",
+		"@org/rooms": "workspace:*",
 		"@org/ui": "workspace:*",
 		"@vueuse/nuxt": "catalog:nuxt"
 	},

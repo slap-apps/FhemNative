@@ -14,7 +14,10 @@ const { version } = JSON.parse(readFileSync(new URL('./package.json', import.met
 
 export default defineNuxtConfig({
 	// absolute, so it also resolves when Nx loads this config from the workspace root
-	extends: [fileURLToPath(new URL('../../packages/ui/nuxt.config.ts', import.meta.url))],
+	extends: [
+		fileURLToPath(new URL('../../packages/ui/nuxt.config.ts', import.meta.url)),
+		fileURLToPath(new URL('../../packages/rooms/nuxt.config.ts', import.meta.url)),
+	],
 	workspaceDir: '../../',
 	compatibilityDate: '2026-01-01',
 	ssr: false,

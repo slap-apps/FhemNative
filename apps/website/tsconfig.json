@@ -1,18 +1,21 @@
 {
-	"extends": "../../tsconfig.base.json",
-	"files": [],
-	"references": [
-		{
-			"path": "./.nuxt/tsconfig.app.json"
-		},
-		{
-			"path": "./.nuxt/tsconfig.server.json"
-		},
-		{
-			"path": "./.nuxt/tsconfig.shared.json"
-		},
-		{
-			"path": "./.nuxt/tsconfig.node.json"
-		}
-	]
+  "extends": "../../tsconfig.base.json",
+  "files": [],
+  "references": [
+    {
+      "path": "../../packages/fhem"
+    },
+    {
+      "path": "./.nuxt/tsconfig.app.json"
+    },
+    {
+      "path": "./.nuxt/tsconfig.server.json"
+    },
+    {
+      "path": "./.nuxt/tsconfig.shared.json"
+    },
+    {
+      "path": "./.nuxt/tsconfig.node.json"
+    }
+  ]
 }

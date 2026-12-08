@@ -7,6 +7,12 @@
 
 	// the connection runs as long as the app does
 	useFhem();
+	// a Button Menu in a room switches the room on screen; it names the room as the old app stored it (by name)
+	const { rooms, currentUID } = useRooms();
+	provideRoomNavigation((target) => {
+		const room = rooms.value.find((r) => r.UID === target || r.name === target);
+		if (room) currentUID.value = room.UID;
+	});
 
 	// the browser and system bars follow the theme: the page background of the world and mode
 	const themeColor = ref('#120a06');

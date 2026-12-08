@@ -30,6 +30,8 @@ export const useFhem = createSharedComposable(() => {
 		status.value = value;
 		profile.value = client.profile;
 	});
+	// the rooms' components (@org/rooms) talk to FHEM through this client
+	provideConnection(client);
 
 	watch(profiles, (value) => {
 		client.profiles = value;

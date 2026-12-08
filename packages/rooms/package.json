@@ -1,0 +1,17 @@
+{
+	"name": "@org/rooms",
+	"version": "0.0.1",
+	"private": true,
+	"type": "module",
+	"main": "./nuxt.config.ts",
+	"dependencies": {
+		"@iconify-json/fa-solid": "catalog:icons",
+		"@iconify-json/ion": "catalog:icons",
+		"@iconify-json/mdi": "catalog:icons",
+		"@org/fhem": "workspace:*",
+		"@org/ui": "workspace:*"
+	},
+	"peerDependencies": {
+		"nuxt": "^4.0.0"
+	}
+}

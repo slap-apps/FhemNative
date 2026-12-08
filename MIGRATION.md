@@ -37,7 +37,8 @@ FhemNative/
 │  └─ website/      @org/website  Nuxt 4 landing + docs, prerendered        → fhemnative.de
 ├─ packages/
 │  ├─ fhem/         @org/fhem     framework-free TS: types, both connection protocols, demo backend (vitest)
-│  └─ ui/           @org/ui       Nuxt layer: FhemNative design system (theme.css, app.config.ts), shared components, i18n base
+│  ├─ ui/           @org/ui       Nuxt layer: FhemNative design system (theme.css, app.config.ts), shared components, i18n base
+│  └─ rooms/        @org/rooms    Nuxt layer: room canvas, the 28 FHEM components, their definitions, icons, demo data
 │  └─ relay/        (later, if chosen) Cloudflare Worker + Durable Objects for remote access
 ├─ fhem/            (later, if chosen) the FHEM relay module, shipped through controls_fhemnative.txt
 ├─ supabase/        migrations + Edge Functions (accounts, Stripe), as in Smart-Sprinkler
@@ -264,16 +265,33 @@ Decided (2026-12-08), reviewed in `design/preview.html` (plain HTML, open in a b
    - Room groups (`useRoomAsGroup`) are listed flat until the room editor (phase 5). Basic-auth passwords sit in
      localStorage as in the old app.
 4. **Room rendering (read-only)**: rooms, sidebar, groups, absolute-positioned grid, nested containers.
-   Port components in batches:
-   - simple: label, icon, switch, button, box, line, image, iframe, html, table
-   - inputs: slider, select, input, time-picker, button-multistate, button-menu
-   - complex: thermostat, circle-slider, color-picker, circle-menu, clock, weather chart
-   - containers: box-container, popup, picker, swiper, tabs, grouper
-
-   Milestone: a real exported config from the old app looks and works the same.
+   *Done* in the new layer `@org/rooms`, shared by the app and the website (MIGRATION.md target tree):
+   - `definitions/`: the old `_settings`, copied as they were (defaults, minimum sizes, editor groups). Stored rooms
+     keep only inputs that differ from these defaults; `resolveInputs` fills them back in. Colour defaults are now ''
+     (= the theme), so rooms that never chose a colour follow the colour world; colours a room set stay.
+   - `RoomCanvas` / `FhemComponent`: places stored components in percent of the room or container box (the old
+     layout) and loads the component file named like the stored name (`Color Picker` → `ColorPicker.vue`).
+   - The host hands in the FHEM client (`provideConnection`) and room switching (`provideRoomNavigation`; Button
+     Menu stores the target room's name); components use `useFhemDevice` (fetch, live updates, release) and show
+     `FhemState` while loading, offline, or when device/reading are missing.
+   - All 28 components ported in the new design (four parallel batches): Switch, Label, Icon, Box, Line, Image,
+     IFrame, Html, Table, Clock, Button, Button Multistate, Button Menu, Slider, Select, Input, Time Picker,
+     Thermostat, Circle Slider, Color Picker, Circle Menu, Weather (Proplanta), Box Container, Popup, Picker,
+     Swiper, Tabs, Grouper. Old radius default 5 = the design's 26px (`corners`).
+   - Icons: the old app's 161 icons (Ionicons, FontAwesome 5, MDI, KNX UF as own collection) mapped to Iconify and
+     bundled, so rooms show them offline (FHEM bundle on a LAN).
+   - Checked: the real rooms from the shared config render (read-only, no command sent to the real FHEM); every
+     interactive component was operated against the demo FHEM (switch, multistate, thermostat by keyboard, room
+     switching, popup with nested table, colour picker sheet).
+   - Known differences: Html/IFrame render config/FHEM content unsanitised as before; Clock shows local time (old:
+     Europe/Berlin); Image's local upload and the old fallback images moved to the editor / became icons; the
+     thermostat's tube look and wave animation became the dial; Input's old command favourites aren't migrated.
 5. **Editor**: component creator, settings forms (driven by the existing `_settings` definitions), move/resize/snap,
    multi-select, context menu, group/ungroup, z-order, undo/redo, copy/paste, hotkeys, room CRUD.
-6. **Sandbox/demo mode** on the demo backend.
+6. **Sandbox/demo mode** on the demo backend. *Started*: `@org/rooms` `utils/demo.ts` has demo devices (lamps,
+   dimmer, RGB, thermostat, AV, fan, timer, sensor, a 4-day Proplanta forecast) and two demo rooms using nearly every
+   component; the website's `/demo` runs them against `createDemoSocket` in the browser. Still to do: the app's own
+   demo mode and the playground (editing) once the editor exists.
 7. **Accounts + subscriptions**: Supabase dev project, `infra/` + `tools/sb.sh`, auth, `subscriptions` table,
    the three Stripe functions, `useEntitlement`, account page (subscribe, manage, sign out). Stripe test mode on dev.
    The first paid feature comes after launch, once chosen.

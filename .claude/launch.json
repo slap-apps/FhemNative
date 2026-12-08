@@ -4,13 +4,21 @@
     {
       "name": "app",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["nx", "serve", "app", "--port", "3010"],
+      "runtimeArgs": [
+        "nx",
+        "serve",
+        "app"
+      ],
       "port": 3010
     },
     {
       "name": "website",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["nx", "serve", "website", "--port", "3000"],
+      "runtimeArgs": [
+        "nx",
+        "serve",
+        "website"
+      ],
       "port": 3000
     }
   ]
