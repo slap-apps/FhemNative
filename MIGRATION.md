@@ -1,0 +1,253 @@
+# FhemNative → Nuxt PWA migration plan
+
+Goal: replace the Angular/Ionic/Capacitor/Electron app (Play Store account gone) with an installable Nuxt 4 PWA,
+in a pnpm + Nx workspace set up the same way as `Slap-Apps-Websites-Nuxt` and `Smart-Sprinkler`, with a new look,
+Stripe subscriptions under Slap Apps, and the same release flow as Smart-Sprinkler. The repo stays public.
+
+## What exists today (Angular 17, ~28k LOC)
+
+- **FHEM connection**: `libs/services/src/lib/fhem.service.ts`, WebSocket only. Two profile types: `fhemweb`
+  (FHEMWEB `?XHR=1&inform=…`, raw `jsonlist2`) and `websocket` (FHEM websocket module, JSON subprotocol).
+  Profiles are tried in order, reconnect loop, 50 ms request batching, basic auth in the URL, no CSRF handling.
+  Shared config: the whole room config is stored as JSON in a FHEM reading and synced live.
+- **Data**: `@ionic/storage` keys `rooms`, `connectionProfiles`, `theme`, `language`, `grid`, `sharedConfig`,
+  `customColors`, `colorFavs`, `commandFavs`, … Types in `libs/types`. Export/import JSON `{type, versionCode, data}`,
+  also as a QR code (ML Kit scanner).
+- **29 FHEM components** (`libs/fhem-components`): box, clock, line, button, button-menu, button-multistate,
+  circle-menu, switch, color-picker, input, select, time-picker, circle-slider, slider, thermostat, weather chart
+  (ngx-charts/d3 + swiper), html, icon, iframe, image, label, table, and the containers box-container, picker, popup,
+  swiper, tabs, grouper.
+- **Editor**: grid with snapping, move/resize, multi-select, context menu, undo/redo, copy/paste, Ctrl hotkeys,
+  room sidebar with groups and colors, component creator.
+- **Other**: sandbox/demo mode (fake FHEM service), release notes, dark/bright theme + custom colors,
+  icon packs (Ionicons, FontAwesome, MDI, KNX-UF), i18n (`de.json` ~2600 lines, `en.json` is empty).
+- **Docs site** (`apps/fhem-native-docs`, Firebase Hosting): landing, YAML docs/guides, per-component docs,
+  playground (sandbox), config converter, icon browser, legal pages.
+- **In-app purchases**: monthly support subscriptions `membership_monthly_1/2/5/10` (Play, App Store) through
+  cordova-plugin-purchase. Nothing is gated behind them today.
+- **Gone with the stores**: Electron desktop app, Capacitor plugins. Haptics, Keyboard, ScreenOrientation,
+  Firebase SDK, recaptcha, cookie service are installed but unused.
+
+## Target workspace
+
+```
+FhemNative/
+├─ apps/
+│  ├─ app/          @org/app      Nuxt 4 SPA (ssr: false) + @vite-pwa/nuxt  → app.fhemnative.de + FHEM bundle
+│  └─ website/      @org/website  Nuxt 4 landing + docs, prerendered        → fhemnative.de
+├─ packages/
+│  ├─ fhem/         @org/fhem     framework-free TS: types, both connection protocols, demo backend (vitest)
+│  └─ ui/           @org/ui       Nuxt layer: FhemNative design system (theme.css, app.config.ts), shared components, i18n base
+│  └─ relay/        (later, if chosen) Cloudflare Worker + Durable Objects for remote access
+├─ fhem/            (later, if chosen) the FHEM relay module, shipped through controls_fhemnative.txt
+├─ supabase/        migrations + Edge Functions (accounts, Stripe), as in Smart-Sprinkler
+├─ infra/           environments.json (dev/prod refs), env.sh, README.md (setup, release, secrets)
+├─ tools/           sb.sh, release script, FHEM bundle builder
+├─ legacy/          the Angular workspace, moved as-is for reference; deleted at the end
+├─ pnpm-workspace.yaml  catalogs: nuxt, tooling, icons, testing, utils, server (versions copied from Smart-Sprinkler)
+├─ nx.json          @nx/js/typescript + @nx/nuxt/plugin, as in the references
+└─ tsconfig.base.json, .nvmrc (24), .prettierrc, CLAUDE.md, CONTRIBUTING.md, LICENSE, .env.example, .gitignore
+```
+
+The FHEM components live in `apps/app` only. The website's playground links to `app.fhemnative.de/sandbox`
+instead of embedding the editor, so no third package is needed.
+
+## Library mapping
+
+| Angular / Ionic                         | Nuxt                                                         |
+|-----------------------------------------|--------------------------------------------------------------|
+| Ionic components, SCSS themes           | `@nuxt/ui` v4 + Tailwind 4 with the new design system (below) |
+| ngx-translate                           | `@nuxtjs/i18n`, keep `de.json`, translate `en.json`          |
+| `@ionic/storage`                        | VueUse `useLocalStorage`, same keys and JSON shapes          |
+| rxjs `WebSocketSubject`                 | native `WebSocket` in `@org/fhem`, Vue reactivity in the app |
+| angular2-hotkeys, transform directives  | VueUse `onKeyStroke` / pointer events composables            |
+| ngx-charts + d3 (weather only)          | copy Smart-Sprinkler's `charts` component if it fits, else d3-shape SVG |
+| swiper 8                                | CSS scroll-snap                                              |
+| angularx-qrcode                         | `@vueuse/integrations` `useQRCode`                          |
+| ML Kit barcode scanner                  | `BarcodeDetector` + `barcode-detector` polyfill (iOS)         |
+| Capacitor Filesystem / FilePicker       | Blob download / Web Share, `<input type="file">`              |
+| StatusBar, SplashScreen                 | `theme-color` meta, PWA manifest                              |
+| Ionicons, FA, MDI, KNX-UF               | Iconify collections + a custom KNX-UF collection, with a name map for old configs |
+| cordova-plugin-purchase                 | Stripe Checkout + Customer Portal through Supabase (below)   |
+| Electron                                | dropped (the PWA installs on desktop)                         |
+| Firebase Hosting                        | Cloudflare Pages, as in the references                       |
+
+## Compatibility rules (non-negotiable)
+
+1. Old exports (`FhemNative-Export-*.json`) and the shared-config reading must import unchanged. Keep the types
+   and `versionCode`; map only icon names. Users move over via export → import, since storage cannot be carried
+   across apps.
+2. Everything the app can do today stays free. Paid features are new features only.
+3. The app works fully without an account and without any backend: an account is only needed to subscribe.
+
+## Reaching FHEM: hosted + FHEM bundle on every release
+
+A PWA on `https://app.fhemnative.de` cannot open `ws://192.168.x.x:8083` (mixed content, plus Chrome's Private
+Network Access checks), and browsers do not reliably send `user:pass@` credentials in WebSocket URLs. So every
+release ships two builds from the same code:
+
+- **Hosted** (`app.fhemnative.de`): installable PWA. Needs `wss://` on FHEM (valid cert, e.g. a reverse proxy).
+- **FHEM bundle**: a static build (hash router, relative base, no service worker) served by FHEMWEB from its `www/`
+  folder. Same origin as FHEM: no mixed content, no CORS, the browser handles basic auth. Shipped as a zip on the
+  GitHub release **and** as a FHEM `controls_fhemnative.txt`, so users install and update with FHEM's own
+  `update all https://fhemnative.de/fhem/controls_fhemnative.txt`.
+
+Calls from the bundle to Supabase/Stripe are plain HTTPS from an HTTP page, which browsers allow. Stripe Checkout
+always returns to `app.fhemnative.de/account`; the bundle opens it in a new tab and picks up the subscription on focus.
+
+To verify in the phase 1 spike: the URL FHEMWEB serves `www/fhemnative/` under, FHEM's CSRF token (`fwcsrf`)
+over the websocket, and whether `wss://` with a self-signed cert is usable at all.
+
+## Subscriptions (Stripe, Slap Apps as merchant)
+
+Slap Apps is a company, so there are no donations: the old support memberships become regular subscriptions.
+
+- **Backend**: a Supabase project per environment (dev/prod), as in Smart-Sprinkler.
+  - Auth: email code sign-in (reuse the `Login/Code` pattern from Smart-Sprinkler's ui package).
+  - Table `subscriptions` (user, Stripe customer, price, status, `current_period_end`); RLS: users read their own row only.
+  - Edge Functions: `stripe-checkout` (creates a Checkout Session), `stripe-portal` (Customer Portal for cancel,
+    payment method, invoices), `stripe-webhook` (verifies the signature, the only writer of `subscriptions`).
+  - Stripe Tax for VAT (OSS), Stripe-generated invoices, prices and products defined in Stripe, not in code.
+- **App**: one composable `useEntitlement(feature)` that answers from the signed-in user's subscription, cached
+  with its period end so the FHEM bundle keeps working offline until then. Paid features check only through it.
+- **Two kinds of subscription** (prices undecided; they live in Stripe, not in code, so this blocks nothing):
+  - **Supporter**: what users paid for so far (1.99 €/month, optional). No features, maybe a badge in the app.
+  - **Plus**: the paid features. May include Supporter.
+- **Paid features are what a server does for you.** In a public MIT repo any client-only check can be patched out,
+  so the features worth charging for run on our side, where the check is real. Candidates, first one undecided:
+  - **Remote access relay** (strongest candidate, see below)
+  - cloud backup and sync of rooms across devices and FHEM instances (the reading-based shared config stays free)
+  - push notifications triggered by FHEM events (FHEM calls a webhook, an Edge Function sends web push)
+  - extra design themes / component packs (client-side only, so a soft gate; accepted as such)
+- **Legal**: AGB, Widerrufsbelehrung for digital services, privacy update (Stripe, Supabase, relay), imprint as Slap Apps.
+- **Existing subscribers**: Play subscriptions ended with the account. iOS stays live for now: App Store subscribers
+  are told (app store text, a last iOS update, website, release note) to cancel in the App Store and move to
+  app.fhemnative.de; there is no automatic move to Stripe. The iOS update only points to the new app and does not
+  mention paying outside the App Store, so it passes review.
+
+### Candidate: remote access relay
+
+Users control FHEM over the mobile network without opening ports, DynDNS or certificates. It also removes the
+`wss://` requirement for the hosted PWA, since the app talks only to our relay.
+
+- **FHEM side**: a small FHEM module (Perl, e.g. `98_FhemNativeRelay.pm`) that opens an *outbound* websocket to the
+  relay and passes messages to the local FHEM. Installed and updated through the same `controls_fhemnative.txt`.
+  Fits the agreement with FHEM; no extra software on the user's machine.
+- **Relay**: a Cloudflare Worker with one Durable Object per FHEM instance (websockets with hibernation, cheap when
+  idle). New project `apps/relay`, deployed with the same `main`/`release` flow.
+- **Auth**: the app sends the user's Supabase token, the FHEM module a per-instance key created in the app when
+  pairing. The relay checks `useEntitlement('relay')` on our side, so the gate is real.
+- **Privacy**: the relay sees every command to someone's home. Decide before building: end-to-end encryption
+  between app and module (the relay only forwards bytes) or a clear statement in the privacy policy. E2E is the
+  better selling point and keeps us out of the data.
+- **Limits**: rate limits and a message size cap per instance; the relay never stores messages.
+
+## Public repo: what is public, what stays ours
+
+Anyone must be able to `git clone && pnpm install && pnpm nx serve app` with **no secrets at all**:
+the app runs against a real FHEM or in demo mode, and account features hide themselves when no Supabase URL is set.
+
+| Kind | Examples | Where it lives |
+|---|---|---|
+| Public by design | Supabase URL + publishable key, Stripe publishable key, VAPID public key, project refs in `infra/environments.json` | committed or Cloudflare Pages variables; safe because RLS and the functions guard the data |
+| Secret, runtime | Stripe secret key, webhook signing secret, Supabase secret key, VAPID private key | Supabase function secrets only (`tools/sb.sh <env> secrets set`) |
+| Secret, deploy | `SUPABASE_ACCESS_TOKEN` | GitHub Environments `dev` / `production`; `production` limited to the `release` branch with required reviewers |
+| Local only | personal `.env`, prod data dumps | git-ignored; `.env.example` documents every variable without values |
+
+Rules that keep it that way:
+- CI that runs on pull requests (forks included) uses no secrets: install, typecheck, test, build, FHEM bundle build.
+  Deploy workflows run only on pushes to `main` / `release`, which only maintainers can push to.
+- Branch protection on `main` and `release`; `release` only moves by fast-forward through `pnpm release`.
+- Cloudflare Pages: no preview builds for fork PRs; production variables only on the `release` branch.
+- Contributors who work on account features run `supabase start` locally and their own Stripe test account
+  with `stripe listen`; CONTRIBUTING.md describes both.
+- One `gitleaks` scan of the full history before the restructure, and as a CI step from then on.
+- Add a root `LICENSE`: MIT, copyright Slap Apps (today only `apps/legacy/LICENSE`, MIT 2021 Syrex-o; the
+  agreement with FHEM covers the change).
+
+## Release pipeline (as in Smart-Sprinkler, plus the FHEM bundle)
+
+| Branch | Apps (Cloudflare Pages) | Supabase (GitHub Actions) | FHEM bundle |
+|---|---|---|---|
+| `main` | preview builds, dev variables | dev | built as a CI artifact |
+| `release` | app.fhemnative.de, fhemnative.de, prod variables | prod | GitHub release + controls file |
+
+1. Push to `main`: migrations and functions go to dev, Cloudflare builds previews. Check there.
+2. `pnpm release` fast-forwards `release` to GitHub's `main` (never unpushed local commits). It refuses if
+   `apps/app/package.json`'s version already has a tag, so every release carries a new version.
+3. The push to `release` deploys prod and runs a release workflow: builds the FHEM bundle, tags `v<version>`,
+   creates the GitHub release with the zip and the release notes, and publishes the files + `controls_fhemnative.txt`
+   under `fhemnative.de/fhem/`.
+4. Release notes are one file per version in the app (shown in the app's release notes page, as today) and are
+   reused for the GitHub release text.
+
+`infra/README.md` documents environments, the one-time prod setup (Supabase project, Stripe live keys and webhook,
+Cloudflare variables, auth email settings) and the release steps, like Smart-Sprinkler's.
+
+## New design
+
+The website and app get a new look together, built the way Smart-Sprinkler's "Night & Lime" rework is:
+one Nuxt UI design system in `packages/ui` (`theme.css` for the ink scale, font and surfaces, `app.config.ts` for
+role colors), colors by role only, dark and light, a self-hosted brand font. FhemNative gets its own identity
+(not Smart-Sprinkler's colors), still recognizably a Slap Apps product.
+
+1. Three directions as mockups of the same three screens: website hero, a room with components, settings.
+2. Pick one, write the tokens into `packages/ui`, new logo/app icon, PWA icons, OG image.
+3. The default component color palette (`ComponentColors`) comes from the new tokens. Colors users stored in their
+   rooms stay as they are.
+
+## Phases
+
+0. **Workspace + public-repo hygiene** (branch `nuxt-migration`): gitleaks scan, move the Angular code to `legacy/`,
+   pnpm workspace + catalogs, Nx 24 with the Nuxt plugin, CLAUDE.md, CONTRIBUTING.md, LICENSE,
+   scaffold `apps/app`, `apps/website`, `packages/fhem`, `packages/ui`, PR CI workflow. *Done.* History scan clean
+   (3 false positives in an old bundled `sqlite3.c`, listed in `.gitleaksignore`). The FHEM websocket Perl modules
+   moved from `00_Websocket/` to `fhem/websocket/`. `.env.example` comes with the first variable (phase 7).
+1. **`@org/fhem` + connection spike**: types copied from `libs/types`, both protocols, batching, failover/reconnect,
+   `set`/`setReading`, shared-config sync, CSRF token, demo backend. Vitest against a fake socket.
+   Check both delivery paths (hosted wss, FHEM bundle) against a real FHEM.
+2. **Design system** (can run alongside 1): directions, choice, tokens and assets in `packages/ui`.
+3. **App shell**: PWA manifest/SW, FHEM bundle build target, i18n, color mode + custom colors, connection profiles
+   with "test connection", settings, storage, import/export (file, QR show + scan), release notes.
+4. **Room rendering (read-only)**: rooms, sidebar, groups, absolute-positioned grid, nested containers.
+   Port components in batches:
+   - simple: label, icon, switch, button, box, line, image, iframe, html, table
+   - inputs: slider, select, input, time-picker, button-multistate, button-menu
+   - complex: thermostat, circle-slider, color-picker, circle-menu, clock, weather chart
+   - containers: box-container, popup, picker, swiper, tabs, grouper
+
+   Milestone: a real exported config from the old app looks and works the same.
+5. **Editor**: component creator, settings forms (driven by the existing `_settings` definitions), move/resize/snap,
+   multi-select, context menu, group/ungroup, z-order, undo/redo, copy/paste, hotkeys, room CRUD.
+6. **Sandbox/demo mode** on the demo backend.
+7. **Accounts + subscriptions**: Supabase dev project, `infra/` + `tools/sb.sh`, auth, `subscriptions` table,
+   the three Stripe functions, `useEntitlement`, account page (subscribe, manage, sign out). Stripe test mode on dev.
+   The first paid feature comes after launch, once chosen.
+8. **Website**: new design, landing, docs and guides (YAML → Markdown pages), component reference from the
+   `_settings` definitions, pricing, legal pages, FHEM install instructions, link to the app sandbox.
+9. **Release pipeline + launch**: Supabase prod, Stripe live, Cloudflare Pages production, the release workflow,
+   first `pnpm release`, move `fhemnative.de` off Firebase, release note telling store users how to export and
+   import, last iOS update + App Store text telling subscribers to cancel and move, then delete `legacy/`,
+   the Firebase workflows and the Firebase project.
+10. **First paid feature** (after launch, once chosen; the relay is the lead candidate).
+
+The `main` part of the pipeline (PR CI, previews, dev deploys) is set up in phase 0 and grows with each phase;
+phase 9 adds `release`.
+
+## Dropped on purpose
+
+Electron desktop, Capacitor/native plugins, cordova-plugin-purchase, unused deps (Firebase SDK, recaptcha,
+cookie service, haptics, keyboard, screen orientation), the docs "config converter" for pre-v4 configs
+(unless still needed), the Cypress e2e apps.
+
+## Decided
+
+- iOS app stays live for now; subscribers are told to cancel and move to app.fhemnative.de.
+- License owner is Slap Apps (agreement with FHEM in place); MIT stays.
+- Subscriptions: a Supporter plan (like today's 1.99 €/month) and a Plus plan for paid features.
+
+## Open questions
+
+- Prices of Supporter and Plus, monthly/yearly; does Plus include Supporter?
+- First paid feature: relay (lead candidate), cloud sync or push notifications.
+- Relay, if chosen: end-to-end encrypted or not.

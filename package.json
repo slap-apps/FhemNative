@@ -1,0 +1,41 @@
+{
+	"name": "@org/source",
+	"version": "0.0.0",
+	"license": "MIT",
+	"packageManager": "pnpm@10.22.0",
+	"engines": {
+		"node": ">=24.0.0"
+	},
+	"scripts": {
+		"serve:dev:app": "pnpm nx serve app --port 3010",
+		"serve:dev:website": "pnpm nx serve website",
+		"build:prd:app": "pnpm nx build app",
+		"build:prd:website": "pnpm nx build website",
+		"test:prd:web:cloudflare:app": "pnpm nx build app --preset=cloudflare-pages && cd apps/app && pnpm dlx wrangler pages dev dist",
+		"test:prd:web:cloudflare:website": "pnpm nx build website --preset=cloudflare-pages && cd apps/website && pnpm dlx wrangler pages dev dist",
+		"typecheck": "pnpm nx run-many -t typecheck",
+		"test": "pnpm nx run-many -t test"
+	},
+	"private": true,
+	"devDependencies": {
+		"@nuxt/devtools": "catalog:nuxt",
+		"@nuxt/kit": "catalog:nuxt",
+		"@nuxt/schema": "catalog:nuxt",
+		"@nx/js": "catalog:tooling",
+		"@nx/nuxt": "catalog:tooling",
+		"@nx/vite": "catalog:tooling",
+		"@swc-node/register": "catalog:tooling",
+		"@swc/core": "catalog:tooling",
+		"@swc/helpers": "catalog:tooling",
+		"@types/node": "catalog:tooling",
+		"h3": "catalog:nuxt",
+		"nuxt": "catalog:nuxt",
+		"nx": "catalog:tooling",
+		"prettier": "catalog:tooling",
+		"tslib": "catalog:tooling",
+		"typescript": "catalog:tooling",
+		"vue": "catalog:nuxt",
+		"vue-router": "catalog:nuxt",
+		"vue-tsc": "catalog:tooling"
+	}
+}

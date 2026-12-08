@@ -1,0 +1,54 @@
+packages:
+  - packages/**
+  - apps/*
+
+# started from Smart-Sprinkler's versions; vue-router 5 and vue-tsc 3 because Nuxt 4.6 needs vue-router 5 (its volar plugins)
+catalogs:
+  nuxt:
+    '@nuxt/devtools': ^4.2.0
+    '@nuxt/kit': ^4.6.4
+    '@nuxt/schema': ^4.6.4
+    '@nuxt/ui': ^4.13.0
+    '@nuxtjs/i18n': ^10.6.0
+    '@vite-pwa/nuxt': ^2.0.5
+    '@vueuse/nuxt': ^14.4.0
+    h3: ^1.15.11
+    nuxt: ^4.6.4
+    tailwindcss: ^4.3.5
+    vue: ^3.5.46
+    vue-router: ^5.4.0
+  icons:
+    '@iconify-json/lucide': ^1.2.157
+  testing:
+    '@nuxt/test-utils': ^4.4.0
+    '@vue/test-utils': ^2.6.0
+    happy-dom: ^21.0.4
+    vitest: ^5.1.1
+  tooling:
+    '@nx/js': 24.0.6
+    '@nx/nuxt': 24.0.6
+    '@nx/vite': 24.0.6
+    '@swc-node/register': 1.12.1
+    '@swc/core': 1.16.22
+    '@swc/helpers': 0.5.24
+    '@types/node': ^24.0.0
+    nx: 24.0.6
+    prettier: ^3.10.1
+    tslib: ^2.9.1
+    typescript: ~6.0.3
+    vue-tsc: ^3.4.1
+
+onlyBuiltDependencies:
+  - '@parcel/watcher'
+  - '@swc/core'
+  - esbuild
+  - nx
+  - vue-demi
+
+# optional peer of Nitro's database layer (db0), which no app uses: no native build needed
+ignoredBuiltDependencies:
+  - better-sqlite3
+
+# 2.6.5 drops the deprecated devtools call (addCustomTab) that 2.6.3 warns about on every build
+overrides:
+  '@nuxt/icon': ^2.6.5

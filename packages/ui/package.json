@@ -1,0 +1,16 @@
+{
+	"name": "@org/ui",
+	"version": "0.0.1",
+	"private": true,
+	"type": "module",
+	"main": "./nuxt.config.ts",
+	"dependencies": {
+		"@iconify-json/lucide": "catalog:icons",
+		"@nuxt/ui": "catalog:nuxt",
+		"@vueuse/nuxt": "catalog:nuxt",
+		"tailwindcss": "catalog:nuxt"
+	},
+	"peerDependencies": {
+		"nuxt": "^4.0.0"
+	}
+}

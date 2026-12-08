@@ -1,0 +1,34 @@
+import { fileURLToPath } from 'node:url';
+import { defineNuxtConfig } from 'nuxt/config';
+
+// fhemnative.de: landing page and docs, prerendered (MIGRATION.md, phase 8 brings SEO, docs and legal pages).
+export default defineNuxtConfig({
+	// absolute, so it also resolves when Nx loads this config from the workspace root
+	extends: [fileURLToPath(new URL('../../packages/ui/nuxt.config.ts', import.meta.url))],
+	workspaceDir: '../../',
+	compatibilityDate: '2026-01-01',
+	modules: ['@nuxtjs/i18n', '@nuxt/ui', '@vueuse/nuxt'],
+	css: ['~/assets/css/styles.css'],
+	app: {
+		head: {
+			titleTemplate: '%s | FhemNative',
+			link: [{ rel: 'icon', type: 'image/png', href: '/favicon.png' }],
+		},
+	},
+	i18n: {
+		baseUrl: 'https://fhemnative.de',
+		strategy: 'prefix_except_default',
+		detectBrowserLanguage: false,
+		defaultLocale: 'de',
+		locales: [
+			{ code: 'de', language: 'de', file: 'de.json', dir: 'ltr' },
+			{ code: 'en', language: 'en', file: 'en.json', dir: 'ltr' },
+		],
+	},
+	nitro: {
+		prerender: {
+			crawlLinks: true,
+			routes: ['/'],
+		},
+	},
+});

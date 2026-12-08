@@ -1,0 +1,16 @@
+{
+	"name": "@org/fhem",
+	"version": "0.0.1",
+	"private": true,
+	"type": "module",
+	"nx": {
+		"targets": {
+			"typecheck": {
+				"command": "tsc --noEmit -p tsconfig.json"
+			}
+		}
+	},
+	"exports": {
+		".": "./src/index.ts"
+	}
+}

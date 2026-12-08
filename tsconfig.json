@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compileOnSave": false,
+  "files": [],
+  "references": [
+    {
+      "path": "./apps/website"
+    },
+    {
+      "path": "./apps/app"
+    },
+    {
+      "path": "./packages/fhem"
+    }
+  ]
+}

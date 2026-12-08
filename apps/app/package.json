@@ -1,0 +1,27 @@
+{
+	"name": "@org/app",
+	"version": "5.0.0",
+	"private": true,
+	"type": "module",
+	"nx": {
+		"name": "app"
+	},
+	"scripts": {
+		"test": "vitest run --passWithNoTests"
+	},
+	"dependencies": {
+		"@iconify-json/lucide": "catalog:icons",
+		"@nuxt/ui": "catalog:nuxt",
+		"@nuxtjs/i18n": "catalog:nuxt",
+		"@org/fhem": "workspace:*",
+		"@org/ui": "workspace:*",
+		"@vite-pwa/nuxt": "catalog:nuxt",
+		"@vueuse/nuxt": "catalog:nuxt"
+	},
+	"devDependencies": {
+		"@nuxt/test-utils": "catalog:testing",
+		"@vue/test-utils": "catalog:testing",
+		"happy-dom": "catalog:testing",
+		"vitest": "catalog:testing"
+	}
+}

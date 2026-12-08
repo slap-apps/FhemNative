@@ -1,0 +1,25 @@
+{
+	"name": "@org/website",
+	"version": "0.0.1",
+	"private": true,
+	"type": "module",
+	"nx": {
+		"name": "website"
+	},
+	"scripts": {
+		"test": "vitest run --passWithNoTests"
+	},
+	"dependencies": {
+		"@iconify-json/lucide": "catalog:icons",
+		"@nuxt/ui": "catalog:nuxt",
+		"@nuxtjs/i18n": "catalog:nuxt",
+		"@org/ui": "workspace:*",
+		"@vueuse/nuxt": "catalog:nuxt"
+	},
+	"devDependencies": {
+		"@nuxt/test-utils": "catalog:testing",
+		"@vue/test-utils": "catalog:testing",
+		"happy-dom": "catalog:testing",
+		"vitest": "catalog:testing"
+	}
+}

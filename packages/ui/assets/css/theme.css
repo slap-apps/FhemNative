@@ -1,0 +1,4 @@
+/*
+ * FhemNative theme. Import it in the app's tailwind entry right after "@nuxt/ui": @import "@org/ui/assets/css/theme.css";
+ * Empty until the new design is chosen (MIGRATION.md, phase 2): font, ink scale and surfaces go here, colors by role only.
+ */
