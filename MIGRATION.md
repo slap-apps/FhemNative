@@ -200,15 +200,28 @@ Cloudflare variables, auth email settings) and the release steps, like Smart-Spr
 
 ## New design
 
-The website and app get a new look together, built the way Smart-Sprinkler's "Night & Lime" rework is:
-one Nuxt UI design system in `packages/ui` (`theme.css` for the ink scale, font and surfaces, `app.config.ts` for
-role colors), colors by role only, dark and light, a self-hosted brand font. FhemNative gets its own identity
-(not Smart-Sprinkler's colors), still recognizably a Slap Apps product.
+Decided (2026-12-08), reviewed in `design/preview.html` (plain HTML, open in a browser):
 
-1. Three directions as mockups of the same three screens: website hero, a room with components, settings.
-2. Pick one, write the tokens into `packages/ui`, new logo/app icon, PWA icons, OG image.
-3. The default component color palette (`ComponentColors`) comes from the new tokens. Colors users stored in their
-   rooms stay as they are.
+- **One design language**, following the user's dark smart-home references and Smart-Sprinkler's app: General Sans,
+  medium weights; flat elevated cards (radius 26, lists 22) with a small label row; header with mark, status dot and
+  title; round icon buttons; bottom sheets with grip; a floating dock instead of a tab bar; settings with group
+  labels, value chips and a sliding pill toggle. Active devices invert their tile; thermostat and brightness are
+  glowing 270° arcs.
+- **Themes = colour world × mode.** Worlds: **Glut** (default, the Slap Apps orange: Tailwind orange 500/600),
+  **Limette** (Smart-Sprinkler's lime), **Polar**, **Aurora**; each in dark (default) and light. A world sets the
+  hue of the greys and its accents; the mode builds the surfaces. Primary fills of Glut and Limette carry dark
+  text; primary text on light surfaces uses a darker shade so it stays readable.
+- **Where it lives**: `packages/ui/assets/css/theme.css` maps the tokens onto Nuxt UI's variables (`--ui-bg*`,
+  `--ui-text*`, `--ui-border*`, `--ui-primary`, `--ui-secondary`) plus `--fn-on-primary`, `--fn-primary-text`,
+  `--fn-glow`. The world is `data-palette` on `<html>` (`usePalette()`, kept per device, plugin
+  `plugins/palette.ts`); the mode is Nuxt UI's colour mode. Pill buttons and the dark text on primary fills are set
+  in `app.config.ts`.
+- **Mark and icons**: the old roof with signal arcs, redrawn (`LogoMark.vue`, in the primary colour). App icons
+  are generated from `design/app-icon.svg` (the mark inside the mask safe zone on Glut's dark background) with
+  `sips`; the manifest lists the 512 icon as maskable too.
+- **Still to do**: the OG image (with the website, phase 8); the default component colour palette
+  (`ComponentColors`) from the tokens comes with the components (phase 4), colours stored in rooms stay as they are;
+  `theme-color` per world/mode in the browser chrome (phase 3, with the settings).
 
 ## Phases
 
@@ -230,7 +243,8 @@ role colors), colors by role only, dark and light, a self-hosted brand font. Fhe
    unknown devices with null at once, and deliver live updates; the old app's shared config in the `fhemnative`
    dummy parses (3 rooms, v4.3.8). Read-only: no commands were sent to real devices, so `set` is only covered by
    tests. Found and fixed: STATE no longer invents a `state` reading on devices that have none (HTTPMOD).
-2. **Design system** (can run alongside 1): directions, choice, tokens and assets in `packages/ui`.
+2. **Design system** (can run alongside 1): directions, choice, tokens and assets in `packages/ui`. *Done*, see
+   "New design".
 3. **App shell**: PWA manifest/SW, FHEM bundle build target, i18n, color mode + custom colors, connection profiles
    with "test connection", settings, storage, import/export (file, QR show + scan), release notes.
 4. **Room rendering (read-only)**: rooms, sidebar, groups, absolute-positioned grid, nested containers.

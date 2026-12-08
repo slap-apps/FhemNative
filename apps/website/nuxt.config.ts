@@ -9,6 +9,10 @@ export default defineNuxtConfig({
 	compatibilityDate: '2026-01-01',
 	modules: ['@nuxtjs/i18n', '@nuxt/ui', '@vueuse/nuxt'],
 	css: ['~/assets/css/styles.css'],
+	colorMode: {
+		preference: 'dark',
+		fallback: 'dark',
+	},
 	app: {
 		head: {
 			titleTemplate: '%s | FhemNative',

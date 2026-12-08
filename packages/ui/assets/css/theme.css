@@ -1,4 +1,110 @@
 /*
- * FhemNative theme. Import it in the app's tailwind entry right after "@nuxt/ui": @import "@org/ui/assets/css/theme.css";
- * Empty until the new design is chosen (MIGRATION.md, phase 2): font, ink scale and surfaces go here, colors by role only.
+ * FhemNative theme (design/preview.html): a colour world × a mode.
+ * Import it in the app's tailwind entry right after "@nuxt/ui": @import "@org/ui/assets/css/theme.css";
+ *
+ * - The world is `data-palette` on <html> (usePalette, plugins/palette.ts): the hue of the greys and the accents.
+ *   glut: the Slap Apps orange (Tailwind orange 500/600) · limette: Smart-Sprinkler's lime · polar · aurora
+ * - The mode is Nuxt UI's colour mode (.dark / .light on <html>): it builds the surfaces from the world's hue.
+ *
+ * Colour by role only (bg-default, bg-elevated, text-muted, text-primary, …), never raw values. Extras beyond Nuxt UI:
+ * --fn-on-primary (text on primary fills), --fn-primary-text (primary as text, readable on light surfaces),
+ * --fn-glow (filter for lit accents, dark mode only).
  */
+
+@theme static {
+	/* General Sans (Fontshare), self-hosted at build time by @nuxt/fonts; the Slap Apps app font */
+	--font-sans: 'General Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ---------------------------------------------------------------------------------------------- colour worlds */
+/* glut is the default: also without the attribute */
+:root,
+[data-palette='glut'] {
+	--fn-th: 50;
+	--fn-tc: 0.016;
+	--fn-acc-d: oklch(0.705 0.213 47.6);
+	--fn-acc-l: oklch(0.646 0.222 41.1);
+	--fn-acc-text-l: oklch(0.553 0.195 38.4);
+	--fn-on-acc-l: oklch(0.17 0.03 50);
+	--fn-acc2-d: oklch(0.83 0.17 84);
+	--fn-acc2-l: oklch(0.56 0.15 60);
+}
+[data-palette='limette'] {
+	--fn-th: 145;
+	--fn-tc: 0.012;
+	--fn-acc-d: oklch(0.897 0.196 126.7);
+	--fn-acc-l: oklch(0.897 0.196 126.7);
+	--fn-acc-text-l: oklch(0.532 0.157 131.6);
+	--fn-on-acc-l: oklch(0.17 0.02 145);
+	--fn-acc2-d: oklch(0.746 0.16 232.7);
+	--fn-acc2-l: oklch(0.588 0.158 242);
+}
+[data-palette='polar'] {
+	--fn-th: 250;
+	--fn-tc: 0.018;
+	--fn-acc-d: oklch(0.84 0.12 205);
+	--fn-acc-l: oklch(0.5 0.13 235);
+	--fn-acc2-d: oklch(0.72 0.16 285);
+	--fn-acc2-l: oklch(0.5 0.19 285);
+}
+[data-palette='aurora'] {
+	--fn-th: 290;
+	--fn-tc: 0.022;
+	--fn-acc-d: oklch(0.76 0.14 292);
+	--fn-acc-l: oklch(0.5 0.2 288);
+	--fn-acc2-d: oklch(0.78 0.14 350);
+	--fn-acc2-l: oklch(0.52 0.19 350);
+}
+
+/* ---------------------------------------------------------------------------------------------- modes */
+/* html.x: beats Nuxt UI's own .dark/.light defaults */
+html.dark {
+	--ui-bg: oklch(0.155 var(--fn-tc) var(--fn-th));
+	--ui-bg-muted: oklch(0.185 var(--fn-tc) var(--fn-th));
+	--ui-bg-elevated: oklch(0.215 var(--fn-tc) var(--fn-th));
+	--ui-bg-accented: oklch(0.27 var(--fn-tc) var(--fn-th));
+	--ui-bg-inverted: oklch(0.965 0.006 var(--fn-th));
+	--ui-border: oklch(0.27 var(--fn-tc) var(--fn-th));
+	--ui-border-muted: oklch(0.215 var(--fn-tc) var(--fn-th));
+	--ui-border-accented: oklch(0.31 var(--fn-tc) var(--fn-th));
+	--ui-border-inverted: oklch(0.965 0.006 var(--fn-th));
+	--ui-text-highlighted: oklch(0.965 0.005 var(--fn-th));
+	--ui-text: oklch(0.9 0.008 var(--fn-th));
+	--ui-text-toned: oklch(0.84 0.01 var(--fn-th));
+	--ui-text-muted: oklch(0.7 0.016 var(--fn-th));
+	--ui-text-dimmed: oklch(0.5 0.016 var(--fn-th));
+	--ui-text-inverted: oklch(0.19 0.02 var(--fn-th));
+	--ui-primary: var(--fn-acc-d);
+	--ui-secondary: var(--fn-acc2-d);
+	--fn-on-primary: oklch(0.17 0.03 var(--fn-th));
+	--fn-primary-text: var(--fn-acc-d);
+	--fn-glow: drop-shadow(0 0 10px color-mix(in oklch, var(--ui-primary) 50%, transparent));
+}
+html.light {
+	--ui-bg: oklch(0.975 0.004 var(--fn-th));
+	--ui-bg-muted: oklch(0.955 0.006 var(--fn-th));
+	--ui-bg-elevated: oklch(0.94 0.008 var(--fn-th));
+	--ui-bg-accented: oklch(0.895 0.011 var(--fn-th));
+	--ui-bg-inverted: oklch(0.22 0.022 var(--fn-th));
+	--ui-border: oklch(0.9 0.01 var(--fn-th));
+	--ui-border-muted: oklch(0.94 0.008 var(--fn-th));
+	--ui-border-accented: oklch(0.87 0.012 var(--fn-th));
+	--ui-border-inverted: oklch(0.22 0.022 var(--fn-th));
+	--ui-text-highlighted: oklch(0.2 0.02 var(--fn-th));
+	--ui-text: oklch(0.27 0.02 var(--fn-th));
+	--ui-text-toned: oklch(0.33 0.02 var(--fn-th));
+	--ui-text-muted: oklch(0.47 0.02 var(--fn-th));
+	--ui-text-dimmed: oklch(0.66 0.015 var(--fn-th));
+	--ui-text-inverted: oklch(0.985 0.003 var(--fn-th));
+	--ui-primary: var(--fn-acc-l);
+	--ui-secondary: var(--fn-acc2-l);
+	--fn-on-primary: var(--fn-on-acc-l, oklch(0.99 0 0));
+	--fn-primary-text: var(--fn-acc-text-l, var(--fn-acc-l));
+	--fn-glow: none;
+}
+
+/* orange 600 and the lime don't read as small text on light surfaces: primary text takes the darker shade there.
+   Icons and fills keep the brand colour. */
+.light .text-primary:not(svg, .iconify) {
+	color: var(--fn-primary-text);
+}

@@ -11,6 +11,11 @@ export default defineNuxtConfig({
 	ssr: false,
 	modules: ['@nuxtjs/i18n', '@nuxt/ui', '@vueuse/nuxt', '@vite-pwa/nuxt'],
 	css: ['~/assets/css/styles.css'],
+	// dark is home, as in Smart-Sprinkler; settings switch it per device
+	colorMode: {
+		preference: 'dark',
+		fallback: 'dark',
+	},
 	app: {
 		head: {
 			title: 'FhemNative',
@@ -39,12 +44,14 @@ export default defineNuxtConfig({
 			lang: 'de',
 			display: 'standalone',
 			start_url: '/',
-			// shortcut: the old icon and neutral colors until the new design (MIGRATION.md, phase 2)
-			theme_color: '#18181b',
-			background_color: '#18181b',
+			// the default theme's background (Glut, dark); icons from design/app-icon.svg: the mark inside the masks' safe
+			// zone on that background, so the same files serve as plain and as masked icons
+			theme_color: '#120a06',
+			background_color: '#120a06',
 			icons: [
 				{ src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
 				{ src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+				{ src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
 			],
 		},
 		generateSW: {
