@@ -1,0 +1,6 @@
+# Cloudflare Pages: response headers.
+
+# the FHEM bundle: FHEM's update compares every file byte for byte with controls_fhemnative.txt and stops at the first
+# difference, so Cloudflare must not change a byte (no email obfuscation, HTTPS rewrites or other transforms)
+/fhem/*
+  Cache-Control: no-transform

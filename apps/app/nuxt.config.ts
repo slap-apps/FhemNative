@@ -110,6 +110,8 @@ export default defineNuxtConfig({
 		prerender: {
 			routes: ['/'],
 		},
-		...(bundle && { output: { dir: '.output-fhem' } }),
+		// the bundle is plain files for FHEMWEB: static everywhere, also where Nitro would pick a host's preset (Cloudflare
+		// Pages builds the website, which publishes it); so it always lands in .output-fhem/public
+		...(bundle && { preset: 'static', output: { dir: '.output-fhem' } }),
 	},
 });

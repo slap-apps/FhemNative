@@ -46,6 +46,10 @@ export default defineNuxtConfig({
 		'/en/demo': { ssr: false },
 	},
 	nitro: {
+		// plain files, also on Cloudflare Pages (whose own preset would leave out the pages' payloads and answer them
+		// from a worker that needs a database for the docs), in apps/website/dist like the other apps
+		preset: 'static',
+		output: { publicDir: fileURLToPath(new URL('./dist', import.meta.url)) },
 		prerender: {
 			crawlLinks: true,
 			routes: ['/'],

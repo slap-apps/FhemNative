@@ -5,11 +5,11 @@
 //   update all https://fhemnative.de/fhem/controls_fhemnative.txt
 // installs and updates FhemNative. FHEM fetches a file when its date is newer than the installed one; every file
 // carries the date of the commit, so a release replaces the whole bundle.
-//   node tools/fhem-bundle.mjs apps/website/.output/public
+//   node tools/fhem-bundle.mjs apps/website/dist
 // shortcut: files a release no longer has stay in FHEM's www/fhemnative/ (old hashed assets, unused); a DEL line per
 // removed file would clean them up if that ever matters.
 import { execSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 const site = process.argv[2];
@@ -36,4 +36,10 @@ const files = [];
 })(target);
 const lines = files.map((path) => `UPD ${date} ${statSync(path).size} ./${relative(join(site, 'fhem'), path)}`);
 writeFileSync(join(site, 'fhem/controls_fhemnative.txt'), `${lines.join('\n')}\n`);
+
+// FHEM's update also reads CHANGED next to the controls file, from every update source, and prints its lines up to the
+// first empty one as what's new: the release notes of this version
+const { version } = JSON.parse(readFileSync('apps/app/package.json', 'utf8'));
+const notes = readFileSync(`apps/app/release-notes/${version}.de.md`, 'utf8').split('\n').filter((l) => l.startsWith('- '));
+writeFileSync(join(site, 'fhem/CHANGED'), `# FhemNative, https://fhemnative.de\nFhemNative ${version} (${date.slice(0, 10)})\n${notes.join('\n')}\n\n`);
 console.log(`FHEM bundle: ${files.length} files, controls_fhemnative.txt dated ${date}`);

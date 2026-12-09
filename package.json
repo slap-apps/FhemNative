@@ -10,9 +10,9 @@
 		"serve:dev:app": "pnpm nx serve app --port 3010",
 		"serve:dev:website": "pnpm nx serve website",
 		"build:prd:app": "pnpm nx build app",
-		"build:prd:website": "pnpm nx build website && pnpm nx run app:build:fhem && node tools/fhem-bundle.mjs apps/website/.output/public",
+		"build:prd:website": "pnpm nx build website && pnpm nx run app:build:fhem && node tools/fhem-bundle.mjs apps/website/dist",
 		"test:prd:web:cloudflare:app": "pnpm nx build app --preset=cloudflare-pages && cd apps/app && pnpm dlx wrangler pages dev dist",
-		"test:prd:web:cloudflare:website": "pnpm nx build website --preset=cloudflare-pages && cd apps/website && pnpm dlx wrangler pages dev dist",
+		"test:prd:web:cloudflare:website": "pnpm build:prd:website && cd apps/website && pnpm dlx wrangler pages dev dist",
 		"typecheck": "pnpm nx run-many -t typecheck",
 		"test": "pnpm nx run-many -t test",
 		"release": "tools/release.sh"

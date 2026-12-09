@@ -26,7 +26,7 @@ Migrations are only added, never changed once on `main`. Function secrets and au
 | Supabase | Frankfurt, organisation FhemNative; custom SMTP (SendGrid) for the code mails |
 | Function secrets | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `SENDGRID_API_KEY`, `MAIL_FROM`, `MAIL_NOTIFY`; optional `STRIPE_TAX=off`, `APP_URL` |
 | Stripe | product with metadata `plan = supporter`, prices by lookup keys `supporter_month` / `supporter_year`; webhook to `<supabase>/functions/v1/stripe-webhook` with `checkout.session.completed` and `customer.subscription.created/updated/deleted/paused/resumed`; terms URL in the public details (Checkout asks for consent) |
-| Cloudflare Pages | `fhemnative-app`: `pnpm nx build app` → `apps/app/.output/public`; `fhemnative-website`: `pnpm build:prd:website` → `apps/website/.output/public` (also publishes the FHEM bundle, `tools/fhem-bundle.mjs`); production branch `release`; production variables `NUXT_PUBLIC_SUPABASE_URL` / `_KEY` of prod |
+| Cloudflare Pages | `fhemnative-app`: `pnpm nx build app` → `apps/app/dist`; `fhemnative-website`: `pnpm build:prd:website` → `apps/website/dist` (also publishes the FHEM bundle, `tools/fhem-bundle.mjs`); production branch `release`; production variables `NUXT_PUBLIC_SUPABASE_URL` / `_KEY` of prod |
 | GitHub | environments `dev` / `production` with the secret `SUPABASE_ACCESS_TOKEN`; `production` also with the variables `NUXT_PUBLIC_SUPABASE_URL` / `_KEY` |
 | DNS | the zone `fhemnative.de` is on Cloudflare; Pages manages the records of its custom domains |
 
