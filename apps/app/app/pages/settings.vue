@@ -11,6 +11,10 @@
 	const { version } = useRuntimeConfig().public;
 	const toast = useToast();
 	const demo = useDemoMode();
+	// accounts only when this build has a Supabase project
+	const accounts = !!useSupabase();
+	const { user } = useAccount();
+	const supporter = useEntitlement('supporter');
 	function startDemo() {
 		demo.value = true;
 		navigateTo('/');
@@ -126,6 +130,14 @@
 			<!-- app -->
 			<h2 class="mt-8 px-2 text-[13px] text-muted">{{ t('settings.app') }}</h2>
 			<div class="mt-3 overflow-hidden rounded-[22px] bg-elevated">
+				<SettingsRow v-if="accounts" :title="t('account.title')" :hint="user?.email ?? t('account.signedOut')" @click="navigateTo('/account')">
+					<span v-if="supporter" class="flex-none rounded-[14px] bg-primary px-3 py-1.5 text-[13.5px] text-(--fn-on-primary)">{{ t('account.supporter') }}</span>
+					<UIcon v-else name="i-lucide-chevron-right" class="size-5 flex-none text-muted"/>
+				</SettingsRow>
+				<!-- § 312k BGB: always there, signed in or not -->
+				<SettingsRow v-if="accounts" :title="t('cancel.link')" @click="navigateTo('/cancel')">
+					<UIcon name="i-lucide-chevron-right" class="size-5 flex-none text-muted"/>
+				</SettingsRow>
 				<SettingsRow v-if="!demo" :title="t('settings.demo')" :hint="t('settings.demoHint')" @click="startDemo">
 				<UIcon name="i-lucide-flask-conical" class="size-5 flex-none text-muted"/>
 			</SettingsRow>

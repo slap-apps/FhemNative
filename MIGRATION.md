@@ -125,7 +125,7 @@ Slap Apps is a company, so there are no donations: the old support memberships b
   - Stripe Tax for VAT (OSS), Stripe-generated invoices, prices and products defined in Stripe, not in code.
 - **App**: one composable `useEntitlement(feature)` that answers from the signed-in user's subscription, cached
   with its period end so the FHEM bundle keeps working offline until then. Paid features check only through it.
-- **Two kinds of subscription** (prices undecided; they live in Stripe, not in code, so this blocks nothing):
+- **Two kinds of subscription** (prices live in Stripe, not in code; at launch only Supporter is offered):
   - **Supporter**: what users paid for so far (1.99 €/month, optional). No features, maybe a badge in the app.
   - **Plus**: the paid features. May include Supporter.
 - **Paid features are what a server does for you.** In a public MIT repo any client-only check can be patched out,
@@ -135,6 +135,12 @@ Slap Apps is a company, so there are no donations: the old support memberships b
   - push notifications triggered by FHEM events (FHEM calls a webhook, an Edge Function sends web push)
   - extra design themes / component packs (client-side only, so a soft gate; accepted as such)
 - **Legal**: AGB, Widerrufsbelehrung for digital services, privacy update (Stripe, Supabase, relay), imprint as Slap Apps.
+  All legal texts live on slap-apps.de, not on fhemnative.de: the website footer and the app's settings link to them
+  directly: `/impressum`, `/datenschutz#zusatz-fhemnative`, and `/agb-fhemnative` (consumer terms with the
+  Widerrufsbelehrung; the general `/agb` are B2B only). The privacy policy names FhemNative's processing
+  (Supabase, Stripe, relay, push, Cloudflare); the AGB cover the FhemNative subscriptions (scope, billing, cancelling
+  in the Customer Portal); Stripe's public details point to the slap-apps.de terms and privacy URLs, and Checkout
+  collects consent to the terms and to the early start of the digital service.
 - **Existing subscribers**: Play subscriptions ended with the account. iOS stays live for now: App Store subscribers
   are told (app store text, a last iOS update, website, release note) to cancel in the App Store and move to
   app.fhemnative.de; there is no automatic move to Stripe. The iOS update only points to the new app and does not
@@ -321,9 +327,28 @@ Decided (2026-12-08), reviewed in `design/preview.html` (plain HTML, open in a b
      `app.fhemnative.de/sandbox` (for the website's link, phase 8); left with the banner on start and settings.
 7. **Accounts + subscriptions**: Supabase dev project, `infra/` + `tools/sb.sh`, auth, `subscriptions` table,
    the three Stripe functions, `useEntitlement`, account page (subscribe, manage, sign out). Stripe test mode on dev.
-   The first paid feature comes after launch, once chosen.
+   The first paid feature comes after launch, once chosen. *In progress*:
+   - Decided: sign-in by email code (6 digits, no password, no link); at launch only **Supporter** (monthly or
+     yearly, prices by Stripe lookup keys `supporter_month` / `supporter_year`); a separate Stripe account for
+     FhemNative; the dev Supabase project is created by hand (`infra/README.md` lists every step).
+   - Built: `supabase/` (config with the code mail, migration `customers` + `subscriptions` with read-own RLS),
+     Edge Functions `stripe-checkout`, `stripe-portal`, `stripe-webhook` (only writer, re-reads each subscription
+     from Stripe; a plain-http page such as the FHEM bundle on a LAN returns to the hosted app's account page),
+     `infra/environments.json` + `env.sh`, `tools/sb.sh`, `.env.example`s, the Supabase CLI in the tooling catalog.
+   - App: `useSupabase` (null without config, so every account feature hides), `useAccount` (email code),
+     `useSubscriptions` / `useEntitlement` (plan → features in `utils/entitlements.ts`; last answer cached per user
+     until the period end, so offline keeps working), `/account` (code sign-in, status, checkout monthly/yearly,
+     portal, sign-out) and the "Konto" row in settings.
+   - Cancel page (§ 312k BGB): `/cancel` ("Verträge hier kündigen" in settings and on `/account`), works signed
+     out; Edge Function `cancel-contract` (no JWT check) ends the subscriptions of the given email in Stripe
+     (ordinary; extraordinary and odd cases go to review), stores each one in `cancellations` and mails the
+     confirmation through SendGrid, with a note to Slap Apps. Checkout asks for consent to `/agb-fhemnative`.
+   - Waiting for: the dev project's ref and publishable key, then `db push`, `config push`, function deploys, Stripe
+     product/prices/webhook and the function secrets (Stripe, SendGrid); a custom SMTP server for auth mails. The functions are not
+     type-checked locally (no Deno here) and untested against Stripe until then.
 8. **Website**: new design, landing, docs and guides (YAML → Markdown pages), component reference from the
-   `_settings` definitions, pricing, legal pages, FHEM install instructions, link to the app sandbox.
+   `_settings` definitions, pricing, links to the legal pages on slap-apps.de and to `app.fhemnative.de/cancel`
+   ("Verträge hier kündigen") in the footer, FHEM install instructions, link to the app sandbox.
 9. **Release pipeline + launch**: Supabase prod, Stripe live, Cloudflare Pages production, the release workflow,
    first `pnpm release`, move `fhemnative.de` off Firebase, release note telling store users how to export and
    import, last iOS update + App Store text telling subscribers to cancel and move, then delete `legacy/`,

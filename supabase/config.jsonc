@@ -1,0 +1,34 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  // Local development (`supabase start`) and `tools/sb.sh <env> config push`. Only what differs from the defaults.
+  "project_id": "FhemNative",
+
+  "db": { "major_version": 17 },
+
+  "auth": {
+    "enabled": true,
+    "site_url": "https://app.fhemnative.de",
+    "additional_redirect_urls": ["http://localhost:3010", "http://127.0.0.1:3010"],
+    // signed in until signing out; the app also runs as an installed PWA and in the FHEM bundle
+    "sessions": { "timebox": "8760h" },
+    "enable_signup": true,
+    "email": {
+      "enable_signup": true,
+      "enable_confirmations": false,
+      // sign-in by a 6-digit code in the mail, no password and no link (the link would leave an installed PWA)
+      "otp_length": 6,
+      "otp_expiry": 600,
+      "template": {
+        "magic_link": { "subject": "Dein FhemNative-Code", "content_path": "./supabase/templates/code.html" },
+        "confirmation": { "subject": "Dein FhemNative-Code", "content_path": "./supabase/templates/code.html" }
+      }
+    }
+  },
+
+  "functions": {
+    // Stripe calls the webhook without a Supabase token; it checks Stripe's signature instead
+    "stripe-webhook": { "verify_jwt": false },
+    // the public cancel page (§ 312k BGB) must work signed out
+    "cancel-contract": { "verify_jwt": false }
+  }
+}

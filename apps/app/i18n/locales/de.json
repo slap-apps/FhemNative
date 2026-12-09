@@ -114,5 +114,78 @@
 		"title": "Demo-Modus",
 		"text": "simuliertes FHEM, deine eigenen Räume bleiben unberührt. Änderungen gelten bis zum Neuladen.",
 		"leave": "Beenden"
+	},
+	"account": {
+		"title": "Konto",
+		"signedOut": "Nicht angemeldet",
+		"signedIn": "angemeldet",
+		"unavailable": "Konten gibt es in dieser Version der App nicht.",
+		"lead": "Melde dich mit deiner E-Mail-Adresse an. Du bekommst einen 6-stelligen Code, ein Passwort brauchst du nicht.",
+		"email": "E-Mail-Adresse",
+		"send": "Code senden",
+		"codeLead": "Gib den Code ein, den wir an {email} geschickt haben.",
+		"code": "Code",
+		"signIn": "Anmelden",
+		"otherEmail": "Andere Adresse",
+		"resend": "Code erneut senden",
+		"resendIn": "Erneut senden in {s} s",
+		"signOut": "Abmelden",
+		"supporter": "Supporter",
+		"why": "Mit dem Supporter-Abo unterstützt du die Weiterentwicklung von FhemNative. Es schaltet keine Funktionen frei, die App bleibt ohne Abo vollständig nutzbar.",
+		"statusTitle": "Status",
+		"status": {
+			"none": "kein Abo",
+			"active": "aktiv, verlängert sich am {date}",
+			"ends": "aktiv bis {date}, gekündigt",
+			"payment": "Zahlungsproblem: bitte Zahlungsmethode prüfen"
+		},
+		"interval": "Abrechnung",
+		"priceHint": "Den Preis siehst du beim Bezahlen",
+		"month": "Monatlich",
+		"year": "Jährlich",
+		"become": "Supporter werden",
+		"manage": "Abo verwalten",
+		"manageHint": "Kündigen, Zahlungsmethode, Rechnungen",
+		"thanks": "Danke für deine Unterstützung! Das Abo wird gleich angezeigt.",
+		"error": {
+			"email": "Bitte gib eine gültige E-Mail-Adresse ein.",
+			"code": "Der Code ist falsch oder abgelaufen.",
+			"rateLimit": "Zu viele Versuche. Bitte warte einen Moment.",
+			"network": "Keine Verbindung zum Server. Bist du online?",
+			"failed": "Das hat nicht geklappt. Bitte versuche es noch einmal.",
+			"alreadySubscribed": "Du hast bereits ein aktives Abo.",
+			"noCustomer": "Es gibt noch kein Abo zum Verwalten."
+		}
+	},
+	"cancel": {
+		"link": "Verträge hier kündigen",
+		"title": "Kündigung",
+		"lead": "Hier kündigst du dein FhemNative-Abo, auch ohne Anmeldung. Du bekommst sofort eine Bestätigung per E-Mail.",
+		"contract": "Vertrag",
+		"contractName": "FhemNative-Abonnement (Supporter)",
+		"kind": "Art der Kündigung",
+		"ordinary": "Ordentlich",
+		"extraordinary": "Außerordentlich",
+		"reason": "Grund der Kündigung",
+		"emailHint": "Die E-Mail-Adresse deines FhemNative-Kontos",
+		"name": "Name (optional)",
+		"end": "Kündigen zum",
+		"endHint": "Leer lassen für den nächstmöglichen Zeitpunkt",
+		"earliest": "nächstmöglicher Zeitpunkt",
+		"submit": "Jetzt kündigen",
+		"thanks": "Deine Kündigung ist eingegangen.",
+		"received": "Eingang",
+		"result": {
+			"done": "Dein Abo endet am {date}. Bis dahin bleibt es aktiv, danach wird nichts mehr abgebucht.",
+			"review": "Wir prüfen deine Kündigung und teilen dir mit, zu welchem Datum dein Abo endet.",
+			"none": "Zu dieser E-Mail-Adresse haben wir kein laufendes Abo gefunden. Wir prüfen deine Kündigung und melden uns bei dir."
+		},
+		"mailed": "Die Bestätigung haben wir dir auch per E-Mail geschickt.",
+		"notMailed": "Die Bestätigungs-E-Mail konnte nicht gesendet werden. Bitte speichere diese Bestätigung, wir melden uns bei dir.",
+		"save": "Bestätigung speichern",
+		"byMail": "Abos gibt es in dieser Version der App nicht. Zum Kündigen schreib eine E-Mail an kontakt{'@'}slap-apps.de.",
+		"error": {
+			"reason": "Bitte gib den Grund für die außerordentliche Kündigung an."
+		}
 	}
 }

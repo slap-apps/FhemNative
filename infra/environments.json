@@ -1,0 +1,4 @@
+{
+	"dev": { "supabase": "" },
+	"prod": { "supabase": "" }
+}

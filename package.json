@@ -32,6 +32,7 @@
 		"nuxt": "catalog:nuxt",
 		"nx": "catalog:tooling",
 		"prettier": "catalog:tooling",
+		"supabase": "catalog:tooling",
 		"tslib": "catalog:tooling",
 		"typescript": "catalog:tooling",
 		"vue": "catalog:nuxt",

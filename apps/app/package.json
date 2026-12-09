@@ -17,6 +17,7 @@
 		"@org/fhem": "workspace:*",
 		"@org/rooms": "workspace:*",
 		"@org/ui": "workspace:*",
+		"@supabase/supabase-js": "catalog:supabase",
 		"@vite-pwa/nuxt": "catalog:nuxt",
 		"@vueuse/nuxt": "catalog:nuxt"
 	},

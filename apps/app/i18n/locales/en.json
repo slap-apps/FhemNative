@@ -114,5 +114,78 @@
 		"title": "Demo mode",
 		"text": "a simulated FHEM; your own rooms stay untouched. Changes last until you reload.",
 		"leave": "Leave"
+	},
+	"account": {
+		"title": "Account",
+		"signedOut": "Not signed in",
+		"signedIn": "signed in",
+		"unavailable": "Accounts are not available in this version of the app.",
+		"lead": "Sign in with your email address. You get a 6-digit code, no password needed.",
+		"email": "Email address",
+		"send": "Send code",
+		"codeLead": "Enter the code we sent to {email}.",
+		"code": "Code",
+		"signIn": "Sign in",
+		"otherEmail": "Other address",
+		"resend": "Resend code",
+		"resendIn": "Resend in {s} s",
+		"signOut": "Sign out",
+		"supporter": "Supporter",
+		"why": "The Supporter subscription supports the development of FhemNative. It unlocks no features; the app stays fully usable without it.",
+		"statusTitle": "Status",
+		"status": {
+			"none": "no subscription",
+			"active": "active, renews on {date}",
+			"ends": "active until {date}, cancelled",
+			"payment": "Payment problem: please check your payment method"
+		},
+		"interval": "Billing",
+		"priceHint": "The price is shown at checkout",
+		"month": "Monthly",
+		"year": "Yearly",
+		"become": "Become a Supporter",
+		"manage": "Manage subscription",
+		"manageHint": "Cancel, payment method, invoices",
+		"thanks": "Thank you for your support! The subscription shows up in a moment.",
+		"error": {
+			"email": "Please enter a valid email address.",
+			"code": "The code is wrong or has expired.",
+			"rateLimit": "Too many attempts. Please wait a moment.",
+			"network": "No connection to the server. Are you online?",
+			"failed": "That didn't work. Please try again.",
+			"alreadySubscribed": "You already have an active subscription.",
+			"noCustomer": "There is no subscription to manage yet."
+		}
+	},
+	"cancel": {
+		"link": "Cancel contracts here",
+		"title": "Cancellation",
+		"lead": "Cancel your FhemNative subscription here, no sign-in needed. You get a confirmation by email right away.",
+		"contract": "Contract",
+		"contractName": "FhemNative subscription (Supporter)",
+		"kind": "Type of cancellation",
+		"ordinary": "Regular",
+		"extraordinary": "For cause",
+		"reason": "Reason for cancelling",
+		"emailHint": "The email address of your FhemNative account",
+		"name": "Name (optional)",
+		"end": "Cancel as of",
+		"endHint": "Leave empty for the earliest possible date",
+		"earliest": "earliest possible date",
+		"submit": "Cancel now",
+		"thanks": "We have received your cancellation.",
+		"received": "Received",
+		"result": {
+			"done": "Your subscription ends on {date}. It stays active until then, nothing is charged afterwards.",
+			"review": "We will check your cancellation and tell you the date your subscription ends.",
+			"none": "We found no running subscription for this email address. We will check your cancellation and get back to you."
+		},
+		"mailed": "We have also sent you this confirmation by email.",
+		"notMailed": "The confirmation email could not be sent. Please save this confirmation; we will get back to you.",
+		"save": "Save confirmation",
+		"byMail": "This version of the app has no subscriptions. To cancel, email kontakt{'@'}slap-apps.de.",
+		"error": {
+			"reason": "Please give the reason for cancelling for cause."
+		}
 	}
 }

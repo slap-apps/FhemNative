@@ -63,3 +63,8 @@ Thumbs.db
 # the FHEM bundle build (apps/app, FHEM_BUNDLE=1)
 .nuxt-fhem
 .output-fhem
+
+# Supabase CLI state and local function secrets
+supabase/.temp
+supabase/.branches
+supabase/functions/.env
