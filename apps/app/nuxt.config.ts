@@ -32,7 +32,7 @@ export default defineNuxtConfig({
 			// accounts and the Supporter subscription: the dev project's URL and publishable key, both public (RLS and the
 			// Edge Functions guard the data); NUXT_PUBLIC_SUPABASE_URL / _KEY override them. Empty: every account feature
 			// hides itself
-			supabase: { url: 'https://ihysbgievdbggkxhelpe.supabase.co', key: 'sb_publishable_J-SyoCxG9veySALvVhyYMw_DO2UTn44' },
+			supabase: { url: 'https://ihysbgievdbggkxhelpe.supabase.co', key: 'sb_publishable_J-SyoCxG9veySALvVhyYMw_DO2UTn44' }, // gitleaks:allow (publishable key, public by design)
 		},
 	},
 	// dark by default; settings switch it per device

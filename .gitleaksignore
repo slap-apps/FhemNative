@@ -2,3 +2,6 @@
 4d2cba5f54ccb43584d526d78e080612f5ccb45d:Development/FhemNative/platforms/ios/FhemNative/Plugins/cordova-sqlite-storage/sqlite3.c:generic-api-key:119440
 4d2cba5f54ccb43584d526d78e080612f5ccb45d:Development/FhemNative/platforms/ios/FhemNative/Plugins/cordova-sqlite-storage/sqlite3.c:generic-api-key:119596
 4d2cba5f54ccb43584d526d78e080612f5ccb45d:Development/FhemNative/platforms/ios/FhemNative/Plugins/cordova-sqlite-storage/sqlite3.c:generic-api-key:215002
+
+# the Supabase publishable key (public by design), before the line got its gitleaks:allow; checked 2026-12-09
+f131a7f180aecfeeb93004acdc51a8e4bee60ac0:apps/app/nuxt.config.ts:generic-api-key:35
