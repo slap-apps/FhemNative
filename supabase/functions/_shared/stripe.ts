@@ -1,7 +1,8 @@
 // Stripe in Edge Functions, and a Stripe subscription as the row public.subscriptions keeps of it.
 import Stripe from 'npm:stripe@18.0.0';
 
-export const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY') ?? '', { httpClient: Stripe.createFetchHttpClient() });
+// Stripe's client throws without a key, which would stop every function from starting; callers check stripeReady()
+export const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY') || 'sk_unset', { httpClient: Stripe.createFetchHttpClient() });
 export const stripeReady = () => Boolean(Deno.env.get('STRIPE_SECRET_KEY'));
 
 export type Plan = 'supporter';

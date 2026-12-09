@@ -50,7 +50,7 @@
 	<form v-else class="flex flex-col gap-3 rounded-[22px] bg-elevated p-4" @submit.prevent="check">
 		<p class="px-1 text-sm leading-relaxed text-toned">{{ t('account.codeLead', { email }) }}</p>
 		<UPinInput
-			v-model="code" :length="6" type="number" otp size="xl" autofocus :aria-label="t('account.code')" class="justify-between"
+			v-model="code" :length="6" type="number" otp size="xl" autofocus :aria-label="t('account.code')" class="w-full max-w-sm justify-between self-center"
 			:ui="{ base: 'size-12 rounded-2xl bg-default ring-0 text-xl focus-visible:ring-2 focus-visible:ring-primary' }" @complete="check"/>
 		<p v-if="error" class="px-1 text-sm text-warning" role="alert">{{ t(error) }}</p>
 		<UButton type="submit" size="lg" block :loading="busy" :disabled="code.join('').length !== 6" class="rounded-full">{{ t('account.signIn') }}</UButton>

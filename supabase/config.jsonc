@@ -9,11 +9,11 @@
     "enabled": true,
     "site_url": "https://app.fhemnative.de",
     "additional_redirect_urls": ["http://localhost:3010", "http://127.0.0.1:3010"],
-    // signed in until signing out; the app also runs as an installed PWA and in the FHEM bundle
-    "sessions": { "timebox": "8760h" },
+    // no session timebox: signed in until signing out (the app also runs as an installed PWA and in the FHEM bundle);
+    // setting one needs Supabase's Pro plan
     "enable_signup": true,
     "email": {
-      "enable_signup": true,
+      "enabled": true,
       "enable_confirmations": false,
       // sign-in by a 6-digit code in the mail, no password and no link (the link would leave an installed PWA)
       "otp_length": 6,

@@ -343,9 +343,11 @@ Decided (2026-12-08), reviewed in `design/preview.html` (plain HTML, open in a b
      out; Edge Function `cancel-contract` (no JWT check) ends the subscriptions of the given email in Stripe
      (ordinary; extraordinary and odd cases go to review), stores each one in `cancellations` and mails the
      confirmation through SendGrid, with a note to Slap Apps. Checkout asks for consent to `/agb-fhemnative`.
-   - Waiting for: the dev project's ref and publishable key, then `db push`, `config push`, function deploys, Stripe
-     product/prices/webhook and the function secrets (Stripe, SendGrid); a custom SMTP server for auth mails. The functions are not
-     type-checked locally (no Deno here) and untested against Stripe until then.
+   - Dev project `fhemnative-dev` (`ihysbgievdbggkxhelpe`, Frankfurt): migrations pushed, the four functions deployed
+     and starting (503 until the Stripe secrets are set), tables closed to anonymous reads.
+   - Waiting for: a custom SMTP server (a free project may not change mail templates with Supabase's own mail server,
+     so `config push` with the code mail fails until then; repeat it after), Stripe product/prices/webhook and the
+     function secrets (Stripe, SendGrid). Untested against Stripe until then.
 8. **Website**: new design, landing, docs and guides (YAML → Markdown pages), component reference from the
    `_settings` definitions, pricing, links to the legal pages on slap-apps.de and to `app.fhemnative.de/cancel`
    ("Verträge hier kündigen") in the footer, FHEM install instructions, link to the app sandbox.

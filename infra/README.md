@@ -8,7 +8,7 @@ Nothing here is secret. Keys are set with `tools/sb.sh <env> secrets set` and ne
 
 ## Setting up an environment
 
-1. **Supabase project** (Slap Apps organisation, region Frankfurt `eu-central-1`, Postgres 17): name it
+1. **Supabase project** (organisation FhemNative, region Frankfurt `eu-central-1`, Postgres 17, Data API on, no automatic grants: the migrations grant explicitly): name it
    `fhemnative-dev` / `fhemnative-prod`. Put its ref into `environments.json`. Put its URL and publishable key
    (`sb_publishable_…`) into `apps/app/nuxt.config.ts` as the defaults (both are public).
 2. **Supabase CLI**: `pnpm install`, `pnpm exec supabase login`, then

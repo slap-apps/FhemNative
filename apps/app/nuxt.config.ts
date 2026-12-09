@@ -29,10 +29,10 @@ export default defineNuxtConfig({
 		public: {
 			version,
 			fhemBundle: bundle,
-			// accounts and the Supporter subscription: the Supabase project's URL and publishable key, both public (RLS and
-			// the Edge Functions guard the data); NUXT_PUBLIC_SUPABASE_URL / _KEY override them. Empty: no accounts at all,
-			// every account feature hides itself (a fresh clone, a fork)
-			supabase: { url: '', key: '' },
+			// accounts and the Supporter subscription: the dev project's URL and publishable key, both public (RLS and the
+			// Edge Functions guard the data); NUXT_PUBLIC_SUPABASE_URL / _KEY override them. Empty: every account feature
+			// hides itself
+			supabase: { url: 'https://ihysbgievdbggkxhelpe.supabase.co', key: 'sb_publishable_J-SyoCxG9veySALvVhyYMw_DO2UTn44' },
 		},
 	},
 	// dark by default; settings switch it per device
