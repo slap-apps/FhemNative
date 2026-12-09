@@ -21,8 +21,8 @@ export function parseSharedConfig(value: unknown): SharedConfig | null {
 }
 
 /**
- * Writes the rooms into the shared-config reading, as `set <device> <reading> <json>` like the old app: the device
- * is a dummy whose readingList contains the reading.
+ * Writes the rooms into the shared-config reading, as `set <device> <reading> <json>`: the device is a dummy whose
+ * readingList contains the reading.
  */
 export function writeSharedConfig(client: FhemClient, settings: SharedConfigSettings, config: SharedConfig): boolean {
 	if (!settings.enabled || !settings.device || !settings.reading) return false;

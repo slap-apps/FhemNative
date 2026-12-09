@@ -3,16 +3,16 @@
  * Import it in the app's tailwind entry right after "@nuxt/ui": @import "@org/ui/assets/css/theme.css";
  *
  * - The world is `data-palette` on <html> (usePalette, plugins/palette.ts): the hue of the greys and the accents.
- *   glut: the Slap Apps orange (Tailwind orange 500/600) · limette: Smart-Sprinkler's lime · polar · aurora
+ *   glut: orange (Tailwind orange 500/600) · limette: lime · polar · aurora
  * - The mode is Nuxt UI's colour mode (.dark / .light on <html>): it builds the surfaces from the world's hue.
  *
  * Colour by role only (bg-default, bg-elevated, text-muted, text-primary, …), never raw values. Extras beyond Nuxt UI:
  * --fn-on-primary (text on primary fills), --fn-primary-text (primary as text, readable on light surfaces),
- * --fn-glow (filter for lit accents, dark mode only).
+ * --fn-glow (filter for lit accents, dark mode only), --fn-glow-soft (the same, smaller, for strokes near an edge).
  */
 
 @theme static {
-	/* General Sans (Fontshare), self-hosted at build time by @nuxt/fonts; the Slap Apps app font */
+	/* General Sans (Fontshare), self-hosted at build time by @nuxt/fonts */
 	--font-sans: 'General Sans', ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -79,6 +79,8 @@ html.dark {
 	--fn-on-primary: oklch(0.17 0.03 var(--fn-th));
 	--fn-primary-text: var(--fn-acc-d);
 	--fn-glow: drop-shadow(0 0 10px color-mix(in oklch, var(--ui-primary) 50%, transparent));
+	/* for strokes that run close to their box's edge (the dials): small enough not to be cut off */
+	--fn-glow-soft: drop-shadow(0 0 4px color-mix(in oklch, var(--ui-primary) 35%, transparent));
 }
 html.light {
 	--ui-bg: oklch(0.975 0.004 var(--fn-th));
@@ -101,6 +103,7 @@ html.light {
 	--fn-on-primary: var(--fn-on-acc-l, oklch(0.99 0 0));
 	--fn-primary-text: var(--fn-acc-text-l, var(--fn-acc-l));
 	--fn-glow: none;
+	--fn-glow-soft: none;
 }
 
 /* orange 600 and the lime don't read as small text on light surfaces: primary text takes the darker shade there.

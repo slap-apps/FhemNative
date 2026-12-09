@@ -166,6 +166,41 @@ describe('FhemClient with FHEMWEB', () => {
 	});
 });
 
+describe('listDevices', () => {
+	beforeEach(() => vi.useFakeTimers());
+	afterEach(() => vi.useRealTimers());
+
+	it('lists every device with FHEMWEB in one answer, without keeping or subscribing them', async () => {
+		const { client, last } = setup([home]);
+		expect(await client.listDevices()).toEqual([]); // not connected
+		client.connect();
+		last().open();
+		const listing = client.listDevices();
+		expect(client.listDevices()).toBe(listing);
+		expect(last().sent).toEqual(['jsonlist2 .*']);
+		last().receive(jsonlist('.*', [{ name: 'Lamp', readings: { state: 'on' } }, { name: 'Heater', readings: {} }]));
+		expect((await listing).map((d) => d.device)).toEqual(['Lamp', 'Heater']);
+		expect(client.devices.size).toBe(0);
+	});
+
+	it('collects the websocket module\'s list entries and gives what arrived on timeout', async () => {
+		const { client, last } = setup([away]);
+		client.connect();
+		last().open();
+		const entry = (name: string, index: number) => JSON.stringify({ type: 'listentry', payload: { arg: '.*', name, index, num: 2, internals: { TYPE: 'dummy' } } });
+		const listing = client.listDevices();
+		last().receive(entry('A', 0));
+		last().receive(entry('B', 1));
+		expect((await listing).map((d) => d.device)).toEqual(['A', 'B']);
+		expect(last().sent.map((s) => JSON.parse(s).payload.command)).toEqual(['list']);
+
+		const partial = client.listDevices();
+		last().receive(entry('A', 0));
+		await vi.advanceTimersByTimeAsync(15_000);
+		expect((await partial).map((d) => d.device)).toEqual(['A']);
+	});
+});
+
 describe('FhemClient connection', () => {
 	beforeEach(() => vi.useFakeTimers());
 	afterEach(() => vi.useRealTimers());
@@ -284,6 +319,9 @@ describe('demo backend', () => {
 		client.set('DEMO', 'on');
 		client.set('TEMP', 'desiredTemp 22');
 		await vi.waitFor(() => expect(changes).toEqual(['on', '22']));
+
+		const listed = await client.listDevices();
+		expect(listed.find((d) => d.device === 'DEMO')?.internals.STATE).toBe('on');
 		client.disconnect();
 	}, 10_000);
 });

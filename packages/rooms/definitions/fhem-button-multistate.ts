@@ -1,8 +1,5 @@
 import type { ComponentSettings } from "./_types";
 
-/*
-    Button Multistate component
-*/
 export const Settings: ComponentSettings = {
     name: 'Button Multistate',
 	type: 'fhem',
@@ -42,7 +39,6 @@ export const Settings: ComponentSettings = {
     dependencies: {
         'data.label': {dependOn: ['bool.iconOnly'], value: [false]},
         'data.iconSize': {dependOn: ['bool.iconOnly'], value: [false]},
-        // custom border
 		'data.borderRadius': {dependOn: ['bool.customBorder'], value: [false]},
 		'data.borderRadiusTopLeft': {dependOn: ['bool.customBorder'], value: [true]},
 		'data.borderRadiusTopRight': {dependOn: ['bool.customBorder'], value: [true]},

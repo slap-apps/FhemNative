@@ -2,13 +2,12 @@
 	import { createExport, exportFileName, type FhemComponentSettings } from '@org/fhem';
 	import { renderSVG } from 'uqr';
 
-	// The selected components (old ComponentDetailsComponent and the context menu's export), open while
-	// panels.details is set. QR code and file hold the same old export, { type: 'Components', versionCode, data }, so
-	// the old app's scanner and file import read them, and so does ImportSheet. Stored components are already
-	// compressed (inputs that differ from the defaults), as the old app compressed them before exporting.
+	// The selected components' export, open while panels.details is set. QR code and file hold the same export format,
+	// { type: 'Components', versionCode, data }, which every app version's scanner and file import read, ImportSheet
+	// included. Stored components are already compressed (inputs that differ from the defaults), as exports expect.
 	const { panels, rooms } = useEditor();
 	const { t } = useI18n();
-	// the website has no app version; the old import only checks that there is one
+	// the website has no app version; imports only check that there is one
 	const version = String(useRuntimeConfig().public.version || '0.0.0');
 
 	const open = computed({ get: () => !!panels.details, set: (value) => { if (!value) panels.details = null; } });

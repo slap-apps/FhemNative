@@ -2,7 +2,7 @@ packages:
   - packages/**
   - apps/*
 
-# started from Smart-Sprinkler's versions; vue-router 5 and vue-tsc 3 because Nuxt 4.6 needs vue-router 5 (its volar plugins)
+# vue-router 5 and vue-tsc 3 because Nuxt 4.6 needs vue-router 5 (its volar plugins)
 catalogs:
   nuxt:
     '@nuxt/devtools': ^4.2.0
@@ -19,7 +19,7 @@ catalogs:
     vue-router: ^5.4.0
   icons:
     '@iconify-json/lucide': ^1.2.157
-    # the old app's icon packs, for rooms (packages/rooms/utils/icons.ts)
+    # icon packs that room configs refer to (packages/rooms/utils/icons.ts)
     '@iconify-json/fa-solid': ^1.2.2
     '@iconify-json/ion': ^1.2.8
     '@iconify-json/mdi': ^1.2.3

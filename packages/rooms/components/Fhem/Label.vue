@@ -1,5 +1,5 @@
 <script setup lang="ts">
-	// Label (legacy fhem-label): a fixed text, or a reading's value with optional aliases (items → alias) and
+	// Label: a fixed text, or a reading's value with optional aliases (items → alias) and
 	// min/max colouring. Without device and reading it needs nothing from FHEM.
 	const props = defineProps<{ uid: string, inputs: Record<string, any> }>();
 	const i = computed(() => props.inputs);

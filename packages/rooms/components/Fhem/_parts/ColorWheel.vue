@@ -1,7 +1,7 @@
 <script setup lang="ts">
-	// The old Color Picker's wheel: the inner disc picks the hue (full saturation, lightness kept), the outer ring the
+	// The Color Picker's wheel: the inner disc picks the hue (full saturation, lightness kept), the outer ring the
 	// lightness (top black, right the pure colour, bottom white). Above it, with `favs`, the favourite colours (shared by
-	// all pickers, stored like the old app as '#hex' under 'colorFavs'): a tap sends one, the star keeps or drops the current.
+	// all pickers, stored as '#hex' under 'colorFavs'): a tap sends one, the star keeps or drops the current.
 	// `change` carries the hex (no '#') to send: on release, and with `live` on every `threshold`-th move.
 	const props = defineProps<{ hex: string, threshold: number, live: boolean, favs: boolean, label: string }>();
 	const emit = defineEmits<{ change: [hex: string] }>();
@@ -78,7 +78,6 @@
 </script>
 
 <script lang="ts">
-	// hexToHSL / HSLToRGB of the old utils (legacy/libs/utils/src/lib/colors.ts)
 	function hexToHsl(hex: string): number[] | null {
 		const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
 		if (!m) return null;
@@ -102,7 +101,7 @@
 </script>
 
 <template>
-	<div class="flex size-full flex-col gap-2.5 select-none">
+	<div data-vaul-no-drag class="flex size-full flex-col gap-2.5 select-none">
 		<div v-if="favs" class="flex flex-none items-center gap-2 overflow-x-auto p-1">
 			<button
 				v-for="color in favourites" :key="color" type="button" :aria-label="color" :title="color"
@@ -114,7 +113,7 @@
 		</div>
 		<div class="min-h-0 flex-1 [container-type:size]">
 			<div class="relative mx-auto aspect-square w-[min(100cqw,100cqh)]" data-vaul-no-drag>
-				<!-- lightness ring: a 5 % band, as the old wheel -->
+				<!-- lightness ring: a 5 % band -->
 				<div
 					class="absolute inset-0 cursor-pointer touch-none rounded-full outline-none focus-visible:ring-2 focus-visible:ring-primary"
 					role="slider" tabindex="0" :aria-label="`${label} · ${$t('fhemUi.lightness')}`" aria-valuemin="0" aria-valuemax="100" :aria-valuenow="hsl[2]" :aria-valuetext="`#${hex}`"
@@ -129,7 +128,6 @@
 					:style="{ transform: `rotate(${ring}deg)` }">
 					<span class="absolute top-[-1.2%] left-[46.5%] size-[7%] rounded-full border-2 border-(--ui-text-highlighted) bg-white"/>
 				</div>
-				<!-- hue disc -->
 				<div
 					class="absolute inset-[9%] cursor-pointer touch-none rounded-full outline-none focus-visible:ring-2 focus-visible:ring-primary"
 					style="background: conic-gradient(red, yellow, lime, cyan, blue, magenta, red)"

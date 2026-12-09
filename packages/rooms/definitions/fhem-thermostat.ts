@@ -1,8 +1,5 @@
 import type { ComponentSettings } from "./_types";
 
-/*
-    Thermostat component
-*/
 export const Settings: ComponentSettings = {
     name: 'Thermostat',
 	type: 'fhem',
@@ -50,13 +47,11 @@ export const Settings: ComponentSettings = {
 	},
     dependencies: {
         'data.threshold': {dependOn: ['bool.updateOnMove'], value: [true]},
-        // Thermostat
         'bool.enableAnimation': {dependOn: ['arr_data.sliderType'], value: ['thermostat']},
         'style.gradientColor1': {dependOn: ['arr_data.sliderType'], value: ['thermostat']},
         'style.gradientColor2': {dependOn: ['arr_data.sliderType'], value: ['thermostat']},
         'style.gradientColor3': {dependOn: ['arr_data.sliderType'], value: ['thermostat']},
         'style.gradientColor4': {dependOn: ['arr_data.sliderType'], value: ['thermostat']},
-        // Tick
         'data.alias': {dependOn: ['arr_data.sliderType'], value: ['tick']},
         'style.tickColor': {dependOn: ['arr_data.sliderType'], value: ['tick']},
         'style.labelColor': {dependOn: ['arr_data.sliderType'], value: ['tick']},

@@ -1,9 +1,6 @@
 import type { ComponentSettings } from "./_types";
 import { componentPositionStyles, componentTextStyles} from './common';
 
-/*
-    Box Container component
-*/
 export const Settings: ComponentSettings = {
     name: 'Box Container',
 	type: 'container',
@@ -34,18 +31,14 @@ export const Settings: ComponentSettings = {
 		}
 	},
 	dependencies: {
-		// custom border
 		'data.borderRadius': {dependOn: ['bool.customBorder'], value: [false]},
 		'data.borderRadiusTopLeft': {dependOn: ['bool.customBorder'], value: [true]},
 		'data.borderRadiusTopRight': {dependOn: ['bool.customBorder'], value: [true]},
 		'data.borderRadiusBottomLeft': {dependOn: ['bool.customBorder'], value: [true]},
 		'data.borderRadiusBottomRight': {dependOn: ['bool.customBorder'], value: [true]},
-		// custom notch
 		'data.notchDefinition': {dependOn: ['bool.customNotch'], value: [true]},
-		// header options
 		'arr_data.headerStyle': {dependOn: ['bool.showHeader'], value: [true]},
 		'arr_data.headerPosition': {dependOn: ['bool.showHeader'], value: [true]},
-		// styles
 		'style.headerColor': {dependOn: ['bool.showHeader'], value: ['standard', true]},
 	}
 };

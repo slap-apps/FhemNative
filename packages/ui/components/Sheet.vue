@@ -1,5 +1,5 @@
 <script setup lang="ts">
-	// Every bottom sheet, as in Smart-Sprinkler: a rounded box floating above the screen's bottom edge, the grip, a
+	// Every bottom sheet: a rounded box floating above the screen's bottom edge, the grip, a
 	// centred title and subtitle, then the content and its buttons. `as="form"` makes the content a form that emits
 	// `submit`. Title and subtitle also name the sheet for screen readers.
 	withDefaults(defineProps<{ title: string; subtitle?: string; as?: 'div' | 'form' }>(), { subtitle: '', as: 'div' });

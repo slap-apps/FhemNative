@@ -13,7 +13,7 @@ export const demoProfile: ConnectionProfile = {
 	PASSW: '',
 };
 
-/** The old app's sandbox devices. */
+/** The demo devices. */
 function demoDevices(): FhemDevice[] {
 	const Time = fhemTime();
 	const device = (id: number, name: string, readings: Record<string, unknown>): FhemDevice => ({
@@ -46,8 +46,12 @@ export function createDemoSocket(devices = demoDevices()): SocketFactory {
 				if (command === 'list') {
 					const pattern = new RegExp(`^(?:${arg})$`);
 					const found = devices.filter((d) => pattern.test(d.device));
+					// as the module sends it: STATE among the internals, the set list as `sets`
 					found.forEach((d, index) =>
-						emit('listentry', { arg, name: d.device, index, num: found.length, readings: d.readings, internals: d.internals, attributes: d.attributes }),
+						emit('listentry', {
+							arg, name: d.device, index, num: found.length, readings: d.readings, attributes: d.attributes, sets: d.sets ?? {},
+							internals: { ...d.internals, STATE: d.readings.state?.Value ?? d.internals.STATE ?? '' },
+						}),
 					);
 				} else if (command && command !== 'subscribe') {
 					run(command.replaceAll(';;', ';'));

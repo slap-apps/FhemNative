@@ -1,6 +1,5 @@
-// The old app's component definitions (legacy/libs/types/src/lib/components/settings.type.ts): the files next to this
-// one are its _settings, copied as they were. They give every input's default, the minimum size, and (for the editor)
-// the input groups and when an input applies.
+// Component definitions (the fhem-*.ts files next to this one): every input's default, the minimum size, and (for the
+// editor) the input groups and when an input applies.
 
 export type TextStyle = 'normal' | 'thin' | 'italic' | 'bold' | 'thin-italic' | 'bold-italic';
 export type TextPosition = 'left' | 'right' | 'center';

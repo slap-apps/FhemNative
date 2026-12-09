@@ -1,8 +1,5 @@
 import type { ComponentSettings } from "./_types";
 
-/*
-    Select component
-*/
 export const Settings: ComponentSettings = {
     name: 'Select',
 	type: 'fhem',

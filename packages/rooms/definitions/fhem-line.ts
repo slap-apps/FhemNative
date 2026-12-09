@@ -1,8 +1,5 @@
 import type { ComponentSettings } from "./_types";
 
-/*
-    Line component
-*/
 export const Settings: ComponentSettings = {
     name: 'Line',
 	type: 'style',

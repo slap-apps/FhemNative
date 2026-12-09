@@ -1,6 +1,6 @@
 <script setup lang="ts">
-	// One row of a settings group, as in Smart-Sprinkler: title and hint on the left, the control (switch, chip, toggle)
-	// on the right. With `@click` the whole row is a button.
+	// One row of a settings group: title and hint on the left, the control (switch, chip, toggle) on the right. With
+	// `@click` the whole row is a button.
 	defineProps<{ title: string, hint?: string }>();
 	const attrs = useAttrs();
 </script>

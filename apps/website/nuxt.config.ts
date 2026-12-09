@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import { defineNuxtConfig } from 'nuxt/config';
 
-// fhemnative.de: landing page and docs, prerendered (MIGRATION.md, phase 8 brings SEO, docs and legal pages).
+// fhemnative.de: landing page and docs, prerendered.
 export default defineNuxtConfig({
 	// absolute, so it also resolves when Nx loads this config from the workspace root
 	extends: [
@@ -19,7 +19,7 @@ export default defineNuxtConfig({
 	app: {
 		head: {
 			titleTemplate: '%s | FhemNative',
-			link: [{ rel: 'icon', type: 'image/png', href: '/favicon.png' }],
+			link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }, { rel: 'icon', type: 'image/png', href: '/favicon.png' }],
 		},
 	},
 	i18n: {

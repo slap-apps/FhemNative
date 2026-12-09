@@ -2,7 +2,7 @@
 	import type { DeviceState } from '../../composables/useFhemDevice';
 
 	// What a component shows instead of itself while it can't: loading, no connection, device or reading missing
-	// (the old app's error levels 1–3), or a component this version doesn't know. Small boxes get only the icon.
+	// or a component this version doesn't know. Small boxes get only the icon.
 	const props = defineProps<{ state: DeviceState | 'unknown', label?: string }>();
 	const { t } = useI18n();
 	const icon = computed(() => ({ offline: 'i-lucide-wifi-off', 'no-device': 'i-lucide-circle-help', 'no-reading': 'i-lucide-circle-help', unknown: 'i-lucide-puzzle' } as Record<string, string>)[props.state]);

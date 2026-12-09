@@ -303,15 +303,22 @@ Decided (2026-12-08), reviewed in `design/preview.html` (plain HTML, open in a b
      `url(data:…)`), room sheet (name, icon, group in the old `groupRooms [{ID,name}]` format, delete), details
      with QR code and file export, import from file, QR picture or camera. QR and file hold the old
      `{type: 'Components', versionCode, data}` export, so codes work both ways with the old app.
+   - Device help in the settings form (new; `deviceFields` in `utils/componentForm.ts` maps input key → kind): a
+     device browser by FHEM room (`FhemClient.listDevices`, one `jsonlist2 .*` / websocket `list`, not subscribed),
+     reading suggestions with values, and chips for get values and set commands. The set list comes with every
+     device listing (jsonlist2 `PossibleSets`, the websocket module's `sets`; `parseSets`), so no `set <dev> ?`.
    - New dependencies (catalog `qr`): `uqr` (drawing) and `barcode-detector` (scanning where the browser has no
      `BarcodeDetector`). Its fallback loads ZXing wasm from jsdelivr at scan time, so camera scanning needs internet
      on Safari/Firefox.
    - Known differences: new components start at their minimum size top left, as before; one level of room groups;
      imported Html/IFrame components render unsanitised, as before.
-6. **Sandbox/demo mode** on the demo backend. *Started*: `@org/rooms` `utils/demo.ts` has demo devices (lamps,
+6. **Sandbox/demo mode** on the demo backend. *Done*: `@org/rooms` `utils/demo.ts` has demo devices (lamps,
    dimmer, RGB, thermostat, AV, fan, timer, sensor, a 4-day Proplanta forecast) and two demo rooms using nearly every
-   component; the website's `/demo` runs them against `createDemoSocket` in the browser. The editor works in `/demo`.
-   Still to do: the app's own demo mode.
+   component; the website's `/demo` runs them against `createDemoSocket` in the browser, editor included.
+   - The app's demo mode (`useDemoMode`, session storage): components get a demo client and the real one rests,
+     `useRooms` serves the demo rooms (in memory until reload), the editor edits those and never writes the shared
+     config. Own rooms and profiles stay untouched. Entered from the empty start page ("Demo ausprobieren") or
+     `app.fhemnative.de/sandbox` (for the website's link, phase 8); left with the banner on start and settings.
 7. **Accounts + subscriptions**: Supabase dev project, `infra/` + `tools/sb.sh`, auth, `subscriptions` table,
    the three Stripe functions, `useEntitlement`, account page (subscribe, manage, sign out). Stripe test mode on dev.
    The first paid feature comes after launch, once chosen.

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 	import { proplantaForecast, type WeatherKind, type WeatherSeries } from '../../utils/weather';
 
-	// Weather (legacy fhem-weather): a PROPLANTA device's forecast. 'details' and 'only-…': a 3-hourly chart per day
+	// Weather: a PROPLANTA device's forecast. 'details' and 'only-…': a 3-hourly chart per day
 	// (swipe between days, or pick one in the row below) of temperature, rain or wind; 'cards': one card per day.
-	// Drawn as plain SVG at the box's real size; days snap with CSS scroll-snap (the old app used Swiper).
+	// Drawn as plain SVG at the box's real size; days snap with CSS scroll-snap.
 	const props = defineProps<{ uid: string, inputs: Record<string, any> }>();
 	const i = computed(() => props.inputs);
 
@@ -35,7 +35,7 @@
 		const x = (hour: number) => PAD.l + (hour / 21) * (W - PAD.l - PAD.r);
 		const y = (v: number) => PAD.t + ((s.max - v) / (s.max - s.min || 1)) * (base - PAD.t);
 		const pts = s.points.map((p) => [x(p.hour), y(p.value)] as const);
-		// flat tangents at the points: smooth and never beyond the values, like the old d3 curveMonotoneX
+		// flat tangents at the points: smooth and never beyond the values (monotone)
 		const line = pts.map(([px, py], n) => {
 			if (!n) return `M${px} ${py}`;
 			const [qx, qy] = pts[n - 1]!;

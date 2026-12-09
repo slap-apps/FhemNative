@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineNuxtConfig } from 'nuxt/config';
 
-// The FhemNative app (MIGRATION.md). No server rendering, and it talks straight to FHEM from the browser: there is no
+// The FhemNative app. No server rendering, and it talks straight to FHEM from the browser: there is no
 // server of ours. Two builds of the same code:
 // - app.fhemnative.de (`nx build app`): installable PWA, the service worker precaches the whole shell
 // - the FHEM bundle (`nx build-fhem app`, FHEM_BUNDLE=1): static files for FHEM's www/fhemnative/, opened as
@@ -31,7 +31,7 @@ export default defineNuxtConfig({
 			fhemBundle: bundle,
 		},
 	},
-	// dark is home, as in Smart-Sprinkler; settings switch it per device
+	// dark by default; settings switch it per device
 	colorMode: {
 		preference: 'dark',
 		fallback: 'dark',
@@ -57,6 +57,7 @@ export default defineNuxtConfig({
 			link: [
 				// in the HTML itself, so browsers see it before the app starts and offer to install it
 				...(bundle ? [] : [{ rel: 'manifest' as const, href: '/manifest.webmanifest' }]),
+				{ rel: 'icon' as const, type: 'image/svg+xml', href: `${base}favicon.svg` },
 				{ rel: 'icon' as const, type: 'image/png', href: `${base}favicon.png` },
 				{ rel: 'apple-touch-icon' as const, href: `${base}apple-touch-icon.png` },
 			],

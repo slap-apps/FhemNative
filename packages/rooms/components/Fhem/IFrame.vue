@@ -1,6 +1,6 @@
 <script setup lang="ts">
-	// IFrame (legacy fhem-iframe): embeds the page a reading names, or the configured url. Like the old app, the
-	// address is used as given (no sandbox): it comes from the user's own config or FHEM.
+	// IFrame: embeds the page a reading names, or the configured url. The address is used as given (no sandbox): it
+	// comes from the user's own config or FHEM.
 	const props = defineProps<{ uid: string, inputs: Record<string, any> }>();
 	const i = computed(() => props.inputs);
 

@@ -2,8 +2,8 @@
 	import { parseExport, type FhemComponentSettings } from '@org/fhem';
 	import type { BarcodeDetector } from 'barcode-detector/ponyfill';
 
-	// Components from an export file, a picture of a QR code or the camera (the old context menu's import from file /
-	// photo), into panels.import.container with new UIDs. Both carry the old export { type: 'Components', data }.
+	// Components from an export file, a picture of a QR code or the camera, into panels.import.container with new UIDs.
+	// Both carry the export format { type: 'Components', data }.
 	const { panels, rooms, commit, select } = useEditor();
 	const { t } = useI18n();
 	const toast = useToast();

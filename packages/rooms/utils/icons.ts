@@ -1,6 +1,6 @@
-// The old app's icons by the name rooms store (legacy/libs/services/src/lib/icon.service.ts) → Iconify names.
+// Icons by the name rooms store → Iconify names.
 // ion: Ionicons · fa-solid: FontAwesome 5 · mdi: Material Design Icons · knx: KNX UF (assets/icons/knx-uf, own collection).
-// Generated from the old list; all of them are bundled (nuxt.config.ts), so rooms show their icons offline too.
+// All of them are bundled (nuxt.config.ts), so rooms show their icons offline too.
 export const iconNames: Record<string, string> = {
 	'home': 'ion:home',
 	'alarm': 'ion:alarm',
@@ -165,7 +165,7 @@ export const iconNames: Record<string, string> = {
 	'fts_window_1w': 'knx:fts-window-1w',
 };
 
-/** The Iconify name for a stored icon; names the old app didn't list were Ionicons there too. */
+/** The Iconify name for a stored icon; names not listed are Ionicons. */
 export function iconName(name: string | undefined): string {
 	if (!name) return 'ion:home';
 	return iconNames[name] ?? (name.includes(':') ? name : `ion:${name}`);

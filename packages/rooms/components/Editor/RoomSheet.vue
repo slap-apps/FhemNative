@@ -1,8 +1,8 @@
 <script setup lang="ts">
 	import type { Room } from '@org/fhem';
 
-	// A room's name, icon and group, new or edited (old AddRoomComponent), open while panels.room is set. Groups keep
-	// the old format: the group's room lists its members as groupRooms [{ID, name}] (by room ID) with useRoomAsGroup;
+	// A room's name, icon and group, new or edited, open while panels.room is set. Stored group format: the group's
+	// room lists its members as groupRooms [{ID, name}] (by room ID) with useRoomAsGroup;
 	// one level only, so a group can't join another group.
 	type GroupEntry = { ID: number, name: string };
 	const { panels, rooms, saveRoom, deleteRoom } = useEditor();

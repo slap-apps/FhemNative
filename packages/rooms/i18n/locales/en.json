@@ -39,6 +39,7 @@
 		"import": "Import",
 		"selectAll": "Select all",
 		"editRoom": "Edit room",
-		"newRoom": "New room"
+		"newRoom": "New room",
+		"close": "Close"
 	}
 }

@@ -1,8 +1,5 @@
 import type { ComponentSettings } from "./_types";
 
-/*
-    Slider component
-*/
 export const Settings: ComponentSettings = {
     name: 'Slider',
 	type: 'fhem',

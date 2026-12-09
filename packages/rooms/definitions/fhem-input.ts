@@ -1,8 +1,5 @@
 import type { ComponentSettings } from "./_types";
 
-/*
-    Input component
-*/
 export const Settings: ComponentSettings = {
     name: 'Input',
 	type: 'fhem',
@@ -34,7 +31,6 @@ export const Settings: ComponentSettings = {
         },
 	},
     dependencies: {
-        // custom border
 		'data.borderRadius': {dependOn: ['bool.customBorder'], value: [false]},
 		'data.borderRadiusTopLeft': {dependOn: ['bool.customBorder'], value: [true]},
 		'data.borderRadiusTopRight': {dependOn: ['bool.customBorder'], value: [true]},

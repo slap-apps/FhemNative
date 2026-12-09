@@ -1,8 +1,5 @@
 import type { ComponentSettings } from "./_types";
 
-/*
-    Iframe component
-*/
 export const Settings: ComponentSettings = {
     name: 'IFrame',
 	type: 'style',

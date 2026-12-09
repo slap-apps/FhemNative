@@ -1,8 +1,7 @@
 <script setup lang="ts">
-	// Slider (legacy/libs/fhem-components/src/lib/fhem-slider): a number reading between min and max in steps. Sends on
-	// release, and with updateOnMove also on every `threshold`-th move while dragging (the old mover's throttle).
-	// Looks: 'slider' (track, thumb, pin while dragging), 'box' (track between − and +), 'ios-slider' (the design's thick
-	// pill with an icon). The track runs from min at its start (left / bottom) to max at its end.
+	// Slider: a number reading between min and max in steps. Sends on release, and with updateOnMove also on every
+	// `threshold`-th move while dragging. Looks: 'slider' (track, thumb, pin while dragging), 'box' (track between −
+	// and +), 'ios-slider' (a thick pill with an icon). The track runs from min at its start (left / bottom) to max at its end.
 	const props = defineProps<{ uid: string, inputs: Record<string, any> }>();
 	const i = computed(() => props.inputs);
 	const fhem = useFhemDevice(props.uid, () => ({ device: i.value.device, reading: i.value.reading, need: 'reading' }));
@@ -25,7 +24,7 @@
 
 	const text = computed(() => `${value.value}${i.value.labelExtension}`);
 	const at = computed(() => Math.min(Math.max((value.value - min.value) / (max.value - min.value) || 0, 0), 1) * 100);
-	// the fill grows from the lower number, as before: from the start, or from the end when min > max
+	// the fill grows from the lower number: from the start, or from the end when min > max
 	const fill = computed(() => {
 		const fromStart = min.value <= max.value;
 		const size = `${fromStart ? at.value : 100 - at.value}%`;
@@ -92,11 +91,13 @@
 			@click="stepBy(-1)">
 			<UIcon name="i-lucide-minus" class="size-5"/>
 		</button>
+		<!-- the iOS track clips its fill with clip-path: a rounded overflow:hidden bleeds a line at its edges in Chrome once
+			 the slider sits in a scrolling container page -->
 		<div
 			ref="track" role="slider" tabindex="0" :aria-label="i.device" :aria-orientation="vertical ? 'vertical' : 'horizontal'"
 			:aria-valuemin="Math.min(min, max)" :aria-valuemax="Math.max(min, max)" :aria-valuenow="value" :aria-valuetext="text"
 			class="relative min-h-0 min-w-0 flex-1 cursor-pointer touch-none rounded-full bg-accented outline-none select-none focus-visible:ring-2 focus-visible:ring-(--ui-primary)"
-			:class="ios && 'self-stretch overflow-hidden'" :style="trackStyle"
+			:class="ios && 'self-stretch [clip-path:inset(0_round_9999px)]'" :style="trackStyle"
 			@pointerdown="start" @pointermove="move" @pointerup="end" @pointercancel="end"
 			@keydown.right.up.prevent="stepBy(1)" @keydown.left.down.prevent="stepBy(-1)">
 			<span class="absolute rounded-full bg-primary" :class="!dragging && 'transition-[width,height] duration-300'" :style="fill"/>

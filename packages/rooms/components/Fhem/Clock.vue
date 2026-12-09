@@ -1,5 +1,5 @@
 <script setup lang="ts">
-	// Clock (legacy fhem-clock): the time as digital text, a seven-segment "alarm" display or an analog dial;
+	// Clock: the time as digital text, a seven-segment "alarm" display or an analog dial;
 	// format HH:mm:ss or HH:mm. Needs nothing from FHEM.
 	const props = defineProps<{ uid: string, inputs: Record<string, any> }>();
 	const i = computed(() => props.inputs);
@@ -37,6 +37,25 @@
 		return seconds.value ? all : all.slice(0, 4);
 	});
 
+	// the digital text as fixed cells: 7.5 per digit, 5 per colon, centred in their cells
+	const text = computed(() => {
+		const parts: [string, string][] = [[time.value.HH, colors.value.hour], [time.value.mm, colors.value.minute]];
+		if (seconds.value) parts.push([time.value.ss, colors.value.second]);
+		const chars: { ch: string, x: number, fill: string, colon?: boolean }[] = [];
+		let x = 0;
+		parts.forEach(([digits, fill], n) => {
+			if (n) {
+				chars.push({ ch: ':', x: x + 2.5, fill: colors.value.base, colon: true });
+				x += 5;
+			}
+			for (const ch of digits) {
+				chars.push({ ch, x: x + 3.75, fill });
+				x += 7.5;
+			}
+		});
+		return { chars, width: x };
+	});
+
 	const hands = computed(() => {
 		const [h, m, s] = [now.value.getHours(), now.value.getMinutes(), now.value.getSeconds()];
 		return { h: h * 30 + m * 0.5, m: m * 6 + s * 0.1, s: s * 6 };
@@ -48,10 +67,11 @@
 		<svg v-if="i.style === 'analog'" class="size-full" viewBox="0 0 100 100">
 			<circle :stroke="colors.base" fill="none" cx="50" cy="50" r="48" stroke-width="1"/>
 			<g v-if="i.showTicks" :fill="colors.base">
-				<g v-for="n in 12" :key="n" :transform="`rotate(${n * 30} 50 50)`">
-					<rect height="3" width="1" x="49.5" y="2"/>
-					<text :x="n > 9 ? 46.5 : 48.5" y="12" font-size="7">{{ n }}</text>
-				</g>
+				<rect v-for="n in 12" :key="n" height="3" width="1" x="49.5" y="2" :transform="`rotate(${n * 30} 50 50)`"/>
+				<!-- the numerals stand upright on the dial, only their place turns -->
+				<text
+					v-for="n in 12" :key="`n${n}`" :x="50 + 39 * Math.sin((n * Math.PI) / 6)" :y="50 - 39 * Math.cos((n * Math.PI) / 6)"
+					text-anchor="middle" dominant-baseline="central" font-size="7">{{ n }}</text>
 			</g>
 			<rect :fill="colors.hour" height="30" width="1" x="49.5" y="20" :transform="`rotate(${hands.h} 50 50)`"/>
 			<rect :fill="colors.minute" height="40" width="1" x="49.5" y="10" :transform="`rotate(${hands.m} 50 50)`"/>
@@ -69,16 +89,9 @@
 			</g>
 		</svg>
 
-		<svg v-else class="size-full font-medium tabular-nums" :viewBox="seconds ? '0 0 84 13' : '0 0 50 13'">
-			<text :x="seconds ? 42 : 25" y="11" text-anchor="middle">
-				<tspan :fill="colors.hour" dy="1">{{ time.HH }}</tspan>
-				<tspan :fill="colors.base" dy="-1"> : </tspan>
-				<tspan :fill="colors.minute" dy="1">{{ time.mm }}</tspan>
-				<template v-if="seconds">
-					<tspan :fill="colors.base" dy="-1"> : </tspan>
-					<tspan :fill="colors.second" dy="1">{{ time.ss }}</tspan>
-				</template>
-			</text>
+		<!-- every character in its own fixed cell: the font has no tabular figures, so running digits would shift -->
+		<svg v-else class="size-full font-medium" :viewBox="`0 0 ${text.width} 13`">
+			<text v-for="(c, n) in text.chars" :key="n" :x="c.x" :y="c.colon ? 10 : 11" text-anchor="middle" font-size="12" :fill="c.fill">{{ c.ch }}</text>
 		</svg>
 	</div>
 </template>

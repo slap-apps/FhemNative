@@ -1,8 +1,5 @@
 import type { ComponentSettings } from "./_types";
 
-/*
-    Icon component
-*/
 export const Settings: ComponentSettings = {
     name: 'Icon',
 	type: 'style',

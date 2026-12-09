@@ -42,7 +42,50 @@
 			"removeImage": "Bild entfernen",
 			"imageTooLarge": "Das Bild ist größer als 1 MB und bläht die Konfiguration stark auf.",
 			"notFound": "Diese Komponente gibt es nicht mehr.",
-			"preview": "Vorschau"
+			"preview": "Vorschau",
+			"themeColors": "Farben des Themes",
+			"oldColors": "Weitere Farben",
+			"theme": {
+				"primary": "Akzent",
+				"secondary": "Zweitfarbe",
+				"text": "Text",
+				"muted": "Text gedämpft",
+				"surface": "Fläche",
+				"success": "Erfolg",
+				"warning": "Warnung",
+				"error": "Fehler",
+				"info": "Info"
+			},
+			"sections": {
+				"main": "Gerät und Inhalt",
+				"options": "Optionen",
+				"look": "Farben und Form"
+			},
+			"corner": {
+				"title": "Ecken",
+				"hint": "Einen Punkt nach innen ziehen rundet die Ecke, nach außen macht sie eckig. Die Kette in der Mitte hält alle vier gleich.",
+				"link": "Alle Ecken gleich",
+				"done": "Fertig",
+				"topLeft": "Ecke oben links",
+				"topRight": "Ecke oben rechts",
+				"bottomRight": "Ecke unten rechts",
+				"bottomLeft": "Ecke unten links"
+			},
+			"devices": {
+				"choose": "Wählen",
+				"title": "Gerät wählen",
+				"search": "Name, Alias, Typ oder Raum",
+				"noRoom": "Ohne Raum",
+				"count": "{n} Gerät | {n} Geräte",
+				"notConnected": "Nicht mit FHEM verbunden. Verbinde dich, um die Geräte zu sehen; den Namen kannst du auch so eintippen.",
+				"loading": "Geräte werden geladen …",
+				"empty": "FHEM hat keine Geräte geschickt.",
+				"noMatch": "Kein Gerät passt zu „{query}“.",
+				"reload": "Neu laden",
+				"current": "aktueller Wert",
+				"more": "+{n} weitere",
+				"less": "Weniger"
+			}
 		},
 		"Box": {
 			"NAME": "Box",
@@ -2044,6 +2087,24 @@
 						"info": "Darstellung der Wetter Komponente"
 					}
 				}
+			}
+		},
+		"icons": {
+			"search": "Icon suchen",
+			"categoriesLabel": "Kategorien",
+			"all": "Alle",
+			"recent": "Zuletzt verwendet",
+			"empty": "Keine Icons gefunden",
+			"categories": {
+				"living": "Wohnen",
+				"energy": "Licht & Energie",
+				"climate": "Klima & Wetter",
+				"media": "Medien",
+				"devices": "Technik",
+				"windows": "Fenster & Rollläden",
+				"security": "Türen & Sicherheit",
+				"controls": "Steuerung",
+				"other": "Sonstiges"
 			}
 		}
 	}

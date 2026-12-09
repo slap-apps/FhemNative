@@ -1,9 +1,6 @@
 import type { ComponentSettings } from "./_types";
 import { componentPositionStyles, componentTextStyles} from './common';
 
-/*
-    Swiper Container component
-*/
 export const Settings: ComponentSettings = {
     name: 'Swiper',
 	type: 'container',
@@ -35,14 +32,11 @@ export const Settings: ComponentSettings = {
 		}
 	},
 	dependencies: {
-		// header options
 		'data.headline': {dependOn: ['bool.showHeader'], value: [true]},
 		'arr_data.headerStyle': {dependOn: ['bool.showHeader'], value: [true]},
 		'arr_data.headerPosition': {dependOn: ['bool.showHeader'], value: [true]},
-		// index reading
 		'data.device': {dependOn: ['bool.usePageIndexReading'], value: [true]},
 		'data.pageIndexReading': {dependOn: ['bool.usePageIndexReading'], value: [true]},
-		// styles
 		'style.pagerOnColor': {dependOn: ['bool.showPager'], value: [true]},
 		'style.pagerOffColor': {dependOn: ['bool.showPager'], value: [true]},
 		'style.headerColor': {dependOn: ['bool.showHeader'], value: [true]}

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 	import ColorWheel from './_parts/ColorWheel.vue';
 
-	// Color Picker (legacy fhem-color-picker): a reading's colour on the old wheel, in the box or, with usePopup, behind
+	// Color Picker: a reading's colour on a colour wheel, in the box or, with usePopup, behind
 	// a swatch button in a bottom sheet. Reads and sends the colour as `colorInput` / `colorOutput` ('hex' FF8800,
 	// '#hex', 'rgb' rgb(255, 136, 0)); sends `set <device> [setReading] <colour>` unless the reading already has it.
 	const props = defineProps<{ uid: string, inputs: Record<string, any> }>();

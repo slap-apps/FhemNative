@@ -1,7 +1,7 @@
 <script setup lang="ts">
 	import ArcDial from './_parts/ArcDial.vue';
 
-	// Circle Slider (legacy fhem-circle-slider): a reading's number on the design's dial with a thumb, open at the bottom
+	// Circle Slider: a reading's number on a dial with a thumb, open at the bottom
 	// by `bottomAngle`. Sends `set <device> [setReading] <value>` on release, with updateOnMove also while dragging.
 	const props = defineProps<{ uid: string, inputs: Record<string, any> }>();
 	const i = computed(() => props.inputs);
@@ -16,7 +16,7 @@
 	}
 
 	const label = computed(() => i.value.label || i.value.device);
-	// the old sizes were pixels on a dial of about 300 px; the dial draws in 200 units and scales with the box
+	// stored sizes are pixels on a dial of about 300 px; the dial draws in 200 units and scales with the box
 	const size = (px: number) => (px * 2) / 3;
 	const colors = computed(() => ({
 		...(i.value.backgroundColor && { '--dial-track': i.value.backgroundColor }),

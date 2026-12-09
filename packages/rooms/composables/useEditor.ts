@@ -1,7 +1,7 @@
 import type { ComponentPosition, FhemComponentSettings, Room } from '@org/fhem';
 import { defaultInputs, definitions } from '../definitions';
 
-// The room editor (old EditorService, UndoRedoService, SelectComponentService and the context menu's actions).
+// The room editor: selection, undo/redo and the context menu's actions.
 // The host hands in its rooms, grid and how to save (provideEditor); editing works on a draft of the rooms, so
 // cancelling just drops it, and the host saves once when editing ends (the app: storage + shared config).
 
@@ -31,6 +31,8 @@ const selectionContainer = ref<string | null>(null);
 const target = ref<string | null>(null);
 const clipboard = shallowRef<FhemComponentSettings[]>([]);
 const panels = reactive<EditorPanels>({ component: null, room: null, details: null, import: null });
+/** popups and pickers open while editing: the editor's bar goes above them (and only then, not above its own panes) */
+const openContainers = ref(0);
 
 export function provideEditor(value: EditorHost) {
 	host.value = value;
@@ -43,7 +45,7 @@ const pct = (value: number) => `${value}%`;
 
 export function useEditor() {
 	const rooms = computed(() => (editing.value ? draft.value : (host.value?.rooms.value ?? [])));
-	/** the grid step in percent of the container (old getGridDim): size 20 → 2%, no grid → 0.1% */
+	/** the grid step in percent of the container: size 20 → 2%, no grid → 0.1% */
 	const step = computed(() => (host.value?.grid.value.enabled ? host.value.grid.value.gridSize / 10 : 0.1));
 	const container = (id: string | null) => (id ? findContainer(draft.value, id) : null);
 	const selected = () => (container(selectionContainer.value) ?? []).filter((c) => selection.value.includes(c.UID));
@@ -118,7 +120,7 @@ export function useEditor() {
 		for (const [key, value] of Object.entries(position)) (found.component.position as any)[key] = pct(snap(value));
 	}
 
-	// ---- edit actions (the old context menu) --------------------------------------------------------------------
+	// ---- edit actions (the context menu) ------------------------------------------------------------------------
 	function remove() {
 		const list = container(selectionContainer.value);
 		if (!list) return;
@@ -145,7 +147,7 @@ export function useEditor() {
 		list.push(...pasted);
 		selection.value = pasted.map((c) => c.UID);
 		selectionContainer.value = to;
-		clipboard.value = clone(pasted); // pasting again moves on, as in the old app
+		clipboard.value = clone(pasted); // pasting again moves on
 		commit();
 	}
 	function duplicate(into: string) {
@@ -162,7 +164,7 @@ export function useEditor() {
 		(where === 'front' ? [...rest, ...chosen] : [...chosen, ...rest]).forEach((c, n) => (c.position.zIndex = n + 1));
 		commit();
 	}
-	/** the selection into a new Grouper spanning it; their positions become relative to the group (old groupComponents) */
+	/** the selection into a new Grouper spanning it; their positions become relative to the group */
 	function group() {
 		const list = container(selectionContainer.value);
 		const chosen = selected();
@@ -244,7 +246,7 @@ export function useEditor() {
 		commit();
 		return uid;
 	}
-	/** new inputs for a component; a container's page count follows containerPages (old getFhemComponentConfig) */
+	/** new inputs for a component; a container's page count follows containerPages */
 	function updateComponent(uid: string, inputs: Record<string, unknown>) {
 		const found = findComponent(draft.value, uid);
 		if (!found) return;
@@ -266,7 +268,7 @@ export function useEditor() {
 	function deleteRoom(uid: string) {
 		const gone = draft.value.find((r) => r.UID === uid);
 		draft.value = draft.value.filter((r) => r !== gone);
-		// a deleted room leaves the groups it was in (old groups list rooms as {ID, name})
+		// a deleted room leaves the groups it was in (groups list rooms as {ID, name})
 		for (const r of draft.value) if (r.groupRooms) r.groupRooms = r.groupRooms.filter((g: any) => g?.ID !== gone?.ID);
 		commit();
 	}
@@ -290,5 +292,8 @@ export function useEditor() {
 		remove, copy, paste, duplicate, sendTo, group, ungroup,
 		addComponent, updateComponent, saveRoom, deleteRoom,
 		panels,
+		/** a Popup/Picker calls this with its open state while editing */
+		containerOpen: (open: boolean) => (openContainers.value = Math.max(0, openContainers.value + (open ? 1 : -1))),
+		barOnTop: computed(() => openContainers.value > 0 && !Object.values(panels).some(Boolean)),
 	};
 }

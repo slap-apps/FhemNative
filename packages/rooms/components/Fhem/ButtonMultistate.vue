@@ -1,11 +1,10 @@
 <script setup lang="ts">
-	// Button Multistate (legacy/libs/fhem-components/src/lib/fhem-button-multistate): the reading's value picks its place
+	// Button Multistate: the reading's value picks its place
 	// in getOn (comma list), which picks the icon and colours; a press sets the value after it in setOn, wrapping around.
 	const props = defineProps<{ uid: string, inputs: Record<string, any> }>();
 	const i = computed(() => props.inputs);
 
 	const fhem = useFhemDevice(props.uid, () => ({ device: i.value.device, reading: i.value.reading, need: 'reading' }));
-	// the old commaListToArray: drops spaces, splits at commas
 	const list = (value: unknown) => String(value).split(' ').join('').split(',');
 	const getOn = computed(() => list(i.value.getOn));
 	const setOn = computed(() => list(i.value.setOn));
@@ -15,7 +14,7 @@
 
 	function press() {
 		if (at.value < 0) return;
-		// as before: the current getOn value is looked up in setOn, and the one after it is sent
+		// the current getOn value is looked up in setOn, and the one after it is sent
 		const command = setOn.value[setOn.value.indexOf(getOn.value[at.value]!) + 1] || setOn.value[0];
 		fhem.set(i.value.setReading ? `${i.value.setReading} ${command}` : command);
 	}

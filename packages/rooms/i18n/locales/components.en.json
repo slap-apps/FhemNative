@@ -42,7 +42,50 @@
 			"removeImage": "Remove image",
 			"imageTooLarge": "The image is larger than 1 MB and bloats the configuration a lot.",
 			"notFound": "This component no longer exists.",
-			"preview": "Preview"
+			"preview": "Preview",
+			"themeColors": "Theme colours",
+			"oldColors": "More colours",
+			"theme": {
+				"primary": "Accent",
+				"secondary": "Secondary",
+				"text": "Text",
+				"muted": "Muted text",
+				"surface": "Surface",
+				"success": "Success",
+				"warning": "Warning",
+				"error": "Error",
+				"info": "Info"
+			},
+			"sections": {
+				"main": "Device and content",
+				"options": "Options",
+				"look": "Colours and shape"
+			},
+			"corner": {
+				"title": "Corners",
+				"hint": "Drag a dot inwards to round its corner, outwards to make it square. The chain in the middle keeps all four the same.",
+				"link": "All corners the same",
+				"done": "Done",
+				"topLeft": "Top left corner",
+				"topRight": "Top right corner",
+				"bottomRight": "Bottom right corner",
+				"bottomLeft": "Bottom left corner"
+			},
+			"devices": {
+				"choose": "Choose",
+				"title": "Choose a device",
+				"search": "Name, alias, type or room",
+				"noRoom": "No room",
+				"count": "{n} device | {n} devices",
+				"notConnected": "Not connected to FHEM. Connect to see the devices; you can also type the name.",
+				"loading": "Loading devices …",
+				"empty": "FHEM sent no devices.",
+				"noMatch": "No device matches “{query}”.",
+				"reload": "Reload",
+				"current": "current value",
+				"more": "+{n} more",
+				"less": "Less"
+			}
 		},
 		"Box": {
 			"NAME": "Box",
@@ -2044,6 +2087,24 @@
 						"info": "Display of the weather component"
 					}
 				}
+			}
+		},
+		"icons": {
+			"search": "Search icons",
+			"categoriesLabel": "Categories",
+			"all": "All",
+			"recent": "Recently used",
+			"empty": "No icons found",
+			"categories": {
+				"living": "Living",
+				"energy": "Light & energy",
+				"climate": "Climate & weather",
+				"media": "Media",
+				"devices": "Devices",
+				"windows": "Windows & shutters",
+				"security": "Doors & security",
+				"controls": "Controls",
+				"other": "Other"
 			}
 		}
 	}

@@ -2,10 +2,12 @@ import { type ConnectionProfile, type ConnectionStatus, type FhemDevice, FhemCli
 
 /**
  * The one connection to FHEM, started with the app (app.vue): status for the header, the client for components, and
- * the shared config (rooms kept in a FHEM reading) applied whenever that reading changes.
+ * the shared config (rooms kept in a FHEM reading) applied whenever that reading changes. In demo mode the components
+ * get a demo client instead, and the real one rests.
  */
 export const useFhem = createSharedComposable(() => {
 	const settings = useSettings();
+	const demo = useDemoMode();
 	const { rooms } = useRooms();
 	const toast = useToast();
 	const { t } = useI18n();
@@ -18,7 +20,7 @@ export const useFhem = createSharedComposable(() => {
 	});
 
 	const status = ref<ConnectionStatus>('idle');
-	const profile = ref<ConnectionProfile>();
+	const realProfile = ref<ConnectionProfile>();
 	const client = new FhemClient({
 		profiles: profiles.value,
 		onLog(level, message) {
@@ -28,21 +30,34 @@ export const useFhem = createSharedComposable(() => {
 	});
 	client.onStatus((value) => {
 		status.value = value;
-		profile.value = client.profile;
+		realProfile.value = client.profile;
 	});
-	// the rooms' components (@org/rooms) talk to FHEM through this client
-	provideConnection(client);
+
+	// the rooms' components (@org/rooms) talk to FHEM through this client, or the demo's
+	let demoClient: FhemClient | undefined;
+	watch(demo, (on) => {
+		demoClient?.disconnect();
+		demoClient = undefined;
+		if (on) {
+			client.disconnect();
+			demoClient = createDemoClient();
+			provideConnection(demoClient);
+			demoClient.connect();
+		} else {
+			provideConnection(client);
+			client.connect();
+		}
+	}, { immediate: true });
 
 	watch(profiles, (value) => {
 		client.profiles = value;
-		client.reconnect();
+		if (!demo.value) client.reconnect();
 	}, { deep: true });
-	client.connect();
 
 	// shared config: the rooms from FHEM replace the local ones, now and on every change of the reading
 	function applySharedConfig(device: FhemDevice | null) {
 		// while editing, the editor's draft wins: it is written back when editing ends
-		if (useEditor().editing.value) return;
+		if (useEditor().editing.value || demo.value) return;
 		const { reading } = settings.sharedConfig.value;
 		const value = device?.readings[reading]?.Value;
 		if (value === undefined) return;
@@ -57,5 +72,8 @@ export const useFhem = createSharedComposable(() => {
 		applySharedConfig(await client.getDevice(shared.device, shared.reading));
 	}, { deep: true, immediate: true });
 
-	return { client, status, profile };
+	// what the header shows: the demo's connection in demo mode
+	const { status: shown } = useConnection();
+	const profile = computed(() => (demo.value ? undefined : realProfile.value));
+	return { client, status: shown, profile };
 });

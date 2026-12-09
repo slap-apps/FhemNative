@@ -1,6 +1,6 @@
-// Talking to FHEM, without any UI framework: used by the app (MIGRATION.md, phase 1).
+// Talking to FHEM, without any UI framework.
 export * from './types';
-export { parseValue, parseReadings, fhemTime } from './values';
+export { parseValue, parseReadings, parseSets, fhemTime } from './values';
 export { protocols, type FhemMessage, type Protocol } from './protocol';
 export {
 	FhemClient,

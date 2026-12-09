@@ -1,5 +1,5 @@
 <script setup lang="ts">
-	// Input (legacy/libs/fhem-components/src/lib/fhem-input): types a value and sets it on the device (or its setReading).
+	// Input: types a value and sets it on the device (or its setReading).
 	// With showFavorites, sent commands are remembered on this device for all inputs and can be sent again from a sheet.
 	const props = defineProps<{ uid: string, inputs: Record<string, any> }>();
 	const i = computed(() => props.inputs);
@@ -18,7 +18,7 @@
 		command.value = '';
 	}
 
-	// the room's own corners; the old default (5) means the design's rounding
+	// the room's own corners; the default (5) means the theme's rounding
 	const radius = computed(() => (i.value.customBorder
 		? [i.value.borderRadiusTopLeft, i.value.borderRadiusTopRight, i.value.borderRadiusBottomRight, i.value.borderRadiusBottomLeft].map((r) => `${r}px`).join(' ')
 		: Number(i.value.borderRadius) !== 5 ? `${i.value.borderRadius}px` : undefined));

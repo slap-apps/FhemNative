@@ -1,14 +1,14 @@
 <script setup lang="ts">
 	import type { FhemComponentContainerSettings } from '@org/fhem';
 
-	// Tabs (legacy fhem-tabs): a 45px bar of icon pills at `tabPosition`, one container per tab. The open tab's area is
-	// the rest of the box, as in the old one; only that tab's components exist.
+	// Tabs: a 45px bar of icon pills at `tabPosition`, one container per tab. The open tab's area is the rest of the
+	// box; only that tab's components exist.
 	const props = defineProps<{ uid: string, inputs: Record<string, any>, containers?: FhemComponentContainerSettings[] }>();
 	const i = computed(() => props.inputs);
 	const tab = ref(0);
 	const side = computed(() => i.value.tabPosition === 'left' || i.value.tabPosition === 'right');
 	const flow: Record<string, string> = { top: 'flex-col', bottom: 'flex-col-reverse', left: 'flex-row', right: 'flex-row-reverse' };
-	// per-tab lists fall back to their first entry, as the old app; empty means theme
+	// per-tab lists fall back to their first entry; empty means theme
 	const pick = (list: string[] | undefined, n: number) => list?.[n] || list?.[0] || undefined;
 
 	const radius = computed(() => corners(i.value));
@@ -26,7 +26,8 @@
 				<UIcon :name="iconName(pick(i.icons, n))" class="size-5"/>
 			</button>
 		</div>
-		<div role="tabpanel" class="relative min-h-0 min-w-0 flex-1" :style="{ background: pick(i.backgroundColors, tab) }">
+		<!-- a page taller than the box scrolls -->
+		<div role="tabpanel" class="relative min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto" :style="{ background: pick(i.backgroundColors, tab) }">
 			<RoomCanvas :key="tab" :components="containers?.[tab]?.components ?? []" :container="containers?.[tab]?.containerUID ?? uid"/>
 		</div>
 	</div>

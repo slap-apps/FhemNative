@@ -46,7 +46,7 @@ export function newUID(): string {
 	return crypto.randomUUID();
 }
 
-/** A copy with new UIDs throughout, nested pages included (old pages were named `<componentUID>_<uid>`). */
+/** A copy with new UIDs throughout, nested pages included (pages are named `<componentUID>_<uid>`). */
 export function cloneWithNewUIDs(component: FhemComponentSettings): FhemComponentSettings {
 	const copy: FhemComponentSettings = JSON.parse(JSON.stringify(component));
 	const renew = (c: FhemComponentSettings) => {
@@ -63,4 +63,10 @@ export function cloneWithNewUIDs(component: FhemComponentSettings): FhemComponen
 /** Percent values of a stored position as numbers (rooms store "12.5%"). */
 export function percent(value: string | number): number {
 	return typeof value === 'number' ? value : parseFloat(value) || 0;
+}
+
+/** The page (canvas) an element is the empty space of: a canvas itself or its grid layer; null for anything else. */
+export function emptyPageOf(el: Element | null): string | null {
+	const page = el instanceof HTMLElement && el.dataset.grid !== undefined ? el.parentElement : el;
+	return page instanceof HTMLElement ? page.dataset.container ?? null : null;
 }

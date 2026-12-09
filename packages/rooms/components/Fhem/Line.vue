@@ -1,5 +1,5 @@
 <script setup lang="ts">
-	// Line (legacy fhem-line): a straight line through the middle of the box, or with curvePercentage a corner curve
+	// Line: a straight line through the middle of the box, or with curvePercentage a corner curve
 	// drawn by two borders. Needs nothing from FHEM.
 	const props = defineProps<{ uid: string, inputs: Record<string, any> }>();
 	const i = computed(() => props.inputs);

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-	// Icon (legacy fhem-icon): iconOn/iconOff by a reading (== getOn), coloured by state or by min/max, with an optional
+	// Icon: iconOn/iconOff by a reading (== getOn), coloured by state or by min/max, with an optional
 	// indicator showing another reading in a corner. Without device and reading it shows iconOff.
 	const props = defineProps<{ uid: string, inputs: Record<string, any> }>();
 	const i = computed(() => props.inputs);
@@ -22,7 +22,6 @@
 		}
 		return on.value ? i.value.iconColorOn || 'var(--ui-primary)' : i.value.iconColorOff || 'var(--ui-text-dimmed)';
 	});
-	// lit icons glow in the theme's accent, as the design's arcs
 	const glow = computed(() => on.value && !i.value.iconColorOn);
 
 	const corner = computed(() => ({

@@ -6,7 +6,7 @@ export type { ComponentSettings } from './_types';
 const files = import.meta.glob<ComponentSettings>('./fhem-*.ts', { eager: true, import: 'Settings' });
 export const definitions: Record<string, ComponentSettings> = Object.fromEntries(Object.values(files).map((settings) => [settings.name, settings]));
 
-/** A definition's inputs as one flat object of defaults, the way rooms store inputs (old flattenComponentConfig). */
+/** A definition's inputs as one flat object of defaults, the way rooms store inputs. */
 export function defaultInputs(settings: ComponentSettings): Record<string, unknown> {
 	const flat: Record<string, unknown> = {};
 	for (const group of Object.values(settings.inputs)) {

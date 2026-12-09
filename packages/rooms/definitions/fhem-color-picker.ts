@@ -1,8 +1,5 @@
 import type { ComponentSettings } from "./_types";
 
-/*
-    Color Picker component
-*/
 export const Settings: ComponentSettings = {
     name: 'Color Picker',
 	type: 'fhem',
@@ -37,13 +34,11 @@ export const Settings: ComponentSettings = {
 	},
 	dependencies: {
         'data.threshold': {dependOn: ['bool.updateOnMove'], value: [true]},
-		// custom border
 		'data.borderRadius': {dependOn: ['bool.customBorder', 'bool.usePopup'], value: [false, true]},
 		'data.borderRadiusTopLeft': {dependOn: ['bool.customBorder', 'bool.usePopup'], value: [true, true]},
 		'data.borderRadiusTopRight': {dependOn: ['bool.customBorder', 'bool.usePopup'], value: [true, true]},
 		'data.borderRadiusBottomLeft': {dependOn: ['bool.customBorder', 'bool.usePopup'], value: [true, true]},
 		'data.borderRadiusBottomRight': {dependOn: ['bool.customBorder', 'bool.usePopup'], value: [true, true]},
-		// popup
 		'data.headline': {dependOn: ['bool.usePopup'], value: [true]},
         'data.popupWidth': {dependOn: ['bool.usePopup'], value: [true]},
         'data.popupHeight': {dependOn: ['bool.usePopup'], value: [true]},

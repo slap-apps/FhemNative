@@ -1,14 +1,14 @@
 <script setup lang="ts">
-	// Button Menu (legacy/libs/fhem-components/src/lib/fhem-button-menu): opens another room. Needs nothing from FHEM;
+	// Button Menu: opens another room. Needs nothing from FHEM;
 	// the host decides what switching rooms means (useRoomNavigation).
 	const props = defineProps<{ uid: string, inputs: Record<string, any> }>();
 	const i = computed(() => props.inputs);
 	const goToRoom = useRoomNavigation();
 
-	// the old app found the target by its name, and that is what rooms store in `room`
+	// rooms store the target room's name in `room`
 	const open = () => goToRoom(i.value.room);
 
-	// the room's own corners; the old default (5) means the design's rounding
+	// the room's own corners; the default (5) means the theme's rounding
 	const radius = computed(() => (i.value.customBorder
 		? [i.value.borderRadiusTopLeft, i.value.borderRadiusTopRight, i.value.borderRadiusBottomRight, i.value.borderRadiusBottomLeft].map((r) => `${r}px`).join(' ')
 		: Number(i.value.borderRadius) !== 5 ? `${i.value.borderRadius}px` : undefined));

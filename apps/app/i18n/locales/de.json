@@ -9,12 +9,14 @@
 		"noProfile": {
 			"title": "Mit FHEM verbinden",
 			"text": "Lege ein Verbindungsprofil an, dann lädt FhemNative deine Geräte.",
-			"action": "Profil anlegen"
+			"action": "Profil anlegen",
+			"demo": "Demo ausprobieren"
 		},
 		"noRooms": {
 			"title": "Noch keine Räume",
-			"text": "Importiere die Export-Datei aus der alten App oder lade die Räume aus einem FHEM-Reading (geteilte Konfiguration).",
-			"action": "Zu den Einstellungen"
+			"text": "Lege deinen ersten Raum an, importiere die Export-Datei aus der alten App oder lade die Räume aus einem FHEM-Reading (geteilte Konfiguration).",
+			"action": "Zu den Einstellungen",
+			"create": "Raum anlegen"
 		},
 		"edit": "Räume bearbeiten"
 	},
@@ -24,7 +26,8 @@
 		"open": "Räume öffnen",
 		"components": "Keine Komponenten | Eine Komponente | {n} Komponenten",
 		"edit": "{name} bearbeiten",
-		"new": "Neuer Raum"
+		"new": "Neuer Raum",
+		"close": "Schließen"
 	},
 	"settings": {
 		"title": "Einstellungen",
@@ -58,7 +61,14 @@
 		"importHint": "Export-Datei auswählen, auch aus der alten App",
 		"version": "Version {version}",
 		"releaseNotes": "Neuigkeiten",
-		"releaseNotesHint": "Was sich in dieser Version geändert hat"
+		"releaseNotesHint": "Was sich in dieser Version geändert hat",
+		"navigation": "Navigation",
+		"navigation_dock": "Leiste unten mit den Räumen",
+		"navigation_menu": "Seitenmenü von rechts, wie in der alten App",
+		"dock": "Leiste",
+		"menu": "Menü",
+		"demo": "Demo ausprobieren",
+		"demoHint": "Alle Komponenten an einem simulierten FHEM, deine Räume bleiben unberührt"
 	},
 	"palettes": {
 		"glut": "Glut",
@@ -99,5 +109,10 @@
 	"release": {
 		"title": "Neu in FhemNative {version}",
 		"ok": "Weiter"
+	},
+	"demo": {
+		"title": "Demo-Modus",
+		"text": "simuliertes FHEM, deine eigenen Räume bleiben unberührt. Änderungen gelten bis zum Neuladen.",
+		"leave": "Beenden"
 	}
 }

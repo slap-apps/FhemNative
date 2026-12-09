@@ -33,8 +33,8 @@
 			</div>
 			<button
 				v-if="!editor.editing.value" type="button" :aria-label="t('demo.edit')"
-				class="flex size-11 flex-none items-center justify-center rounded-full bg-elevated" @click="editor.start()">
-				<UIcon name="i-lucide-pencil-ruler" class="size-5"/>
+				class="flex size-9 flex-none items-center justify-center rounded-full bg-elevated" @click="editor.start()">
+				<UIcon name="i-lucide-pencil" class="size-4"/>
 			</button>
 		</header>
 		<nav class="flex gap-2 pb-2" :aria-label="t('demo.rooms')">
@@ -51,7 +51,7 @@
 				<RoomCanvas :key="current.UID" :components="current.components" :container="current.UID"/>
 			</EditorContextMenu>
 		</div>
-		<div v-if="editor.editing.value" class="fixed inset-x-0 bottom-[max(0.875rem,env(safe-area-inset-bottom))] mx-auto max-w-[440px] px-3.5">
+		<div v-if="editor.editing.value" class="pointer-events-none fixed inset-x-0 bottom-[max(0.875rem,env(safe-area-inset-bottom))] flex justify-center px-3.5" :class="editor.barOnTop.value && 'z-60'">
 			<EditorToolbar :room="current.UID"/>
 		</div>
 	</main>

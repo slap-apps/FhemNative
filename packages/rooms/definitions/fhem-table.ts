@@ -1,8 +1,5 @@
 import type { ComponentSettings } from "./_types";
 
-/*
-    Table component
-*/
 export const Settings: ComponentSettings = {
     name: 'Table',
 	type: 'fhem',

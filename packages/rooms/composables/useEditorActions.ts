@@ -47,6 +47,7 @@ export function useEditorActions(room: MaybeRefOrGetter<string>) {
 	const general = computed(() => [
 		[
 			{ label: t('editor.add'), icon: 'i-lucide-plus', onSelect: add },
+			{ label: t('editor.paste'), icon: 'i-lucide-clipboard-paste', kbds: ['meta', 'v'], disabled: !editor.hasClipboard.value, onSelect: paste },
 			{ label: t('editor.import'), icon: 'i-lucide-file-down', onSelect: importHere },
 			{ label: t('editor.selectAll'), icon: 'i-lucide-box-select', kbds: ['meta', 'a'], onSelect: selectAll },
 		],

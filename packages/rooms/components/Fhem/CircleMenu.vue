@@ -1,5 +1,5 @@
 <script setup lang="ts">
-	// Circle Menu (legacy fhem-circle-menu): a button that fans out the comma-separated `values` (top, left, bottom,
+	// Circle Menu: a button that fans out the comma-separated `values` (top, left, bottom,
 	// right or in a circle); a value sends `set <device> [setReading] <value>`, the one the reading has is marked.
 	// Closes on a click outside.
 	const props = defineProps<{ uid: string, inputs: Record<string, any> }>();
@@ -7,7 +7,6 @@
 
 	const fhem = useFhemDevice(props.uid, () => ({ device: i.value.device, reading: i.value.reading, need: 'reading' }));
 	const current = computed(() => String(fhem.value() ?? ''));
-	// commaListToArray of the old utils: spaces dropped
 	const items = computed<string[]>(() => (i.value.values ? String(i.value.values).split(' ').join('').split(',') : []));
 
 	const open = ref(false);
@@ -18,7 +17,7 @@
 		fhem.set(i.value.setReading ? `${i.value.setReading} ${item}` : item);
 	}
 
-	// each item one box further out; the circle as the old one: the box's larger side down-right, turned per item
+	// each item one box further out; the circle: the box's larger side down-right, turned per item
 	function place(n: number) {
 		const step = 100 * (n + 1);
 		const line: Record<string, string> = { top: `translateY(-${step}%)`, bottom: `translateY(${step}%)`, left: `translateX(-${step}%)`, right: `translateX(${step}%)` };

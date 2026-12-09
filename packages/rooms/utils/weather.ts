@@ -22,7 +22,7 @@ export interface WeatherDay {
 
 const HOURS = ['00', '03', '06', '09', '12', '15', '18', '21'];
 
-/** A PROPLANTA device's forecast days (readings fc0_… fcN_…), as the old app's proplantaDataMapper. */
+/** A PROPLANTA device's forecast days (readings fc0_… fcN_…). */
 export function proplantaForecast(readings: Record<string, Reading>): WeatherDay[] {
 	const value = (name: string) => readings[name]?.Value;
 	const last = Math.max(-1, ...Object.keys(readings).map((key) => Number(/^fc(\d+)_/.exec(key)?.[1] ?? -1)));

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-	// Time Picker (legacy/libs/fhem-components/src/lib/fhem-time-picker): shows a HH:MM reading; a press opens a sheet with
+	// Time Picker: shows a HH:MM reading; a press opens a sheet with
 	// hours below maxHours and minutes below maxMinutes. Confirm sets the time on the device (or its setReading) when it
-	// differs from the reading, as the old picker with actOnCallback.
+	// differs from the reading.
 	const props = defineProps<{ uid: string, inputs: Record<string, any> }>();
 	const i = computed(() => props.inputs);
 

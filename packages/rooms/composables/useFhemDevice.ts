@@ -5,7 +5,7 @@ export type DeviceState = 'ready' | 'loading' | 'offline' | 'no-device' | 'no-re
 export interface DeviceNeed {
 	device: string;
 	reading?: string;
-	/** what the component can't do without (the old fhemDeviceConfig): the connection, the device, or its reading */
+	/** what the component can't do without: the connection, the device, or its reading */
 	need: 'connection' | 'device' | 'reading';
 }
 
@@ -26,7 +26,7 @@ export function useFhemDevice(uid: string, need: MaybeRefOrGetter<DeviceNeed | n
 		fhem?.unlisten(uid);
 		if (!wanted) return void (state.value = 'ready');
 		if (connection !== 'connected' || !fhem) {
-			// as the old app: a loader first, the connection error after 5 s
+			// a loader first, the connection error after 5 s
 			state.value = 'loading';
 			offlineTimer = setTimeout(() => (state.value = 'offline'), 5_000);
 			return;

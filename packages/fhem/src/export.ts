@@ -1,7 +1,7 @@
 import type { FhemComponentSettings, Room } from './types';
 
-// The old app's export files: the way users carry their rooms over from the store apps (MIGRATION.md, compatibility).
-// `{ type, versionCode, data }`, named FhemNative-Export-<RoomSettings|ComponentSettings>-<date>.json.
+// Export files, `{ type, versionCode, data }`, named FhemNative-Export-<RoomSettings|ComponentSettings>-<date>.json.
+// Existing exports must keep importing unchanged.
 
 export type ExportFile =
 	| { type: 'Rooms'; versionCode: string; data: Room[] }

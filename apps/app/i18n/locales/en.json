@@ -9,12 +9,14 @@
 		"noProfile": {
 			"title": "Connect to FHEM",
 			"text": "Add a connection profile and FhemNative loads your devices.",
-			"action": "Add profile"
+			"action": "Add profile",
+			"demo": "Try the demo"
 		},
 		"noRooms": {
 			"title": "No rooms yet",
-			"text": "Import the export file from the old app or load the rooms from a FHEM reading (shared configuration).",
-			"action": "Go to settings"
+			"text": "Create your first room, import the export file from the old app, or load the rooms from a FHEM reading (shared config).",
+			"action": "Go to settings",
+			"create": "Create a room"
 		},
 		"edit": "Edit rooms"
 	},
@@ -24,7 +26,8 @@
 		"open": "Open rooms",
 		"components": "No components | One component | {n} components",
 		"edit": "Edit {name}",
-		"new": "New room"
+		"new": "New room",
+		"close": "Close"
 	},
 	"settings": {
 		"title": "Settings",
@@ -58,7 +61,14 @@
 		"importHint": "Pick an export file, also from the old app",
 		"version": "Version {version}",
 		"releaseNotes": "What's new",
-		"releaseNotesHint": "What changed in this version"
+		"releaseNotesHint": "What changed in this version",
+		"navigation": "Navigation",
+		"navigation_dock": "Bar at the bottom with the rooms",
+		"navigation_menu": "Side menu from the right, as in the old app",
+		"dock": "Bar",
+		"menu": "Menu",
+		"demo": "Try the demo",
+		"demoHint": "Every component on a simulated FHEM; your rooms stay untouched"
 	},
 	"palettes": {
 		"glut": "Ember",
@@ -99,5 +109,10 @@
 	"release": {
 		"title": "New in FhemNative {version}",
 		"ok": "Continue"
+	},
+	"demo": {
+		"title": "Demo mode",
+		"text": "a simulated FHEM; your own rooms stay untouched. Changes last until you reload.",
+		"leave": "Leave"
 	}
 }

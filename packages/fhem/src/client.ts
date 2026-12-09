@@ -22,7 +22,6 @@ export type ConnectionStatus = 'idle' | 'connecting' | 'connected' | 'reconnecti
 export type LogLevel = 'info' | 'success' | 'warn' | 'error';
 export type DeviceHandler = (device: FhemDevice) => void;
 
-/** Same values as the old app. */
 export const defaultTimings = {
 	/** for the socket to open */
 	connect: 5_000,
@@ -36,6 +35,8 @@ export const defaultTimings = {
 	batch: 50,
 	/** for FHEM to answer a device request */
 	request: 5_000,
+	/** for FHEM to answer a device listing (listDevices), which can be large */
+	list: 15_000,
 };
 
 export interface FhemClientOptions {
@@ -82,6 +83,8 @@ export class FhemClient {
 	private readonly queue = new Set<string>();
 	private readonly inflight = new Map<string, { names: string[]; timer: ReturnType<typeof setTimeout> }>();
 	private batchTimer?: ReturnType<typeof setTimeout>;
+	// device listings (listDevices) by device spec: what arrived so far and who waits for it
+	private readonly listings = new Map<string, { devices: FhemDevice[]; promise: Promise<FhemDevice[]>; resolve: (devices: FhemDevice[]) => void; timer: ReturnType<typeof setTimeout> }>();
 
 	constructor(options: FhemClientOptions) {
 		this.profiles = options.profiles;
@@ -141,6 +144,24 @@ export class FhemClient {
 			this.queue.add(name);
 			this.batchTimer ??= setTimeout(() => this.flush(), this.timings.batch);
 		});
+	}
+
+	/**
+	 * Every device matching `devspec` with internals (TYPE, STATE), attributes (room, alias), readings and set list, for
+	 * browsing: not kept in `devices` and not subscribed. [] when not connected; what arrived so far when the
+	 * connection drops or FHEM takes longer than `timings.list`.
+	 */
+	listDevices(devspec = '.*'): Promise<FhemDevice[]> {
+		const profile = this.profile;
+		if (this.status !== 'connected' || !profile) return Promise.resolve([]);
+		const running = this.listings.get(devspec);
+		if (running) return running.promise;
+		let resolve!: (devices: FhemDevice[]) => void;
+		const promise = new Promise<FhemDevice[]>((r) => (resolve = r));
+		const timer = setTimeout(() => this.endListing(devspec), this.timings.list);
+		this.listings.set(devspec, { devices: [], promise, resolve, timer });
+		this.send(protocols[profile.type].list(devspec));
+		return promise;
 	}
 
 	/** Calls `handler` on every change of `device`. One handler per `id` (a component's UID): listening again replaces it. */
@@ -237,6 +258,15 @@ export class FhemClient {
 		}
 		this.devices.clear();
 		this.subscribed.clear();
+		for (const arg of [...this.listings.keys()]) this.endListing(arg);
+	}
+
+	private endListing(arg: string): void {
+		const listing = this.listings.get(arg);
+		if (!listing) return;
+		clearTimeout(listing.timer);
+		this.listings.delete(arg);
+		listing.resolve(listing.devices);
 	}
 
 	private retry(): void {
@@ -302,13 +332,20 @@ export class FhemClient {
 
 	private handle(message: FhemMessage): void {
 		switch (message.type) {
-			case 'list':
+			case 'list': {
+				const listing = this.listings.get(message.arg);
+				if (listing) {
+					listing.devices.push(...message.devices);
+					if (message.done) this.endListing(message.arg);
+					return;
+				}
 				for (const device of message.devices) {
 					this.devices.set(device.device, device);
 					this.resolve(device.device, device);
 				}
 				if (message.done) this.settle(message.arg);
 				return;
+			}
 			case 'update':
 				return this.update(message.device, message.changes, message.times);
 			case 'reply':

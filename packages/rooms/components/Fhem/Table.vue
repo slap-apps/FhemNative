@@ -1,5 +1,5 @@
 <script setup lang="ts">
-	// Table (legacy fhem-table): a device's readings (all, or the listed readingValues) with value and time columns.
+	// Table: a device's readings (all, or the listed readingValues) with value and time columns.
 	const props = defineProps<{ uid: string, inputs: Record<string, any> }>();
 	const i = computed(() => props.inputs);
 

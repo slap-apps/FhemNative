@@ -1,7 +1,6 @@
 <script setup lang="ts">
-	// Html (legacy fhem-html): renders the HTML of a reading, or the configured rawHtml. As in the old app it is inserted
-	// unsanitised as innerHTML: <script> tags don't run, but inline handlers (onerror=…) and styles do. The HTML comes
-	// from the user's own FHEM or room config.
+	// Html: renders the HTML of a reading, or the configured rawHtml. It is inserted unsanitised as innerHTML: <script>
+	// tags don't run, but inline handlers (onerror=…) and styles do. The HTML comes from the user's own FHEM or room config.
 	const props = defineProps<{ uid: string, inputs: Record<string, any> }>();
 	const i = computed(() => props.inputs);
 
@@ -21,7 +20,7 @@
 
 <template>
 	<FhemState v-if="fhem.state.value !== 'ready'" :state="fhem.state.value" :label="i.device"/>
-	<!-- eslint-disable-next-line vue/no-v-html -- FHEM HTML, unsanitised as in the old app -->
+	<!-- eslint-disable-next-line vue/no-v-html -- FHEM HTML, unsanitised on purpose -->
 	<div v-else-if="html" class="size-full overflow-hidden" :class="!(custom && i.textColor) && 'text-default'" :style="style || undefined" v-html="html"/>
 	<div v-else class="flex size-full items-center justify-center rounded-2xl border border-dashed border-accented text-muted">
 		<UIcon name="i-lucide-code" class="size-4"/>

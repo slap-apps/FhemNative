@@ -1,5 +1,5 @@
 <script setup lang="ts" generic="T extends string | number">
-	// Smart-Sprinkler's language switch for any few options: the primary pill slides to the chosen one.
+	// A switch between a few options: the primary pill slides to the chosen one.
 	const props = defineProps<{ options: { value: T, label: string }[] }>();
 	const model = defineModel<T>({ required: true });
 	const at = computed(() => Math.max(0, props.options.findIndex((o) => o.value === model.value)));

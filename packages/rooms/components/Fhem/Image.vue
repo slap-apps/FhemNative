@@ -1,5 +1,5 @@
 <script setup lang="ts">
-	// Image (legacy fhem-image): an image from a reading (an URL FHEM provides, e.g. a cover) or from the configured url,
+	// Image: an image from a reading (an URL FHEM provides, e.g. a cover) or from the configured url,
 	// reloaded every updateInterval ms when useCache is off; or a stored local image (imageUrl, a CSS url(data:…)).
 	const props = defineProps<{ uid: string, inputs: Record<string, any> }>();
 	const i = computed(() => props.inputs);
@@ -7,7 +7,7 @@
 	const fhem = useFhemDevice(props.uid, () => (i.value.device && i.value.reading && !i.value.useLocalImage ? { device: i.value.device, reading: i.value.reading, need: 'reading' } : null));
 	const source = computed(() => String((i.value.device && i.value.reading ? fhem.value() : i.value.url) ?? ''));
 
-	// cache busting as the old app: the same address with a changing query every interval
+	// cache busting: the same address with a changing query every interval
 	const stamp = ref(0);
 	const reload = computed(() => !i.value.useCache && !i.value.useLocalImage && i.value.updateInterval > 0);
 	watchEffect((onCleanup) => {

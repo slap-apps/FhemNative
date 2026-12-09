@@ -1,5 +1,5 @@
 # Checks every pull request (forks included) and every push to main. Uses no secrets on purpose: this is a public
-# repository, and fork pull requests must be able to run it (MIGRATION.md, "Public repo").
+# repository, and fork pull requests must be able to run it.
 name: CI
 
 on:

@@ -1,8 +1,5 @@
 import type { ComponentSettings } from "./_types";
 
-/*
-    Clock component
-*/
 export const Settings: ComponentSettings = {
     name: 'Clock',
 	type: 'style',

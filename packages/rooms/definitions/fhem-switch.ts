@@ -1,8 +1,5 @@
 import type { ComponentSettings } from "./_types";
 
-/*
-    Switch component
-*/
 export const Settings: ComponentSettings = {
     name: 'Switch',
 	type: 'fhem',

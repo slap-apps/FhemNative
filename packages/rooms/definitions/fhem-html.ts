@@ -1,9 +1,6 @@
 import type { ComponentSettings } from "./_types";
 import { componentPositionStyles, componentTextStyles } from "./common";
 
-/*
-	HTML component
-*/
 export const Settings: ComponentSettings = {
 	name: 'Html',
 	type: 'fhem',

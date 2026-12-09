@@ -1,8 +1,5 @@
 import type { ComponentSettings } from "./_types";
 
-/*
-	Weather component
-*/
 export const Settings: ComponentSettings = {
 	name: 'Weather',
 	type: 'fhem',

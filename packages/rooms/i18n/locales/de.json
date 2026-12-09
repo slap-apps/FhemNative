@@ -39,6 +39,7 @@
 		"import": "Importieren",
 		"selectAll": "Alle auswählen",
 		"editRoom": "Raum bearbeiten",
-		"newRoom": "Neuer Raum"
+		"newRoom": "Neuer Raum",
+		"close": "Schließen"
 	}
 }

@@ -1,9 +1,6 @@
 import type { ComponentSettings } from "./_types";
 import { componentPositionStyles, componentPositionStylesVertical, componentTextStyles} from './common';
 
-/*
-    Label component
-*/
 export const Settings: ComponentSettings = {
     name: 'Label',
 	type: 'fhem',

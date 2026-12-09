@@ -1,5 +1,5 @@
 <script setup lang="ts">
-	// Select (legacy/libs/fhem-components/src/lib/fhem-select): picks one of `items` (the room's own list) or, without
+	// Select: picks one of `items` (the room's own list) or, without
 	// it, of the device's `options` reading, both split at `seperator`; `alias` names them. Shows and sets the reading.
 	const props = defineProps<{ uid: string, inputs: Record<string, any> }>();
 	const i = computed(() => props.inputs);
@@ -43,7 +43,7 @@
 			placeholder: 'text-(--label,var(--ui-text-highlighted))',
 			trailingIcon: 'text-(--icon,var(--ui-text-muted))',
 			content: 'rounded-2xl bg-(--sel,var(--ui-bg-elevated)) ring-0',
-			item: 'text-(--label,var(--ui-text)) data-[state=checked]:before:bg-(--sel-active,var(--ui-bg-accented))',
+			item: 'text-(--label,var(--ui-text)) data-[state=checked]:before:bg-(--sel-active,var(--ui-bg-accented)) data-highlighted:not-data-disabled:before:bg-[color-mix(in_oklch,var(--sel-active,var(--ui-bg-accented))_60%,transparent)]',
 			itemTrailingIcon: 'text-(--icon,var(--ui-primary))',
 		}"
 		@update:model-value="select"/>

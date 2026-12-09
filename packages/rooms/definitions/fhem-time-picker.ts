@@ -1,8 +1,5 @@
 import type { ComponentSettings } from "./_types";
 
-/*
-    Timepicker component
-*/
 export const Settings: ComponentSettings = {
     name: 'Time Picker',
 	type: 'fhem',

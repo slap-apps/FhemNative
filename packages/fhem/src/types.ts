@@ -1,5 +1,4 @@
-// Field names match the old app's stored data, so exported configs and the shared-config reading import unchanged
-// (MIGRATION.md, compatibility rules). Copied from legacy/libs/types.
+// Field names are the stored format: exported configs and the shared-config reading must keep importing unchanged.
 
 export type ConnectionType = 'fhemweb' | 'websocket';
 
@@ -26,6 +25,8 @@ export interface FhemDevice {
 	readings: Record<string, Reading>;
 	internals: Record<string, unknown>;
 	attributes: Record<string, unknown>;
+	/** the set list (`set <device> ?`) by command, with its values; only when FHEM sent it (parseSets) */
+	sets?: Record<string, string[]>;
 }
 
 export interface ComponentPosition {

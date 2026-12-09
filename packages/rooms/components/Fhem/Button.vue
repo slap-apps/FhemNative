@@ -1,10 +1,10 @@
 <script setup lang="ts">
-	// Button (legacy/libs/fhem-components/src/lib/fhem-button): sends `sendCommand` raw when given, otherwise toggles
+	// Button: sends `sendCommand` raw when given, otherwise toggles
 	// setOn / setOff on the device (or on its setReading) by whether the reading equals getOn, and shows iconOn / iconOff.
 	const props = defineProps<{ uid: string, inputs: Record<string, any> }>();
 	const i = computed(() => props.inputs);
 
-	// as the old fhemDeviceConfig: the reading when device and reading are set, else only the connection (raw commands)
+	// the reading when device and reading are set, else only the connection (raw commands)
 	const fhem = useFhemDevice(props.uid, () => (i.value.device && i.value.reading
 		? { device: i.value.device, reading: i.value.reading, need: 'reading' }
 		: { device: i.value.device, need: 'connection' }));

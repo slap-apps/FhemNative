@@ -1,9 +1,25 @@
 import type { Room } from '@org/fhem';
 
-// The rooms as the old app stored and exported them; the one on screen is remembered per device.
+// The rooms in their stored and exported format; the one on screen is remembered per device. In demo mode both are
+// the demo's instead, in memory.
 export const useRooms = createSharedComposable(() => {
-	const rooms = useLocalStorage<Room[]>('fhemnative.rooms', []);
-	const currentUID = useLocalStorage('fhemnative.room', '');
+	const demo = useDemoMode();
+	const stored = useLocalStorage<Room[]>('fhemnative.rooms', []);
+	const storedUID = useLocalStorage('fhemnative.room', '');
+	const sandbox = ref<Room[]>([]);
+	const sandboxUID = ref('');
+	watch(demo, (on) => {
+		if (on && !sandbox.value.length) sandbox.value = demoRooms();
+	}, { immediate: true });
+
+	const rooms = computed<Room[]>({
+		get: () => (demo.value ? sandbox.value : stored.value),
+		set: (value) => (demo.value ? (sandbox.value = value) : (stored.value = value)),
+	});
+	const currentUID = computed<string>({
+		get: () => (demo.value ? sandboxUID.value : storedUID.value),
+		set: (value) => (demo.value ? (sandboxUID.value = value) : (storedUID.value = value)),
+	});
 	const current = computed(() => rooms.value.find((room) => room.UID === currentUID.value) ?? rooms.value[0]);
 	return { rooms, currentUID, current };
 });

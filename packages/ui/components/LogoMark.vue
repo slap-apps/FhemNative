@@ -1,5 +1,5 @@
 <script setup lang="ts">
-	// The FhemNative mark: the old app's roof with signal arcs, redrawn on a 24 grid. Drawn in the current text colour
+	// The FhemNative mark: a roof with signal arcs on a 24 grid. Drawn in the current text colour
 	// (text-primary for the brand look). public/ icons of the app are this mark on the app background.
 </script>
 

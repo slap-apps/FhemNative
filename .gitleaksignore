@@ -1,4 +1,4 @@
-# false positives: hex constants in SQLite's bundled source (an old Cordova plugin), checked 2026-12-07
+# false positives: hex constants in SQLite's bundled source (cordova-sqlite-storage plugin), checked 2026-12-07
 4d2cba5f54ccb43584d526d78e080612f5ccb45d:Development/FhemNative/platforms/ios/FhemNative/Plugins/cordova-sqlite-storage/sqlite3.c:generic-api-key:119440
 4d2cba5f54ccb43584d526d78e080612f5ccb45d:Development/FhemNative/platforms/ios/FhemNative/Plugins/cordova-sqlite-storage/sqlite3.c:generic-api-key:119596
 4d2cba5f54ccb43584d526d78e080612f5ccb45d:Development/FhemNative/platforms/ios/FhemNative/Plugins/cordova-sqlite-storage/sqlite3.c:generic-api-key:215002

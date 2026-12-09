@@ -10,16 +10,18 @@
 	// the connection runs as long as the app does
 	const { client } = useFhem();
 	const { rooms, currentUID } = useRooms();
+	const demo = useDemoMode();
 	// the room editor (@org/rooms) edits these rooms; when done they are stored here and, with a shared config, in FHEM
+	// (never from demo mode, whose rooms are the demo's)
 	provideEditor({
 		rooms,
 		grid,
 		save(edited) {
 			rooms.value = edited;
-			writeSharedConfig(client, sharedConfig.value, { versionCode: version, rooms: edited });
+			if (!demo.value) writeSharedConfig(client, sharedConfig.value, { versionCode: version, rooms: edited });
 		},
 	});
-	// a Button Menu in a room switches the room on screen; it names the room as the old app stored it (by name)
+	// a Button Menu in a room switches the room on screen; stored configs name the target room by name, not UID
 	const editor = useEditor();
 	provideRoomNavigation((target) => {
 		const room = editor.rooms.value.find((r) => r.UID === target || r.name === target);

@@ -1,5 +1,5 @@
 import type { ConnectionProfile, ConnectionType, FhemDevice } from './types';
-import { parseReadings, parseValue } from './values';
+import { parseReadings, parseSets, parseValue } from './values';
 
 /** What arrives from FHEM, the same for both connection types. */
 export type FhemMessage =
@@ -31,12 +31,14 @@ function baseUrl(profile: ConnectionProfile): string {
 
 function toDevice(raw: Record<string, any>, capital: boolean): FhemDevice {
 	const internals = (capital ? raw.Internals : raw.internals) ?? {};
+	const sets = capital ? raw.PossibleSets : raw.sets;
 	return {
 		id: Number(internals.NR ?? 0),
 		device: capital ? raw.Name : raw.name,
 		readings: parseReadings(capital ? raw.Readings : raw.readings),
 		internals,
 		attributes: (capital ? raw.Attributes : raw.attributes) ?? {},
+		...(sets != null && { sets: parseSets(sets) }),
 	};
 }
 
