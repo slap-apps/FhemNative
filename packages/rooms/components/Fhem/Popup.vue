@@ -18,10 +18,11 @@
 	}, { immediate: true });
 
 	const radius = computed(() => corners(i.value));
-	// `width` × `height` percent of the screen, at least 280px, its title row (4rem) included
+	// `width` × `height` percent of the screen (or the host's frame), at least 280px, its title row (4rem) included
+	const frame = useRoomFrame();
 	const area = computed(() => ({
-		width: `min(100vw - 2rem, max(280px, ${i.value.width}vw))`,
-		height: `min(100dvh - 6rem, max(280px, ${i.value.height}dvh) - 4rem)`,
+		width: `min(${frame.width.value}px - 2rem, max(280px, ${(frame.width.value * i.value.width) / 100}px))`,
+		height: `min(${frame.height.value}px - 6rem, max(280px, ${(frame.height.value * i.value.height) / 100}px) - 4rem)`,
 	}));
 </script>
 
@@ -36,7 +37,7 @@
 	</button>
 	<!-- while editing not modal, so the editor's bar (above it) stays usable for the components inside -->
 	<UModal
-		v-model:open="open" :title="i.headline || 'Popup'" :modal="!editing" :overlay="!editing" :dismissible="!editing" :ui="{ content: 'w-fit max-w-none divide-none rounded-[26px] bg-elevated ring-0', body: 'p-0 sm:p-0' }">
+		v-model:open="open" :portal="frame.portal.value" :title="i.headline || 'Popup'" :modal="!editing" :overlay="!editing" :dismissible="!editing" :ui="{ content: 'w-fit max-w-none divide-none rounded-[26px] bg-elevated ring-0', body: 'p-0 sm:p-0' }">
 		<template #body>
 			<div class="relative overflow-y-auto" :style="area">
 				<!-- its own right-click menu: the room's one doesn't reach into the dialog -->

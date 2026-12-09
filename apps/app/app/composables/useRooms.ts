@@ -9,7 +9,8 @@ export const useRooms = createSharedComposable(() => {
 	const sandbox = ref<Room[]>([]);
 	const sandboxUID = ref('');
 	watch(demo, (on) => {
-		if (on && !sandbox.value.length) sandbox.value = demoRooms();
+		// the layout for the screen it starts on; the rooms keep their percent positions when the window changes later
+		if (on && !sandbox.value.length) sandbox.value = demoRooms(window.innerWidth >= 900 ? 'desktop' : 'phone');
 	}, { immediate: true });
 
 	const rooms = computed<Room[]>({

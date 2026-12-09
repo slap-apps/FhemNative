@@ -47,6 +47,10 @@
 			},
 			pointerup: end,
 			pointercancel: end,
+			// Safari ignores touch-action on SVG shapes: a touch on the handle would scroll the page instead of dragging
+			touchstart(e: TouchEvent) {
+				e.preventDefault();
+			},
 		};
 
 		const keys: Record<string, (v: number) => number> = {

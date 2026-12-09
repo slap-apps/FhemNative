@@ -226,7 +226,7 @@ Decided (2026-12-08), reviewed in `design/preview.html` (plain HTML, open in a b
 - **Mark and icons**: the old roof with signal arcs, redrawn (`LogoMark.vue`, in the primary colour). App icons
   are generated from `design/app-icon.svg` (the mark inside the mask safe zone on Glut's dark background) with
   `sips`; the manifest lists the 512 icon as maskable too.
-- **Still to do**: the OG image (with the website, phase 8); the default component colour palette
+- **Still to do**: the default component colour palette
   (`ComponentColors`) from the tokens comes with the components (phase 4), colours stored in rooms stay as they are;
   `theme-color` per world/mode in the browser chrome (phase 3, with the settings).
 
@@ -352,7 +352,23 @@ Decided (2026-12-08), reviewed in `design/preview.html` (plain HTML, open in a b
      webhook come with Supabase prod in phase 9.
 8. **Website**: new design, landing, docs and guides (YAML → Markdown pages), component reference from the
    `_settings` definitions, pricing, links to the legal pages on slap-apps.de and to `app.fhemnative.de/cancel`
-   ("Verträge hier kündigen") in the footer, FHEM install instructions, link to the app sandbox.
+   ("Verträge hier kündigen") in the footer, FHEM install instructions, link to the app sandbox. *Done*:
+   - Decided: docs as Markdown with Nuxt Content (`@nuxt/content`, Node's own SQLite while building), rendered with
+     Nuxt UI's docs components (sidebar, table of contents, search on ⌘K, previous/next); German and English
+     (`content/de|en/docs/`, one collection per language, English under `/en`); the landing page's hero runs the
+     demo live in a phone frame. The old docs were rewritten for the new app, not converted: getting started,
+     connection (FHEMWEB, websocket module, wss behind a reverse proxy, VPN), install in FHEM, rooms and editor
+     with the shortcuts, settings, shared config, sharing and backup, moving from the old app, Supporter,
+     troubleshooting, and a new developer guide (workspace, how a component is built, adding one step by step) in
+     place of the Angular one.
+   - Built: header and footer (legal links to slap-apps.de, cancel page, GitHub), landing (hero with the demo,
+     features, the two ways to run the app, pricing with Supporter 1,99 €/19,99 €, moving from the old app),
+     `/components` + `/components/<name>` generated from the definitions and `components.<locale>.json` (live
+     examples from the demo's components room, every setting with its default, choices and dependencies), `/demo`
+     (the shared `DemoRooms` component), OG image (`design/og.html` → `public/og.png` with headless Chrome).
+     Everything prerenders: 152 routes, search works from the static files.
+   - Prices on the website are written in the locale files: keep them in step with the Stripe prices. The install
+     command (`controls_fhemnative.txt`) works once phase 9 publishes the bundle.
 9. **Release pipeline + launch**: Supabase prod, Stripe live, Cloudflare Pages production, the release workflow,
    first `pnpm release`, move `fhemnative.de` off Firebase, release note telling store users how to export and
    import, last iOS update + App Store text telling subscribers to cancel and move, then delete `legacy/`,

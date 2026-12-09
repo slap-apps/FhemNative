@@ -1,6 +1,128 @@
 {
 	"home": {
-		"comingSoon": "Die neue FhemNative App entsteht gerade."
+		"badge": "Neu: FhemNative als Web-App",
+		"title": "Dein Smart Home. Deine Oberfläche.",
+		"lead": "FhemNative macht aus FHEM eine App für Smartphone, Tablet und Rechner. Räume aus Schaltern, Slidern und Thermostaten zusammenstellen, ganz ohne Programmierung.",
+		"install": "In FHEM installieren",
+		"points": [
+			"Kostenlos",
+			"Open Source",
+			"Ohne Konto"
+		],
+		"tryIt": "Probier es aus: die echte App an einem simulierten FHEM",
+		"features": {
+			"title": "Alles, was dein FHEM braucht",
+			"lead": "Gebaut für FHEM und quelloffen auf GitHub.",
+			"all": "Alle {n} Komponenten ansehen",
+			"components": {
+				"title": "{n} Komponenten",
+				"text": "Schalter, Slider, Thermostate, Farbwähler, Wetter, Tabellen und Container wie Popups, Tabs und Swiper."
+			},
+			"editor": {
+				"title": "Freier Editor",
+				"text": "Komponenten frei platzieren, mit Raster, Live-Vorschau und Gerätevorschlägen direkt aus FHEM."
+			},
+			"local": {
+				"title": "Direkt mit FHEM",
+				"text": "Die App spricht ohne Umweg mit deinem FHEM. Deine Geräte und Daten bleiben bei dir."
+			},
+			"anywhere": {
+				"title": "Auf jedem Gerät",
+				"text": "Im Browser, als App auf dem Homescreen, auf iPhone, Android, Tablet und Rechner."
+			},
+			"shared": {
+				"title": "Geteilte Konfiguration",
+				"text": "Räume in einem FHEM-Reading speichern und auf allen Geräten gleich halten."
+			},
+			"themes": {
+				"title": "Vier Farbwelten",
+				"text": "Glut, Limette, Polar und Aurora, jeweils hell und dunkel."
+			}
+		},
+		"ways": {
+			"title": "Zwei Wege zur App",
+			"lead": "Beide mit demselben Funktionsumfang.",
+			"bundle": {
+				"title": "In FHEM installiert",
+				"text": "Ein Befehl in FHEM, dann öffnest du FhemNative unter deiner FHEM-Adresse. Läuft im Heimnetz ohne weitere Einrichtung."
+			},
+			"hosted": {
+				"title": "app.fhemnative.de",
+				"text": "Immer aktuell und als App installierbar. Braucht eine verschlüsselte Verbindung zu FHEM, z. B. über einen Reverse Proxy.",
+				"more": "Verbindung einrichten"
+			}
+		},
+		"pricing": {
+			"title": "Preise",
+			"lead": "Alle Funktionen sind kostenlos. Wer mag, unterstützt die Weiterentwicklung.",
+			"free": {
+				"title": "Kostenlos",
+				"text": "Die ganze App, für immer.",
+				"features": [
+					"Alle Komponenten und der Editor",
+					"Beliebig viele Räume und Verbindungen",
+					"Geteilte Konfiguration in FHEM",
+					"Kein Konto nötig"
+				]
+			},
+			"supporter": {
+				"title": "Supporter",
+				"text": "Für alle, die FhemNative unterstützen möchten.",
+				"badge": "Danke!",
+				"price": "1,99 €",
+				"cycle": "/ Monat",
+				"period": "oder 19,99 € im Jahr",
+				"features": [
+					"Unterstützt die Weiterentwicklung",
+					"Supporter-Abzeichen in der App",
+					"Jederzeit kündbar"
+				],
+				"cta": "Supporter werden",
+				"terms": "Inkl. MwSt. Schaltet keine Funktionen frei."
+			}
+		},
+		"move": {
+			"title": "Du nutzt die alte FhemNative-App?",
+			"text": "Deine Räume lassen sich unverändert übernehmen. So klappt der Umzug.",
+			"cta": "Zum Umzug"
+		}
+	},
+	"nav": {
+		"docs": "Docs",
+		"components": "Komponenten",
+		"demo": "Demo",
+		"pricing": "Preise",
+		"openApp": "App öffnen",
+		"search": "Docs durchsuchen",
+		"language": "In English",
+		"menu": "Menü",
+		"languageTitle": "Sprache",
+		"hints": {
+			"docs": "Einrichten und entwickeln",
+			"components": "{n} Komponenten, live",
+			"demo": "Ohne FHEM ausprobieren",
+			"pricing": "Kostenlos, Supporter optional"
+		},
+		"back": "Zurück"
+	},
+	"footer": {
+		"claim": "Dein Smart Home mit FHEM, ganz ohne Programmierung. Quelloffen unter MIT-Lizenz.",
+		"product": "Produkt",
+		"start": "Erste Schritte",
+		"install": "In FHEM installieren",
+		"move": "Umzug aus der alten App",
+		"legal": "Rechtliches",
+		"imprint": "Impressum",
+		"privacy": "Datenschutz",
+		"terms": "AGB",
+		"cancel": "Verträge hier kündigen",
+		"license": "MIT-Lizenz",
+		"developer": "Developer Guide",
+		"help": "Fehlerbehebung"
+	},
+	"docs": {
+		"toc": "Auf dieser Seite",
+		"notFound": "Seite nicht gefunden"
 	},
 	"demo": {
 		"title": "Demo",
@@ -9,5 +131,33 @@
 		"note": "Demo · simuliertes FHEM in deinem Browser",
 		"open": "Demo ausprobieren",
 		"edit": "Räume bearbeiten"
+	},
+	"reference": {
+		"title": "Komponenten",
+		"lead": "Alle {n} Komponenten des Editors, mit Beispielen und allen Einstellungen.",
+		"tryDemo": "In der Demo ausprobieren",
+		"examples": "Beispiele",
+		"examplesHint": "Live an einem simulierten FHEM: probier sie aus.",
+		"default": "Standard",
+		"choices": "Auswahl",
+		"dependsOn": "Nur wenn",
+		"on": "an",
+		"off": "aus",
+		"without": "ohne {name}",
+		"shows": "Blendet ein bei",
+		"overviewHint": "Die Beispiele sind live: probier sie direkt hier aus. Alle Einstellungen findest du auf der Seite der Komponente."
+	},
+	"theme": {
+		"title": "Darstellung",
+		"mode": "Modus",
+		"dark": "Dunkel",
+		"light": "Hell",
+		"palette": "Farbwelt",
+		"palettes": {
+			"glut": "Glut",
+			"limette": "Limette",
+			"polar": "Polar",
+			"aurora": "Aurora"
+		}
 	}
 }

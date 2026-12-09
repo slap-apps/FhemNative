@@ -18,10 +18,11 @@
 	}, { immediate: true });
 
 	const radius = computed(() => corners(i.value));
-	// `width` × `height` percent of the screen, at least 280px, its title row (4rem) included
+	// `width` × `height` percent of the screen (or the host's frame), at least 280px, its title row (4rem) included
+	const frame = useRoomFrame();
 	const area = computed(() => ({
-		width: `min(100vw - 2.25rem, max(280px, ${i.value.width}vw))`,
-		height: `min(100dvh - 8rem, max(280px, ${i.value.height}dvh) - 4rem)`,
+		width: `min(${frame.width.value}px - 2.25rem, max(280px, ${(frame.width.value * i.value.width) / 100}px))`,
+		height: `min(${frame.height.value}px - 8rem, max(280px, ${(frame.height.value * i.value.height) / 100}px) - 4rem)`,
 	}));
 </script>
 
@@ -37,7 +38,7 @@
 	<!-- Sheet.vue's look, but as wide as the room asks (w-fit centres the fixed box between inset-x-0). While editing not
 		 modal and above the editor's bar, so the bar stays usable for the components inside; closed by its ✕ then -->
 	<UDrawer
-		v-model:open="open" inset :title="i.headline || 'Picker'" :handle="false" :modal="!editing" :overlay="!editing" :dismissible="!editing"
+		v-model:open="open" :portal="frame.portal.value" inset :title="i.headline || 'Picker'" :handle="false" :modal="!editing" :overlay="!editing" :dismissible="!editing"
 		:ui="{ content: ['inset-x-0 mx-auto w-fit max-w-none rounded-[40px] bg-elevated p-2 pb-5 ring-0', editing ? 'mb-[calc(5.5rem+env(safe-area-inset-bottom))]' : 'mb-[max(0.625rem,env(safe-area-inset-bottom))]'].join(' '), overlay: 'bg-(--ui-bg)/80' }">
 		<template #content>
 			<div class="relative px-5 pt-6 pb-1 text-center">

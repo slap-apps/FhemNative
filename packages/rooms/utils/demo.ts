@@ -1,4 +1,5 @@
 import { type FhemComponentSettings, type FhemDevice, type Room, FhemClient, createDemoSocket, demoProfile, fhemTime, parseSets } from '@org/fhem';
+import { percent } from './tree';
 
 // The demo: a fake FHEM in the browser (createDemoSocket) with devices for nearly every component, and two rooms in
 // the stored room format. The website's demo uses it; the app's demo mode can too.
@@ -84,16 +85,106 @@ const container = (id: string, components: FhemComponentSettings[]) => ({ contai
 
 // the Komponenten room's grid: 4% margins, two columns with a 2% gap
 const L = 4, R = 51, W = 45, F = 92;
-const heading = (text: string, top: number) => at('Label', top, L, F, 5, { label: text, size: 18, textStyle: 'bold' });
+// the headings start the sections that the desktop layout puts into columns (desktopComponents)
+const headings = new Set<string>();
+const heading = (text: string, top: number) => {
+	const label = at('Label', top, L, F, 5, { label: text, size: 18, textStyle: 'bold' });
+	headings.add(label.UID);
+	return label;
+};
 const caption = (text: string, top: number, left = L, width = F) => at('Label', top, left, width, 3, { label: text, size: 12, color: 'var(--ui-text-muted)' });
 const captions = (top: number, left: string, right: string) => [caption(left, top, L, W), caption(right, top, R, W)];
 /** in front of later components, for menus that open over them */
 const front = (component: FhemComponentSettings) => ({ ...component, position: { ...component.position, zIndex: 3 } });
 const iframe = (text: string) => `data:text/html,${encodeURIComponent(`<body style="margin:0;height:100vh;display:grid;place-items:center;font:600 15px system-ui;background:linear-gradient(135deg,#ff8a3d,#7c3aed);color:#fff">${text}</body>`)}`;
 
-/** Three rooms laid out for a phone (the third shows every component in its variations), as rooms store them (only inputs that differ from the defaults). */
-export function demoRooms(): Room[] {
+/**
+ * Three rooms as rooms store them (only inputs that differ from the defaults); the third shows every component in its
+ * variations. Positions are percent of the room's box, so a layout fits one shape of screen: `phone` (portrait) or
+ * `desktop` (a wide box, about 1280 × 650).
+ */
+export function demoRooms(layout: 'phone' | 'desktop' = 'phone'): Room[] {
+	const rooms = phoneRooms();
+	if (layout === 'phone') return rooms;
+	return [
+		{ ...rooms[0]!, components: desktopLiving() },
+		{ ...rooms[1]!, components: desktopKitchen() },
+		{ ...rooms[2]!, components: desktopComponents(rooms[2]!.components) },
+	];
+}
+
+function desktopLiving(): FhemComponentSettings[] {
+	return [
+		at('Box', 3, 2, 47, 35, { headline: 'Licht' }),
+		at('Switch', 10, 4, 43, 8, { device: 'Lamp_WZ', customLabels: true, label: 'Deckenlicht', info: 'Wohnzimmer' }),
+		at('Slider', 19, 4, 36, 8, { device: 'Lamp_WZ', reading: 'pct', setReading: 'pct', sliderType: 'ios-slider', labelExtension: '%' }),
+		at('Color Picker', 19, 42, 5, 8, { device: 'RGB_Strip', reading: 'RGB', setReading: 'RGB', usePopup: true }),
+		at('Switch', 28, 4, 43, 8, { device: 'Lamp_Floor', customLabels: true, label: 'Stehlampe' }),
+		at('Thermostat', 3, 52, 22, 42, { device: 'Thermostat_WZ', reading: 'desired-temp', setReading: 'desired-temp', displayReading: 'measured-temp', min: 5, max: 30, steps: 0.5 }),
+		at('Label', 4, 77, 21, 6, { label: 'Außen', size: 13 }),
+		at('Label', 10, 77, 21, 12, { device: 'Sensor_Outside', reading: 'temperature', labelExtension: '°C', size: 30 }),
+		at('Button Multistate', 26, 77, 21, 11, { device: 'Heating_Mode', label: 'Heizung', getOn: 'auto,eco,off', setOn: 'auto,eco,off', icons: ['thermometer-half', 'leaf', 'power'] }),
+		at('Tabs', 42, 2, 47, 34, { containerPages: 2, icons: ['desktop', 'sunny'] }, [
+			container('tabs-av', [
+				at('Slider', 15, 5, 90, 30, { device: 'AV', reading: 'volume', setReading: 'volume', sliderType: 'box' }),
+				at('Switch', 55, 5, 90, 35, { device: 'AV', customLabels: true, label: 'AV-Receiver' }),
+			]),
+			container('tabs-sun', [
+				at('Icon', 20, 5, 20, 60, { device: 'Lamp_Floor', iconOn: 'sunny', iconOff: 'moon' }),
+				at('Label', 20, 30, 65, 60, { label: 'Abendmodus', size: 18 }),
+			]),
+		]),
+		at('Select', 48, 52, 46, 10, { device: 'AV', reading: 'input', setReading: 'input', items: 'hdmi1,hdmi2,tv', alias: 'HDMI 1,HDMI 2,TV', useAlias: true }),
+		at('Button Menu', 62, 52, 22, 10, { room: 'Küche', label: 'Zur Küche', icon: 'cafe' }),
+	];
+}
+
+function desktopKitchen(): FhemComponentSettings[] {
+	return [
+		at('Weather', 3, 2, 58, 50, { device: 'WetterProplanta' }),
+		at('Clock', 3, 63, 17, 32, { style: 'analog' }),
+		at('Circle Slider', 3, 81, 17, 32, { device: 'Fan_Kitchen', reading: 'pct', setReading: 'pct', label: 'Lüfter', labelExtension: '%', step: 1 }),
+		at('Time Picker', 39, 63, 35, 11, { device: 'Timer_Kitchen', reading: 'off-time', setReading: 'off-time', customLabels: true, label: 'Licht aus', info: 'jeden Abend' }),
+		at('Button', 54, 63, 17, 11, { device: 'Fan_Kitchen', label: 'Lüfter', iconOn: 'fan', iconOff: 'fan' }),
+		at('Popup', 54, 81, 8, 11, { headline: 'Außensensor', iconOn: 'information-circle', iconOff: 'information-circle', width: 40, height: 50 }, [
+			container('popup', [at('Table', 4, 4, 92, 92, { device: 'Sensor_Outside', showTime: true })]),
+		]),
+		at('Button Menu', 57, 2, 28, 10, { room: 'Wohnzimmer', label: 'Zum Wohnzimmer', icon: 'home' }),
+	];
+}
+
+/**
+ * The components room for a wide box: its sections (from one heading to the next) side by side in three columns, the
+ * shortest column first, each component at about its phone size (a column is about as wide as a phone; percent of a
+ * portrait height × 1.1 is about the same pixels in percent of the wide box's height).
+ */
+function desktopComponents(phone: FhemComponentSettings[]): FhemComponentSettings[] {
+	const columns = 3, gap = 2, width = (100 - gap * (columns + 1)) / columns, k = 1.1;
+	const starts = phone.filter((c) => headings.has(c.UID)).map((c) => percent(c.position.top)).sort((a, b) => a - b);
+	const heights = Array<number>(columns).fill(2);
+	return starts.flatMap((start, n) => {
+		const end = starts[n + 1] ?? Infinity;
+		const section = phone.filter((c) => percent(c.position.top) >= start && percent(c.position.top) < end);
+		const bottom = Math.max(...section.map((c) => percent(c.position.top) + percent(c.position.height)));
+		const column = heights.indexOf(Math.min(...heights));
+		const top = heights[column]!, left = gap + column * (width + gap);
+		heights[column] = top + (bottom - start) * k + 3;
+		return section.map((c) => ({
+			...c,
+			position: {
+				...c.position,
+				top: `${top + (percent(c.position.top) - start) * k}%`,
+				left: `${left + (percent(c.position.left) * width) / 100}%`,
+				width: `${(percent(c.position.width) * width) / 100}%`,
+				height: `${percent(c.position.height) * k}%`,
+			},
+		}));
+	});
+}
+
+function phoneRooms(): Room[] {
 	uid = 0;
+	headings.clear();
 	return [
 		{
 			ID: 0, UID: 'demo-living', name: 'Wohnzimmer', icon: 'home',
@@ -198,8 +289,8 @@ export function demoRooms(): Room[] {
 				caption('Select · Liste aus einem Reading', 320),
 				at('Select', 323, L, F, 7, { device: 'Demo_Media', reading: 'input', setReading: 'input', options: 'inputs' }),
 				at('Time Picker', 332, L, F, 7, { device: 'Demo_Timer', reading: 'on-time', setReading: 'on-time', customLabels: true, label: 'Time Picker', info: 'mit eigener Beschriftung' }),
-				caption('Time Picker · Gerätename', 340),
-				at('Time Picker', 343, L, F, 7, { device: 'Demo_Timer', reading: 'off-time', setReading: 'off-time' }),
+				caption('Time Picker · Zifferblatt, Gerätename', 340),
+				at('Time Picker', 343, L, F, 7, { device: 'Demo_Timer', reading: 'off-time', setReading: 'off-time', pickerStyle: 'dial' }),
 
 				heading('Slider', 354),
 				...captions(360, 'Circle Slider', 'Circle Slider · Halbkreis'),

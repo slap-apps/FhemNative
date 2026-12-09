@@ -1,6 +1,128 @@
 {
 	"home": {
-		"comingSoon": "The new FhemNative app is on its way."
+		"badge": "New: FhemNative as a web app",
+		"title": "Your smart home. Your interface.",
+		"lead": "FhemNative turns FHEM into an app for your phone, tablet and computer. Build rooms from switches, sliders and thermostats, no programming needed.",
+		"install": "Install in FHEM",
+		"points": [
+			"Free",
+			"Open source",
+			"No account"
+		],
+		"tryIt": "Try it: the real app on a simulated FHEM",
+		"features": {
+			"title": "Everything your FHEM needs",
+			"lead": "Made for FHEM and open source on GitHub.",
+			"all": "See all {n} components",
+			"components": {
+				"title": "{n} components",
+				"text": "Switches, sliders, thermostats, colour pickers, weather, tables and containers like popups, tabs and swipers."
+			},
+			"editor": {
+				"title": "Free-form editor",
+				"text": "Place components anywhere, with a grid, a live preview and device suggestions straight from FHEM."
+			},
+			"local": {
+				"title": "Straight to FHEM",
+				"text": "The app talks to your FHEM directly. Your devices and data stay with you."
+			},
+			"anywhere": {
+				"title": "On every device",
+				"text": "In the browser, as an app on your home screen, on iPhone, Android, tablet and computer."
+			},
+			"shared": {
+				"title": "Shared config",
+				"text": "Keep your rooms in a FHEM reading and the same on every device."
+			},
+			"themes": {
+				"title": "Four colour worlds",
+				"text": "Glut, Limette, Polar and Aurora, each light and dark."
+			}
+		},
+		"ways": {
+			"title": "Two ways to the app",
+			"lead": "Both with the same features.",
+			"bundle": {
+				"title": "Installed in FHEM",
+				"text": "One command in FHEM, then open FhemNative at your FHEM address. Works in your home network without further setup."
+			},
+			"hosted": {
+				"title": "app.fhemnative.de",
+				"text": "Always up to date and installable as an app. Needs an encrypted connection to FHEM, e.g. through a reverse proxy.",
+				"more": "Set up the connection"
+			}
+		},
+		"pricing": {
+			"title": "Pricing",
+			"lead": "Every feature is free. If you like, support its development.",
+			"free": {
+				"title": "Free",
+				"text": "The whole app, forever.",
+				"features": [
+					"Every component and the editor",
+					"Any number of rooms and connections",
+					"Shared config in FHEM",
+					"No account needed"
+				]
+			},
+			"supporter": {
+				"title": "Supporter",
+				"text": "For everyone who wants to support FhemNative.",
+				"badge": "Thank you!",
+				"price": "€1.99",
+				"cycle": "/ month",
+				"period": "or €19.99 a year",
+				"features": [
+					"Supports the development",
+					"Supporter badge in the app",
+					"Cancel any time"
+				],
+				"cta": "Become a Supporter",
+				"terms": "Incl. VAT. Unlocks no features."
+			}
+		},
+		"move": {
+			"title": "Using the old FhemNative app?",
+			"text": "Your rooms come along unchanged. Here is how to move.",
+			"cta": "How to move"
+		}
+	},
+	"nav": {
+		"docs": "Docs",
+		"components": "Components",
+		"demo": "Demo",
+		"pricing": "Pricing",
+		"openApp": "Open the app",
+		"search": "Search the docs",
+		"language": "Auf Deutsch",
+		"menu": "Menu",
+		"languageTitle": "Language",
+		"hints": {
+			"docs": "Set up and develop",
+			"components": "{n} components, live",
+			"demo": "Try it without FHEM",
+			"pricing": "Free, Supporter optional"
+		},
+		"back": "Back"
+	},
+	"footer": {
+		"claim": "Your smart home with FHEM, no programming needed. Open source under the MIT license.",
+		"product": "Product",
+		"start": "Getting started",
+		"install": "Install in FHEM",
+		"move": "Moving from the old app",
+		"legal": "Legal",
+		"imprint": "Imprint",
+		"privacy": "Privacy",
+		"terms": "Terms",
+		"cancel": "Cancel contracts here",
+		"license": "MIT license",
+		"developer": "Developer guide",
+		"help": "Troubleshooting"
+	},
+	"docs": {
+		"toc": "On this page",
+		"notFound": "Page not found"
 	},
 	"demo": {
 		"title": "Demo",
@@ -9,5 +131,33 @@
 		"note": "Demo · a simulated FHEM in your browser",
 		"open": "Try the demo",
 		"edit": "Edit rooms"
+	},
+	"reference": {
+		"title": "Components",
+		"lead": "All {n} components of the editor, with examples and every setting.",
+		"tryDemo": "Try it in the demo",
+		"examples": "Examples",
+		"examplesHint": "Live on a simulated FHEM: try them out.",
+		"default": "Default",
+		"choices": "Choices",
+		"dependsOn": "Only if",
+		"on": "on",
+		"off": "off",
+		"without": "without {name}",
+		"shows": "Shows more when",
+		"overviewHint": "The examples are live: try them right here. Every setting is on the component's page."
+	},
+	"theme": {
+		"title": "Appearance",
+		"mode": "Mode",
+		"dark": "Dark",
+		"light": "Light",
+		"palette": "Colour world",
+		"palettes": {
+			"glut": "Glut",
+			"limette": "Limette",
+			"polar": "Polar",
+			"aurora": "Aurora"
+		}
 	}
 }

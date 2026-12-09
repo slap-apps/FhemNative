@@ -5,7 +5,7 @@ import { defineNuxtConfig } from 'nuxt/config';
 // The FhemNative app. No server rendering, and it talks straight to FHEM from the browser: there is no
 // server of ours. Two builds of the same code:
 // - app.fhemnative.de (`nx build app`): installable PWA, the service worker precaches the whole shell
-// - the FHEM bundle (`nx build-fhem app`, FHEM_BUNDLE=1): static files for FHEM's www/fhemnative/, opened as
+// - the FHEM bundle (`nx run app:build:fhem`, FHEM_BUNDLE=1): static files for FHEM's www/fhemnative/, opened as
 //   http://<fhem>:8083/fhem/fhemnative/index.html. FHEMWEB has no fallback to index.html, so routes live in the hash;
 //   no service worker, since plain http on a LAN address can't run one.
 const bundle = !!process.env.FHEM_BUNDLE;

@@ -1,7 +1,8 @@
 import { fileURLToPath } from 'node:url';
 import { defineNuxtConfig } from 'nuxt/config';
 
-// fhemnative.de: landing page and docs, prerendered.
+// fhemnative.de: landing page, docs (Markdown in content/<locale>/, Nuxt Content) and the component reference,
+// prerendered. The demo and the landing page's phone run the app's rooms against a fake FHEM in the browser.
 export default defineNuxtConfig({
 	// absolute, so it also resolves when Nx loads this config from the workspace root
 	extends: [
@@ -10,7 +11,13 @@ export default defineNuxtConfig({
 	],
 	workspaceDir: '../../',
 	compatibilityDate: '2026-01-01',
-	modules: ['@nuxtjs/i18n', '@nuxt/ui', '@vueuse/nuxt'],
+	// @nuxt/ui before @nuxt/content, so Content renders Markdown with Nuxt UI's prose components
+	modules: ['@nuxtjs/i18n', '@nuxt/ui', '@nuxt/content', '@vueuse/nuxt'],
+	content: {
+		// Node's own SQLite while building: no native better-sqlite3 to compile
+		experimental: { sqliteConnector: 'native' },
+		build: { markdown: { toc: { depth: 3 } } },
+	},
 	css: ['~/assets/css/styles.css'],
 	colorMode: {
 		preference: 'dark',
@@ -19,6 +26,7 @@ export default defineNuxtConfig({
 	app: {
 		head: {
 			titleTemplate: '%s | FhemNative',
+			meta: [{ property: 'og:image', content: 'https://fhemnative.de/og.png' }, { name: 'twitter:card', content: 'summary_large_image' }],
 			link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }, { rel: 'icon', type: 'image/png', href: '/favicon.png' }],
 		},
 	},

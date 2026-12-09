@@ -5,6 +5,8 @@
 	// a swatch button in a bottom sheet. Reads and sends the colour as `colorInput` / `colorOutput` ('hex' FF8800,
 	// '#hex', 'rgb' rgb(255, 136, 0)); sends `set <device> [setReading] <colour>` unless the reading already has it.
 	const props = defineProps<{ uid: string, inputs: Record<string, any> }>();
+	// sheets open in the host's frame, if it has one (useRoomFrame)
+	const frame = useRoomFrame();
 	const i = computed(() => props.inputs);
 
 	const fhem = useFhemDevice(props.uid, () => ({ device: i.value.device, reading: i.value.reading, need: 'reading' }));
@@ -37,8 +39,8 @@
 		<button
 			type="button" class="size-full ring-1 ring-default transition-transform active:scale-95" :style="{ background: `#${hex}`, borderRadius: radius }"
 			:aria-label="title" aria-haspopup="dialog" @click="open = true"/>
-		<Sheet v-model:open="open" :title="title">
-			<div class="h-[min(60vh,24rem)]">
+		<Sheet v-model:open="open" :portal="frame.portal.value" :title="title">
+			<div :style="{ height: `min(${frame.height.value * 0.6}px, 24rem)` }">
 				<ColorWheel :hex="hex" :threshold="i.threshold" :live="i.updateOnMove" :favs="i.showFavMenu" :label="title" @change="send"/>
 			</div>
 		</Sheet>

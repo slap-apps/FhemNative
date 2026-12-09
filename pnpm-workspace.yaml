@@ -5,6 +5,7 @@ packages:
 # vue-router 5 and vue-tsc 3 because Nuxt 4.6 needs vue-router 5 (its volar plugins)
 catalogs:
   nuxt:
+    '@nuxt/content': ^3.17.0
     '@nuxt/devtools': ^4.2.0
     '@nuxt/kit': ^4.6.4
     '@nuxt/schema': ^4.6.4

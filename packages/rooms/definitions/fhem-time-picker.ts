@@ -18,6 +18,10 @@ export const Settings: ComponentSettings = {
             maxHours: {type: 'number', value: 24},
             maxMinutes: {type: 'number', value: 60}
 		},
+        // how the time is picked: wheels (default, also for rooms from before this option) or a clock dial
+        arr_data: {
+            pickerStyle: {items: ['wheel', 'dial'], value: 'wheel'}
+        },
         style: {
             labelColor: '',
 			infoColor: '',

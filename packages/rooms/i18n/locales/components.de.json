@@ -2064,6 +2064,12 @@
 						"name": "Zeit-Farbe",
 						"info": "Farbe des Zeit-Labels im Timepicker"
 					}
+				},
+				"arr_data": {
+					"pickerStyle": {
+						"name": "Auswahl-Stil",
+						"info": "wheel: Walzen für Stunden und Minuten, dial: Zifferblatt"
+					}
 				}
 			}
 		},

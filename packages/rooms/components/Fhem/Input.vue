@@ -2,6 +2,8 @@
 	// Input: types a value and sets it on the device (or its setReading).
 	// With showFavorites, sent commands are remembered on this device for all inputs and can be sent again from a sheet.
 	const props = defineProps<{ uid: string, inputs: Record<string, any> }>();
+	// sheets open in the host's frame, if it has one (useRoomFrame)
+	const frame = useRoomFrame();
 	const i = computed(() => props.inputs);
 
 	const fhem = useFhemDevice(props.uid, () => ({ device: i.value.device, need: 'device' }));
@@ -47,7 +49,7 @@
 				<UIcon :name="iconName(i.sendIcon)" class="size-5"/>
 			</button>
 		</form>
-		<Sheet v-if="i.showFavorites" v-model:open="favsOpen" :title="$t('fhemUi.favorites')">
+		<Sheet v-if="i.showFavorites" v-model:open="favsOpen" :portal="frame.portal.value" :title="$t('fhemUi.favorites')">
 			<ul v-if="favs.length" class="overflow-hidden rounded-[22px] bg-accented">
 				<li v-for="(fav, n) in favs" :key="fav" class="flex items-center gap-2 pr-2 not-first:border-t not-first:border-default">
 					<button type="button" class="min-w-0 flex-1 truncate px-4 py-3 text-left text-[15px] font-medium" @click="fhem.command(fav)">{{ fav }}</button>

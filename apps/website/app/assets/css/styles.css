@@ -1,3 +1,14 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 @import "@org/ui/assets/css/theme.css";
+
+/* classes used inside the Markdown docs */
+@source "../../../content/**/*";
+
+/* docs: inline code (long paths, values) wraps with the text instead of widening the page; Nuxt UI sets inline-block */
+.docs-body :not(pre) > code {
+	display: inline;
+	overflow-wrap: anywhere;
+	box-decoration-break: clone;
+	-webkit-box-decoration-break: clone;
+}

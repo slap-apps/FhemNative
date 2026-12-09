@@ -1,8 +1,13 @@
 <script setup lang="ts">
-	// Time Picker: shows a HH:MM reading; a press opens a sheet with
-	// hours below maxHours and minutes below maxMinutes. Confirm sets the time on the device (or its setReading) when it
-	// differs from the reading.
+	import TimeDial from './_parts/TimeDial.vue';
+	import TimeWheel from './_parts/TimeWheel.vue';
+
+	// Time Picker: shows a HH:MM reading; a press opens a sheet with hours below maxHours and minutes below maxMinutes,
+	// as wheels (pickerStyle 'wheel', the default) or on a clock dial ('dial'). Confirm sets the time on the device (or
+	// its setReading) when it differs from the reading.
 	const props = defineProps<{ uid: string, inputs: Record<string, any> }>();
+	// sheets open in the host's frame, if it has one (useRoomFrame)
+	const frame = useRoomFrame();
 	const i = computed(() => props.inputs);
 
 	const fhem = useFhemDevice(props.uid, () => ({ device: i.value.device, reading: i.value.reading, need: 'reading' }));
@@ -48,11 +53,15 @@
 			</span>
 			<span class="flex-none rounded-full bg-elevated px-3 py-1.5 text-[15px] font-medium tabular-nums text-(--time,var(--ui-text-highlighted))">{{ value }}</span>
 		</button>
-		<Sheet v-model:open="open" as="form" :title="label" :subtitle="info" @submit="confirm">
-			<div class="flex items-center justify-center gap-3 rounded-[22px] bg-accented p-4 text-2xl font-medium">
-				<USelect v-model="hour" :items="hours" :aria-label="$t('fhemUi.hours')" size="xl" class="w-24"/>
-				<span aria-hidden="true">:</span>
-				<USelect v-model="minute" :items="minutes" :aria-label="$t('fhemUi.minutes')" size="xl" class="w-24"/>
+		<Sheet v-model:open="open" :portal="frame.portal.value" as="form" :title="label" :subtitle="info" @submit="confirm">
+			<!-- data-vaul-no-drag: dragging the dial or the wheels turns them instead of moving the sheet -->
+			<TimeDial v-if="i.pickerStyle === 'dial'" data-vaul-no-drag v-model:hour="hour" v-model:minute="minute" :hours="hours" :minutes="minutes"/>
+			<div v-else class="relative flex items-center justify-center gap-2 py-1" data-vaul-no-drag>
+				<!-- the band behind the wheels' middle row: the picked time -->
+				<span class="pointer-events-none absolute inset-x-3 top-1/2 h-9 -translate-y-1/2 rounded-xl bg-accented"/>
+				<TimeWheel v-model="hour" :values="hours" :label="$t('fhemUi.hours')" class="relative"/>
+				<span class="relative pb-0.5 text-[23px] text-highlighted" aria-hidden="true">:</span>
+				<TimeWheel v-model="minute" :values="minutes" :label="$t('fhemUi.minutes')" class="relative"/>
 			</div>
 			<template #actions>
 				<UButton color="neutral" variant="soft" size="lg" @click="open = false">{{ i.cancelBtn }}</UButton>

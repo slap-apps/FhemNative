@@ -2064,6 +2064,12 @@
 						"name": "Time colour",
 						"info": "Colour of the time label in the time picker"
 					}
+				},
+				"arr_data": {
+					"pickerStyle": {
+						"name": "Picker style",
+						"info": "wheel: wheels for hours and minutes, dial: a clock dial"
+					}
 				}
 			}
 		},
