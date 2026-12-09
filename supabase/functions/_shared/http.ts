@@ -16,8 +16,9 @@ export const reply = (status: number, body: unknown) =>
 export async function userOf(req: Request): Promise<User | null> {
 	const authorization = req.headers.get('authorization') ?? '';
 	if (!authorization.startsWith('Bearer ')) return null;
-	const client = createClient(Deno.env.get('SUPABASE_URL')!, publishableKey(), { global: { headers: { authorization } } });
-	const { data } = await client.auth.getUser();
+	// the token goes in explicitly: without it getUser() looks for a stored session, which a function doesn't have
+	const client = createClient(Deno.env.get('SUPABASE_URL')!, publishableKey(), { auth: { persistSession: false } });
+	const { data } = await client.auth.getUser(authorization.slice('Bearer '.length));
 	return data.user ?? null;
 }
 

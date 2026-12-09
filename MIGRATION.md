@@ -327,7 +327,7 @@ Decided (2026-12-08), reviewed in `design/preview.html` (plain HTML, open in a b
      `app.fhemnative.de/sandbox` (for the website's link, phase 8); left with the banner on start and settings.
 7. **Accounts + subscriptions**: Supabase dev project, `infra/` + `tools/sb.sh`, auth, `subscriptions` table,
    the three Stripe functions, `useEntitlement`, account page (subscribe, manage, sign out). Stripe test mode on dev.
-   The first paid feature comes after launch, once chosen. *In progress*:
+   The first paid feature comes after launch, once chosen. *Done on dev*:
    - Decided: sign-in by email code (6 digits, no password, no link); at launch only **Supporter** (monthly or
      yearly, prices by Stripe lookup keys `supporter_month` / `supporter_year`); a separate Stripe account for
      FhemNative; the dev Supabase project is created by hand (`infra/README.md` lists every step).
@@ -345,9 +345,11 @@ Decided (2026-12-08), reviewed in `design/preview.html` (plain HTML, open in a b
      confirmation through SendGrid, with a note to Slap Apps. Checkout asks for consent to `/agb-fhemnative`.
    - Dev project `fhemnative-dev` (`ihysbgievdbggkxhelpe`, Frankfurt): migrations pushed, the four functions deployed
      and starting (503 until the Stripe secrets are set), tables closed to anonymous reads.
-   - Waiting for: a custom SMTP server (a free project may not change mail templates with Supabase's own mail server,
-     so `config push` with the code mail fails until then; repeat it after), Stripe product/prices/webhook and the
-     function secrets (Stripe, SendGrid). Untested against Stripe until then.
+   - Dev is complete: SendGrid SMTP and the code mail, Stripe sandbox "FhemNative Sandbox" (product, both prices,
+     portal, webhook) and all function secrets. Tested end to end on 2026-12-09: code sign-in, checkout with the test
+     card, webhook → Supporter badge and status, portal, cancel at period end → "gekündigt" in the app.
+   - Stripe live (account "FhemNative") has product, prices, portal and the German tax registration; its keys and
+     webhook come with Supabase prod in phase 9.
 8. **Website**: new design, landing, docs and guides (YAML → Markdown pages), component reference from the
    `_settings` definitions, pricing, links to the legal pages on slap-apps.de and to `app.fhemnative.de/cancel`
    ("Verträge hier kündigen") in the footer, FHEM install instructions, link to the app sandbox.
