@@ -1,0 +1,27 @@
+# Cloudflare Pages: permanent forwards, served before any page.
+
+# /docs has no page of its own
+/docs /docs/getting-started 301
+/en/docs /en/docs/getting-started 301
+
+# the old site (Firebase, until 2026) under its old addresses: links in the FHEM forum and in search results
+/docs/install /docs/connection 301
+/docs/secure /docs/connection 301
+/docs/external /docs/connection 301
+/docs/shortcuts /docs/rooms-and-editor 301
+/guides /docs/getting-started 301
+/guides/* /docs/developer 301
+/sandbox /demo 301
+/config-converter /docs/move-from-the-old-app 301
+/icons /components 301
+/components/button%20menu /components/button-menu 301
+/components/button%20multistate /components/button-multistate 301
+/components/circle%20menu /components/circle-menu 301
+/components/circle%20slider /components/circle-slider 301
+/components/color%20picker /components/color-picker 301
+/components/time%20picker /components/time-picker 301
+/components/box%20container /components/box-container 301
+/rights/impressum https://slap-apps.de/impressum 301
+/rights/datenschutz https://slap-apps.de/datenschutz#zusatz-fhemnative 301
+/rights/terms https://slap-apps.de/agb-fhemnative 301
+/rights/* https://slap-apps.de/impressum 301

@@ -372,7 +372,20 @@ Decided (2026-12-08), reviewed in `design/preview.html` (plain HTML, open in a b
 9. **Release pipeline + launch**: Supabase prod, Stripe live, Cloudflare Pages production, the release workflow,
    first `pnpm release`, move `fhemnative.de` off Firebase, release note telling store users how to export and
    import, last iOS update + App Store text telling subscribers to cancel and move, then delete `legacy/`,
-   the Firebase workflows and the Firebase project.
+   the Firebase workflows and the Firebase project. *In progress*:
+   - Built: `.github/workflows/deploy-supabase.yml` (main → dev, release → prod), `pnpm release`
+     (`tools/release.sh`: fast-forward only, refuses an already tagged version or missing release notes),
+     `.github/workflows/release.yml` (tag `v<version>`, GitHub release with the notes and the FHEM bundle as a zip;
+     stops without prod's public Supabase values), `tools/fhem-bundle.mjs` (the website's build,
+     `pnpm build:prd:website`, publishes the bundle under `/fhem/` with `controls_fhemnative.txt` in the format of
+     FHEM's own update file), forwards of the old site's addresses (`apps/website/public/_redirects`), the 5.0.0
+     release notes; `infra/README.md` as a short reference (release, where things are configured).
+   - Waiting for the accounts: Supabase prod project (SMTP, secrets), Stripe live webhook, the two Cloudflare Pages
+     projects, GitHub environments and variables.
+   - Launch: first `pnpm release` (5.0.0); move `fhemnative.de` from Firebase to the website project (delete
+     Firebase's records for the apex and `www`, keep the mail records, add the custom domains in Pages); check the
+     FHEM update command, the app and the old links; last iOS update and App Store text (to app.fhemnative.de,
+     cancel in the iPhone's settings, nothing about paying elsewhere); then delete `legacy/` and Firebase.
 10. **First paid feature** (after launch, once chosen; the relay is the lead candidate).
 
 The `main` part of the pipeline (PR CI, previews, dev deploys) is set up in phase 0 and grows with each phase;

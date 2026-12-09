@@ -1,0 +1,69 @@
+# A push to release (pnpm release, infra/README.md "A release"): tags v<version> of apps/app/package.json and creates
+# the GitHub release with the release notes (apps/app/release-notes/<version>.<de|en>.md) and the FHEM bundle as a zip,
+# for installing by hand. fhemnative.de serves the same bundle for FHEM's update command; Cloudflare Pages builds it
+# from the same push (pnpm build:prd:website). The bundle talks to prod's Supabase: the repository variables
+# NUXT_PUBLIC_SUPABASE_URL and NUXT_PUBLIC_SUPABASE_KEY of the environment `production` (public values).
+name: Release
+
+on:
+  push:
+    branches: [release]
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - name: Version
+        run: |
+          version="$(jq -er .version apps/app/package.json)"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          if git ls-remote --exit-code --tags origin "refs/tags/v$version" >/dev/null; then
+            echo "v$version is already released: nothing to do" >> "$GITHUB_STEP_SUMMARY"
+            echo "SKIP=1" >> "$GITHUB_ENV"
+          fi
+      - if: env.SKIP != '1'
+        uses: pnpm/action-setup@v4
+      - if: env.SKIP != '1'
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - if: env.SKIP != '1'
+        run: pnpm install --frozen-lockfile
+      - name: FHEM bundle
+        if: env.SKIP != '1'
+        env:
+          NUXT_PUBLIC_SUPABASE_URL: ${{ vars.NUXT_PUBLIC_SUPABASE_URL }}
+          NUXT_PUBLIC_SUPABASE_KEY: ${{ vars.NUXT_PUBLIC_SUPABASE_KEY }}
+        run: |
+          # without them the bundle would quietly ship without accounts and the Supporter subscription
+          [[ -n $NUXT_PUBLIC_SUPABASE_URL && -n $NUXT_PUBLIC_SUPABASE_KEY ]] || { echo "::error::set the production variables NUXT_PUBLIC_SUPABASE_URL and NUXT_PUBLIC_SUPABASE_KEY"; exit 1; }
+          pnpm nx run app:build:fhem
+          mkdir -p dist && cp -r apps/app/.output-fhem/public dist/fhemnative
+          (cd dist && zip -qr "fhemnative-$VERSION.zip" fhemnative)
+      - name: Release notes
+        if: env.SKIP != '1'
+        run: |
+          {
+            cat "apps/app/release-notes/$VERSION.de.md"
+            printf '\n---\n\n'
+            cat "apps/app/release-notes/$VERSION.en.md"
+            printf '\n---\n\n'
+            echo 'In FHEM installieren / install in FHEM: `update all https://fhemnative.de/fhem/controls_fhemnative.txt`'
+            echo 'or unzip into `www/` of your FHEM and open `http://<fhem>:8083/fhem/fhemnative/index.html`.'
+          } > dist/notes.md
+      - name: Tag and GitHub release
+        if: env.SKIP != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v$VERSION" "dist/fhemnative-$VERSION.zip" --target "$GITHUB_SHA" --title "FhemNative $VERSION" --notes-file dist/notes.md
