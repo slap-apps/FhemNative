@@ -6,6 +6,7 @@
 	withDefaults(defineProps<{ title: string; closeLabel: string; subtitle?: string; as?: 'div' | 'form'; belowHeader?: boolean }>(), { subtitle: '', as: 'div' });
 	const open = defineModel<boolean>('open', { required: true });
 	const emit = defineEmits<{ submit: [] }>();
+	useCloseOnBack(open);
 </script>
 
 <template>

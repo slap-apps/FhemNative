@@ -321,7 +321,10 @@ Decided (2026-12-08), reviewed in `design/preview.html` (plain HTML, open in a b
      mode, colour world, language, messages, editing, grid, shared config, export/import, release notes).
      The room on screen is in the URL (`/?room=<UID>`, in the bundle `#/?room=<UID>`), so the browser's and Android's
      back and forward go between rooms (added 2026-12-10); `/` alone opens the remembered room and names it in the
-     URL. The header's back arrow steps back in history when that is where it leads. A connection profile has an
+     URL. The header's back arrow steps back in history when that is where it leads. Checked in the FHEM bundle's
+     hash mode too. Android's back button closes an open sheet, pane or popup first (`useCloseOnBack` in
+     `packages/ui`: a CloseWatcher per open layer, history untouched; Chromium only, Firefox on Android still goes
+     back). A connection profile has an
      optional `name` (new, the old app had none), shown in the header and settings instead of the address.
    - Export/import in `@org/fhem` (`createExport`, `parseExport`, `exportFileName`), tested with a 4.3.8 file.
    - Release notes: `apps/app/release-notes/<version>.<de|en>.md`, shown once per new version (not on first start).

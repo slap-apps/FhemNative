@@ -9,6 +9,7 @@
 	const fhem = useFhemDevice(props.uid, () => (i.value.device ? { device: i.value.device, reading: i.value.reading, need: i.value.reading ? 'reading' : 'device' } : null));
 	const on = computed(() => sameValue(fhem.value(), i.value.getOn));
 	const open = ref(false);
+	useCloseOnBack(open);
 	const editor = useEditor();
 	const editing = editor.editing;
 	watch(() => open.value && editing.value, (now, before) => now !== !!before && editor.containerOpen(now));
