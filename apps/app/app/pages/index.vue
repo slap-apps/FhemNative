@@ -9,6 +9,15 @@
 	const { fhemBundle } = useRuntimeConfig().public;
 	const { t } = useI18n();
 	const roomsOpen = ref(false);
+	// the URL names the room on screen: `/` alone shows the remembered room, a room that isn't there (the demo's after
+	// leaving it, a deleted one) the first; either is written into the URL, so going back to this entry shows it again.
+	// Without any room, the URL names none.
+	const route = useRoute();
+	watch([current, () => route.query.room], ([room, inURL]) => {
+		if (inURL === room?.UID) return;
+		const { room: _, ...query } = route.query;
+		navigateTo({ query: room ? { ...query, room: room.UID } : query }, { replace: true });
+	}, { immediate: true });
 	// the room's box (what its percentages refer to) ends above the dock; with the side menu it keeps the full height,
 	// also while editing (a box that shrinks would move every component), and the editor's bar floats over it. The
 	// scrolling runs on beneath the bar.

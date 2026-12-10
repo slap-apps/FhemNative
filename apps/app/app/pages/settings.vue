@@ -104,7 +104,7 @@
 			<!-- connection -->
 			<h2 class="mt-8 px-2 text-[13px] text-muted">{{ t('settings.connection') }}</h2>
 			<div class="mt-3 overflow-hidden rounded-[22px] bg-elevated">
-				<SettingsRow v-for="(p, i) in profiles" :key="i" :title="p.IP" :hint="`${p.WSS ? 'wss' : 'ws'} · ${p.PORT || '–'}${isActive(i) ? ` · ${t('settings.active')}` : ''}`" @click="editProfile(i)">
+				<SettingsRow v-for="(p, i) in profiles" :key="i" :title="p.name || p.IP" :hint="`${p.name ? `${p.IP} · ` : ''}${p.WSS ? 'wss' : 'ws'} · ${p.PORT || '–'}${isActive(i) ? ` · ${t('settings.active')}` : ''}`" @click="editProfile(i)">
 					<span class="flex-none rounded-[14px] bg-accented px-3 py-1.5 text-[13.5px]">{{ p.type === 'fhemweb' ? 'FHEMWEB' : 'Websocket' }}</span>
 				</SettingsRow>
 				<button type="button" class="flex w-full items-center gap-2 py-3.5 pl-5 text-[15px] font-medium text-primary not-first:border-t not-first:border-default" @click="editProfile(null)">

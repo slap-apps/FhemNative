@@ -315,6 +315,10 @@ Decided (2026-12-08), reviewed in `design/preview.html` (plain HTML, open in a b
      for the app; the shared config is read and applied live. Writing it back comes with the editor (phase 5).
    - Pages: room view (header, dock, rooms sheet; components render in phase 4), settings (profiles with test,
      mode, colour world, language, messages, editing, grid, shared config, export/import, release notes).
+     The room on screen is in the URL (`/?room=<UID>`, in the bundle `#/?room=<UID>`), so the browser's and Android's
+     back and forward go between rooms (added 2026-12-10); `/` alone opens the remembered room and names it in the
+     URL. The header's back arrow steps back in history when that is where it leads. A connection profile has an
+     optional `name` (new, the old app had none), shown in the header and settings instead of the address.
    - Export/import in `@org/fhem` (`createExport`, `parseExport`, `exportFileName`), tested with a 4.3.8 file.
    - Release notes: `apps/app/release-notes/<version>.<de|en>.md`, shown once per new version (not on first start).
    - FHEM bundle: `nx run app:build:fhem` (FHEM_BUNDLE=1 → `.output-fhem/public`), base `/fhem/fhemnative/`, hash

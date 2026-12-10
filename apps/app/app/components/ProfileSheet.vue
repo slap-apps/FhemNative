@@ -35,8 +35,11 @@
 </script>
 
 <template>
-	<Sheet v-model:open="open" as="form" :title="index === null ? t('profile.new') : t('profile.title')" :subtitle="form.IP || undefined" @submit="save">
+	<Sheet v-model:open="open" as="form" :title="index === null ? t('profile.new') : t('profile.title')" :subtitle="form.name || form.IP || undefined" @submit="save">
 		<div class="flex flex-col gap-3 rounded-[22px] bg-accented p-4">
+			<UFormField :label="t('profile.name')" :hint="t('profile.nameHint')">
+				<UInput v-model.trim="form.name" :placeholder="t('profile.namePlaceholder')" autocomplete="off" class="w-full" size="lg"/>
+			</UFormField>
 			<UFormField :label="t('profile.address')" :hint="t('profile.addressHint')">
 				<UInput v-model.trim="form.IP" required autocomplete="off" autocapitalize="off" spellcheck="false" class="w-full" size="lg"/>
 			</UFormField>

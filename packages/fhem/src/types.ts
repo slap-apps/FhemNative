@@ -3,6 +3,8 @@
 export type ConnectionType = 'fhemweb' | 'websocket';
 
 export interface ConnectionProfile {
+	/** what the app shows for this profile (header, settings); the address when empty. Not in the old app */
+	name?: string;
 	IP: string;
 	PORT: string;
 	WSS: boolean;
