@@ -22,7 +22,7 @@
 				<UPageCard
 					v-for="name in names" :key="name" :to="localePath(`/components/${componentSlug(name)}`)" variant="subtle"
 					:title="t(`${componentTextKey(name)}.NAME`)" :description="t(`${componentTextKey(name)}.INFO`)"
-					:ui="{ root: 'min-w-0 rounded-[26px]', container: 'min-w-0 flex-col-reverse justify-end', wrapper: 'min-w-0 w-full', description: 'line-clamp-2' }">
+					:ui="{ root: 'min-w-0 rounded-[26px]', container: 'min-w-0', wrapper: 'min-w-0 w-full', description: 'line-clamp-2' }">
 					<!-- usable: above the card's link layer (z-1), so taps in here operate the component instead of opening its page -->
 					<div class="relative z-1 flex min-h-40 w-full min-w-0 cursor-auto items-center justify-center overflow-hidden rounded-[18px] bg-default p-4">
 						<ClientOnly>
