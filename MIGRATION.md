@@ -498,8 +498,15 @@ Decided (2026-12-08), reviewed in `design/preview.html` (plain HTML, open in a b
      database in a rolled-back transaction (32 checks: `has_plus` for every subscription state, `relay_claim` fresh,
      repeated, refused, expired and foreign codes, and as a signed-in user: only own instances, no secret hash, no
      pairings, no calls of the functions, no direct inserts, rename and delete only own, push subscriptions only
-     own and https); `relay-pair` refuses without a user (401) and other methods (405). Open: a code issued to a real
-     Plus user (needs the Plus product), the Plus product in Stripe, the relay's Cloudflare setup (Worker, custom
+     own and https); `relay-pair` refuses without a user (401) and other methods (405).
+     Plus in Stripe's sandbox (2026-12-10): product `FhemNative Plus` (`plan = plus`, 4,99 € / 49,99 € tax included,
+     `plus_month` / `plus_year`), the portal switches between Supporter and Plus. In the app: checkout of Plus or
+     Supporter (one running subscription per user, `already-subscribed` otherwise), Supporters switch with
+     `stripe-portal` `upgrade: 'plus'` (the portal opens on the confirmation, same interval), entitlements
+     `plus` → relay, push, supporter, the badge shows Plus. On dev: a second abo is refused (409), the switch opens
+     the portal's confirmation (also for a Supporter abo cancelled to its period end: confirming renews it as Plus;
+     4,99 € a month, 2,93 € prorated that day in the test). Open: Plus in Stripe live, a code issued to a real
+     Plus user, the relay's Cloudflare setup (Worker, custom
      domain, secrets) and its deploy in CI; prod gets the migration and function with the next release.
    - App: `useEntitlement`, the relay transport in `FhemClient`, "Fernzugriff" and "Benachrichtigungen" in settings
      (set up at home, add a device), web push in the service worker, Plus on `/account`.

@@ -1,5 +1,7 @@
 // Starts a subscription: a Stripe Checkout Session for the signed-in user.
-// POST { plan: 'supporter', interval: 'month' | 'year', returnUrl } → { url } to send the browser to.
+// POST { plan: 'supporter' | 'plus', interval: 'month' | 'year', returnUrl } → { url } to send the browser to.
+// One running subscription per user: Plus includes Supporter, so a Supporter switches in the portal (stripe-portal
+// with `upgrade`) instead of paying for both; 409 already-subscribed { plan } otherwise.
 // Stripe sends the user back to returnUrl?checkout=done (or returnUrl on cancel); the row appears via stripe-webhook.
 // Env: STRIPE_SECRET_KEY; STRIPE_TAX=off skips Stripe Tax (a test account without tax settings); APP_URL (stripeReturn).
 import { cors, reply, returnUrlOf, stripeReturn, userOf } from '../_shared/http.ts';
@@ -27,9 +29,9 @@ Deno.serve(async (req) => {
 	if (!given) return reply(400, { error: 'invalid-return-url' });
 	const returnUrl = stripeReturn(given);
 
-	const { data: running } = await db.from('subscriptions').select('id').eq('user_id', user.id).eq('plan', plan)
+	const { data: running } = await db.from('subscriptions').select('plan').eq('user_id', user.id)
 		.in('status', ['active', 'trialing', 'past_due']).limit(1);
-	if (running?.length) return reply(409, { error: 'already-subscribed' });
+	if (running?.length) return reply(409, { error: 'already-subscribed', plan: running[0]!.plan });
 
 	const price = (await stripe.prices.list({ lookup_keys: [lookupKey(plan, interval)], active: true, limit: 1 })).data[0];
 	if (!price) return reply(503, { error: 'price-missing' });

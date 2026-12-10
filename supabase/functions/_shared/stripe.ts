@@ -5,9 +5,9 @@ import Stripe from 'npm:stripe@18.0.0';
 export const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY') || 'sk_unset', { httpClient: Stripe.createFetchHttpClient() });
 export const stripeReady = () => Boolean(Deno.env.get('STRIPE_SECRET_KEY'));
 
-export type Plan = 'supporter';
-export const plans: Plan[] = ['supporter'];
-/** A plan's prices are found by lookup key in Stripe (`supporter_month`, `supporter_year`), never by id in code. */
+export type Plan = 'supporter' | 'plus';
+export const plans: Plan[] = ['supporter', 'plus'];
+/** A plan's prices are found by lookup key in Stripe (`supporter_month`, `plus_year`, …), never by id in code. */
 export const lookupKey = (plan: Plan, interval: 'month' | 'year') => `${plan}_${interval}`;
 
 /** The row for a subscription retrieved with `expand: ['items.data.price.product']`. */

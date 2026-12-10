@@ -31,11 +31,14 @@ export const useSubscriptions = createSharedComposable(() => {
 		// offline or failed: keep the last answer
 		if (!error && user.value?.id === id) cache.value = { ...cache.value, [id]: data as Subscription[] };
 	}
-	// the webhook writes the row a moment after the payment: ask every 2 s for up to 20 s
+	// the webhook writes the row a moment after the payment or the switch: ask every 2 s for up to 20 s, until the list
+	// changes (a new subscription, or Supporter becoming Plus)
 	async function poll() {
-		for (let i = 0; i < 10 && !list.value.some(isCurrent); i++) {
+		const before = JSON.stringify(list.value);
+		for (let i = 0; i < 10; i++) {
 			await refresh();
-			if (!list.value.some(isCurrent)) await new Promise((resolve) => setTimeout(resolve, 2000));
+			if (JSON.stringify(list.value) !== before) return;
+			await new Promise((resolve) => setTimeout(resolve, 2000));
 		}
 	}
 

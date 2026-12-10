@@ -26,6 +26,7 @@
 	const accounts = !!useSupabase();
 	const { user } = useAccount();
 	const supporter = useEntitlement('supporter');
+	const plus = useEntitlement('plus');
 	function startDemo() {
 		demo.value = true;
 		navigateTo('/');
@@ -183,7 +184,7 @@
 			<h2 class="mt-8 px-2 text-[13px] text-muted">{{ t('settings.app') }}</h2>
 			<div class="mt-3 overflow-hidden rounded-[22px] bg-elevated">
 				<SettingsRow v-if="accounts" :title="t('account.title')" :hint="user?.email ?? t('account.signedOut')" @click="navigateTo('/account')">
-					<span v-if="supporter" class="flex-none rounded-[14px] bg-primary px-3 py-1.5 text-[13.5px] text-(--fn-on-primary)">{{ t('account.supporter') }}</span>
+					<span v-if="supporter" class="flex-none rounded-[14px] bg-primary px-3 py-1.5 text-[13.5px] text-(--fn-on-primary)">{{ plus ? t('account.plus') : t('account.supporter') }}</span>
 					<UIcon v-else name="i-lucide-chevron-right" class="size-5 flex-none text-muted"/>
 				</SettingsRow>
 				<!-- § 312k BGB: always there, signed in or not -->
