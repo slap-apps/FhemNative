@@ -562,8 +562,15 @@ Decided (2026-12-08), reviewed in `design/preview.html` (plain HTML, open in a b
      migration `20261210120000_relay_last_seen.sql`) and deletes one whose FHEM is gone; `relay-pair` deletes the
      user's instances never paired an hour after they were made before counting. On dev with the test FHEM: a stale
      test instance went with the next setup, `last_seen_at` was set by the relay and shown in the account's list,
-     and removing for the FHEM left no device in FHEM and no instance or code in the database. Open: the key by QR
-     code for a device away from home.
+     and removing for the FHEM left no device in FHEM and no instance or code in the database.
+     The key by QR code, for a device away from home (2026-12-10): "Auf anderem Gerät einrichten" shows this device's
+     access as a code (`fhemnative-remote:1:` and base64url JSON: relay, instance, key, FHEM device, FHEMWEB login if
+     any) as a QR code and text to copy, with a warning that it is a credential; "Mit Code hinzufügen" reads it by
+     camera, from a picture or pasted, anywhere, checks it, needs the same account signed in and tests through the
+     relay before keeping it. The editor's QR scanner moved into `useQrScanner` (packages/rooms), with a `QrCode`
+     component next to it. Tested with the test FHEM and the dev relay: the QR code read back by the browser's
+     detector matches the access, a foreign code is refused, the pasted code set up a device that had forgotten its
+     access. Not tried in the browser: camera and picture, and the editor's import on the shared scanner.
    - Website: pricing with Plus, docs for remote access and push; privacy policy and AGB on slap-apps.de (relay,
      push, Plus).
 

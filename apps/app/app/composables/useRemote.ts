@@ -8,8 +8,9 @@ import type { RemoteAccess } from './useSettings';
  *
  * Set up at home, connected directly to FHEMWEB: a pairing code from `relay-pair`, then in FHEM `update all` (the
  * module comes with the FHEM bundle), `reload`, `define`, `set … pair <code>`; the module makes its own secret and key,
- * `get … key` hands the key over. Another device joins at home by reading the key from FHEM. Nothing secret goes on a
- * command line: FHEM logs those at verbose 5 (the code is spent seconds later).
+ * `get … key` hands the key over. Another device joins at home by reading the key from FHEM, or anywhere by the code a
+ * set-up device shows (QR code or text). Nothing secret goes on a command line: FHEM logs those at verbose 5 (the
+ * pairing code is spent seconds later).
  */
 const DEFAULT_RELAY = 'wss://relay.fhemnative.de';
 /** a push rule as the module's pushRules attribute holds it (98_FhemNativeRelay.pm) */
@@ -170,6 +171,40 @@ export const useRemote = createSharedComposable(() => {
 		return null;
 	}
 
+	/**
+	 * This device's remote access as a code for another of the user's devices (QR code or text): `fhemnative-remote:1:`
+	 * and base64url JSON {u: relay, i: instance, k: key, d: FHEM device, a: [user, password] when FHEMWEB has a login}.
+	 * It is a credential: the key opens the connection (the relay still wants the account's sign-in).
+	 */
+	const shareCode = computed(() => {
+		const r = remote.value;
+		if (!r) return null;
+		const data = { u: r.url, i: r.instance, k: r.key, d: r.device, ...(r.basicAuth && { a: [r.USER, r.PASSW] }) };
+		return `fhemnative-remote:1:${btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(data)))).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '')}`;
+	});
+
+	/** remote access from such a code, tested through the relay before it is kept: null, or why not */
+	async function joinByCode(text: string): Promise<string | null> {
+		const match = /^fhemnative-remote:1:([A-Za-z0-9_-]+)$/.exec(text.trim());
+		if (!match) return 'bad-code';
+		let data: { u?: unknown, i?: unknown, k?: unknown, d?: unknown, a?: unknown };
+		try {
+			data = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(match[1]!.replaceAll('-', '+').replaceAll('_', '/')), (c) => c.charCodeAt(0))));
+		} catch {
+			return 'bad-code';
+		}
+		const login = Array.isArray(data.a) && data.a.length === 2 && data.a.every((v) => typeof v === 'string') ? data.a as [string, string] : null;
+		if (typeof data.u !== 'string' || !/^wss?:\/\/[A-Za-z0-9.:-]+$/.test(data.u) || typeof data.i !== 'string' || !/^[A-Za-z0-9_-]{8,64}$/.test(data.i)
+			|| !validKey(data.k as string) || typeof data.d !== 'string' || !/^[\w.]+$/.test(data.d)) return 'bad-code';
+		const access: RemoteAccess = { url: data.u, instance: data.i, key: data.k as string, device: data.d, basicAuth: !!login, USER: login?.[0] ?? '', PASSW: login?.[1] ?? '' };
+		// the relay lets in only the instance's owner: signed in with the same account as the device that showed the code
+		if (!(await relayToken())) return 'not-signed-in';
+		const failed = await test(access);
+		if (failed) return failed;
+		remote.value = access;
+		return null;
+	}
+
 	/** FHEM's `save`: the module's define into fhem.cfg, so it survives a restart */
 	const save = () => run('save');
 
@@ -235,5 +270,5 @@ export const useRemote = createSharedComposable(() => {
 		return out === null ? 'no-answer' : out || null;
 	}
 
-	return { remote, atHome, here, setup, join, save, forget, removeHere, deleteInstance, readRules, writeRules };
+	return { remote, atHome, here, setup, join, shareCode, joinByCode, save, forget, removeHere, deleteInstance, readRules, writeRules };
 });

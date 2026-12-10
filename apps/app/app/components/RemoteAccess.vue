@@ -3,12 +3,13 @@
 
 	// The settings' remote access (FhemNative Plus): an offer without Plus; with Plus, set it up at home or add this
 	// device to FHEM's existing one; once on, where it goes and removing it from this device, or (at home) for the whole
-	// FHEM: the module and the instance go, nothing is left behind. Setting up runs in a sheet that shows each step, and
+	// FHEM: the module and the instance go, nothing is left behind. A set-up device shows its access as a code (QR code
+	// or text) for another of the user's devices, which reads it by camera, from a picture or pasted, anywhere. Setting up runs in a sheet that shows each step, and
 	// offers FHEM's `save` at the end, as removing does.
 	const { t, te } = useI18n();
 	const plus = useEntitlement('relay');
 	const { profile } = useFhem();
-	const { remote, atHome, here, setup, join, save, forget, removeHere } = useRemote();
+	const { remote, atHome, here, setup, join, shareCode, joinByCode, save, forget, removeHere } = useRemote();
 	const toast = useToast();
 
 	const steps: SetupStep[] = ['code', 'install', 'pair', 'relay', 'test'];
@@ -74,6 +75,45 @@
 		removing.value = null;
 	}
 
+	// the code: shown on a set-up device, read on a new one
+	const shareOpen = ref(false);
+	const copied = ref(false);
+	async function copy() {
+		await navigator.clipboard.writeText(shareCode.value ?? '');
+		copied.value = true;
+		setTimeout(() => (copied.value = false), 2000);
+	}
+	const codeOpen = ref(false);
+	const pasted = ref('');
+	const reading = ref(false);
+	const video = useTemplateRef<HTMLVideoElement>('video');
+	const picture = useTemplateRef<HTMLInputElement>('picture');
+	const scanner = useQrScanner();
+	async function useCode(text: string) {
+		reading.value = true;
+		const result = await joinByCode(text);
+		reading.value = false;
+		if (result) return toast.add({ title: t('remote.title'), description: message(result), color: 'error' });
+		codeOpen.value = false;
+		pasted.value = '';
+		toast.add({ title: t('remote.added'), color: 'success' });
+	}
+	async function scanCode() {
+		try {
+			await scanner.scan(() => video.value, useCode);
+		} catch {
+			toast.add({ title: t('remote.title'), description: t('remote.code.noCamera'), color: 'error' });
+		}
+	}
+	async function fromPicture(event: Event) {
+		const file = (event.target as HTMLInputElement).files?.[0];
+		if (picture.value) picture.value.value = '';
+		const text = file ? await scanner.fromImage(file).catch(() => null) : null;
+		if (text) return useCode(text);
+		toast.add({ title: t('remote.title'), description: t('remote.code.noQr'), color: 'error' });
+	}
+	watch(codeOpen, (value) => value || scanner.stop());
+
 	const via = computed(() => (profile.value?.relay ? t('remote.now.relay') : t('remote.now.home')));
 </script>
 
@@ -90,6 +130,9 @@
 				<SettingsRow :title="t('remote.on')" :hint="via">
 					<UIcon name="i-lucide-globe-lock" class="size-5 flex-none text-primary"/>
 				</SettingsRow>
+				<SettingsRow :title="t('remote.code.share')" :hint="t('remote.code.shareHint')" @click="shareOpen = true">
+					<UIcon name="i-lucide-qr-code" class="size-5 flex-none text-muted"/>
+				</SettingsRow>
 				<SettingsRow :title="t('remote.forget')" :hint="t('remote.forgetHint')" @click="forgetOpen = true">
 					<UIcon name="i-lucide-unlink" class="size-5 flex-none text-muted"/>
 				</SettingsRow>
@@ -103,6 +146,9 @@
 					:title="here ? t('remote.setupAgain') : t('remote.setup')" :hint="atHome ? t('remote.setupHint') : t('remote.setupAway')"
 					:class="!atHome && 'opacity-60'" @click="atHome && start()">
 					<UIcon name="i-lucide-chevron-right" class="size-5 flex-none text-muted"/>
+				</SettingsRow>
+				<SettingsRow :title="t('remote.code.join')" :hint="t('remote.code.joinHint')" @click="codeOpen = true">
+					<UIcon name="i-lucide-scan-qr-code" class="size-5 flex-none text-muted"/>
 				</SettingsRow>
 			</template>
 			<!-- the whole FHEM, at home: module and instance go, for every device -->
@@ -142,6 +188,37 @@
 					<UButton color="neutral" variant="soft" size="lg" :disabled="removing === 'running'" @click="closeRemove">{{ t('import.cancel') }}</UButton>
 					<UButton color="error" size="lg" :loading="removing === 'running'" @click="remove">{{ t('remote.removeConfirm') }}</UButton>
 				</template>
+			</template>
+		</Sheet>
+
+		<!-- the code of this device's access: a credential, so it says so -->
+		<Sheet v-model:open="shareOpen" :title="t('remote.code.share')" :subtitle="t('remote.code.shareText')">
+			<div class="flex flex-col items-center gap-3 rounded-[22px] bg-accented p-4 text-center">
+				<QrCode v-if="shareCode" :value="shareCode" :label="t('remote.code.share')"/>
+				<p class="text-xs leading-relaxed text-warning">{{ t('remote.code.warning') }}</p>
+			</div>
+			<template #actions>
+				<UButton color="neutral" variant="soft" size="lg" :icon="copied ? 'i-lucide-check' : 'i-lucide-copy'" @click="copy">{{ copied ? t('remote.code.copied') : t('remote.code.copy') }}</UButton>
+				<UButton size="lg" @click="shareOpen = false">{{ t('remote.close') }}</UButton>
+			</template>
+		</Sheet>
+
+		<!-- reading a code: camera, picture or pasted -->
+		<Sheet v-model:open="codeOpen" :title="t('remote.code.join')" :subtitle="t('remote.code.joinText')">
+			<div v-if="scanner.stream.value" class="flex flex-col items-center gap-3 rounded-[22px] bg-accented p-4 text-center">
+				<video ref="video" muted playsinline class="aspect-square w-full max-w-72 rounded-2xl bg-black object-cover"/>
+			</div>
+			<div v-else class="flex flex-col gap-2 rounded-[22px] bg-accented p-4">
+				<UButton color="neutral" variant="soft" size="lg" icon="i-lucide-scan-qr-code" block :loading="reading" @click="scanCode">{{ t('remote.code.scan') }}</UButton>
+				<UButton color="neutral" variant="soft" size="lg" icon="i-lucide-image" block :disabled="reading" @click="picture?.click()">{{ t('remote.code.picture') }}</UButton>
+				<div class="mt-2 flex gap-2">
+					<UInput v-model="pasted" :placeholder="t('remote.code.paste')" autocapitalize="off" spellcheck="false" class="min-w-0 flex-1"/>
+					<UButton :disabled="!pasted.trim() || reading" :loading="reading" @click="useCode(pasted)">{{ t('remote.code.use') }}</UButton>
+				</div>
+			</div>
+			<input ref="picture" type="file" accept="image/*" class="hidden" @change="fromPicture">
+			<template #actions>
+				<UButton color="neutral" variant="soft" size="lg" @click="scanner.stream.value ? scanner.stop() : (codeOpen = false)">{{ scanner.stream.value ? t('remote.code.stop') : t('remote.close') }}</UButton>
 			</template>
 		</Sheet>
 

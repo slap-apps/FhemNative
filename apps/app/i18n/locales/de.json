@@ -190,7 +190,8 @@
 			"no-module": "In diesem FHEM ist kein Fernzugriff eingerichtet.",
 			"relay-failed": "Das Modul hat sich nicht mit dem Relay verbunden.",
 			"timeout": "Der Test über das Relay hat zu lange gedauert.",
-			"other": "Das hat nicht geklappt: {message}"
+			"other": "Das hat nicht geklappt: {message}",
+			"bad-code": "Das ist kein Code für den Fernzugriff von FhemNative."
 		},
 		"remove": "Fernzugriff für dieses FHEM entfernen",
 		"removeHint": "Modul und Eintrag im Konto, für alle Geräte",
@@ -205,7 +206,25 @@
 		"deleteTitle": "Installation löschen?",
 		"deleteText": "Alle Geräte verlieren den Fernzugriff auf dieses FHEM, und das Relay lässt sein Modul nicht mehr herein. Das Modul in FHEM bleibt, bis du es dort löschst oder neu einrichtest.",
 		"deleteConfirm": "Löschen",
-		"instancesHint": "Deine FHEM-Installationen mit Fernzugriff, höchstens drei. Lösche eine, deren FHEM es nicht mehr gibt."
+		"instancesHint": "Deine FHEM-Installationen mit Fernzugriff, höchstens drei. Lösche eine, deren FHEM es nicht mehr gibt.",
+		"code": {
+			"share": "Auf anderem Gerät einrichten",
+			"shareHint": "QR-Code mit dem Schlüssel zeigen",
+			"shareText": "Scanne den Code mit einem anderen deiner Geräte, angemeldet mit demselben Konto, auch unterwegs.",
+			"warning": "Der Code enthält den Schlüssel zu deinem FHEM und, falls gesetzt, die Anmeldung für FHEMWEB. Zeig ihn nur deinen eigenen Geräten.",
+			"copy": "Kopieren",
+			"copied": "Kopiert",
+			"join": "Mit Code hinzufügen",
+			"joinHint": "von einem eingerichteten Gerät, auch unterwegs",
+			"joinText": "Zeig auf einem eingerichteten Gerät „Auf anderem Gerät einrichten“ und lies den Code hier ein.",
+			"scan": "Mit der Kamera scannen",
+			"picture": "Bild mit dem Code wählen",
+			"paste": "oder Code einfügen",
+			"use": "Hinzufügen",
+			"stop": "Kamera aus",
+			"noCamera": "Die Kamera ist nicht verfügbar oder nicht erlaubt.",
+			"noQr": "Auf dem Bild ist kein QR-Code zu finden."
+		}
 	},
 	"push": {
 		"title": "Benachrichtigungen",

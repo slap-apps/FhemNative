@@ -1,6 +1,5 @@
 <script setup lang="ts">
 	import { parseExport, type FhemComponentSettings } from '@org/fhem';
-	import type { BarcodeDetector } from 'barcode-detector/ponyfill';
 
 	// Components from an export file, a picture of a QR code or the camera, into panels.import.container with new UIDs.
 	// Both carry the export format { type: 'Components', data }.
@@ -11,19 +10,8 @@
 	const open = computed({ get: () => !!panels.import, set: (value) => { if (!value) panels.import = null; } });
 	const fileInput = useTemplateRef<HTMLInputElement>('file');
 	const video = useTemplateRef<HTMLVideoElement>('video');
-	const stream = shallowRef<MediaStream | null>(null);
+	const { stream, scan: scanQr, fromImage, stop } = useQrScanner();
 	const busy = ref(false);
-
-	// the browser's own detector where it reads QR codes, else the ZXing ponyfill (its wasm comes from a CDN)
-	let detector: BarcodeDetector | undefined;
-	async function getDetector() {
-		if (detector) return detector;
-		const native = (globalThis as any).BarcodeDetector;
-		const Detector: typeof BarcodeDetector = native && (await native.getSupportedFormats()).includes('qr_code')
-			? native
-			: (await import('barcode-detector/ponyfill')).BarcodeDetector;
-		return (detector = new Detector({ formats: ['qr_code'] }));
-	}
 
 	function add(text: string) {
 		const result = parseExport(text, 'Components');
@@ -59,8 +47,8 @@
 		if (!file.type.startsWith('image/')) return add(await file.text());
 		busy.value = true;
 		try {
-			const [code] = await (await getDetector()).detect(await createImageBitmap(file));
-			if (code) add(code.rawValue);
+			const code = await fromImage(file);
+			if (code) add(code);
 			else toast.add({ title: t('manage.import.noQr'), color: 'error' });
 		} catch {
 			toast.add({ title: t('manage.import.noQr'), color: 'error' });
@@ -72,33 +60,14 @@
 	async function scan() {
 		busy.value = true;
 		try {
-			const found = await getDetector();
-			stream.value = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
-			await nextTick();
-			if (!video.value) return stop();
-			video.value.srcObject = stream.value;
-			await video.value.play();
-			while (stream.value) {
-				const [code] = await found.detect(video.value).catch(() => []);
-				if (code) {
-					stop();
-					return add(code.rawValue);
-				}
-				await new Promise((resolve) => setTimeout(resolve, 250));
-			}
+			await scanQr(() => video.value, add);
 		} catch {
-			stop();
 			toast.add({ title: t('manage.import.noCamera'), color: 'error' });
 		} finally {
 			busy.value = false;
 		}
 	}
-	function stop() {
-		stream.value?.getTracks().forEach((track) => track.stop());
-		stream.value = null;
-	}
 	watch(open, (value) => value || stop());
-	onBeforeUnmount(stop);
 </script>
 
 <template>

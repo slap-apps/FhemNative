@@ -190,7 +190,8 @@
 			"no-module": "This FHEM has no remote access set up.",
 			"relay-failed": "The module didn't connect to the relay.",
 			"timeout": "The test through the relay took too long.",
-			"other": "That didn't work: {message}"
+			"other": "That didn't work: {message}",
+			"bad-code": "That isn't a FhemNative remote access code."
 		},
 		"remove": "Remove remote access for this FHEM",
 		"removeHint": "the module and the account's entry, for every device",
@@ -205,7 +206,25 @@
 		"deleteTitle": "Delete installation?",
 		"deleteText": "Every device loses remote access to this FHEM, and the relay lets its module in no more. The module stays in FHEM until you delete it there or set it up again.",
 		"deleteConfirm": "Delete",
-		"instancesHint": "Your FHEM installations with remote access, three at most. Delete one whose FHEM is gone."
+		"instancesHint": "Your FHEM installations with remote access, three at most. Delete one whose FHEM is gone.",
+		"code": {
+			"share": "Set up another device",
+			"shareHint": "show a QR code with the key",
+			"shareText": "Scan the code with another of your devices, signed in with the same account, also while away.",
+			"warning": "The code holds the key to your FHEM and, if set, the FHEMWEB login. Show it only to your own devices.",
+			"copy": "Copy",
+			"copied": "Copied",
+			"join": "Add with a code",
+			"joinHint": "from a device that is set up, also while away",
+			"joinText": "On a set-up device open “Set up another device” and read the code here.",
+			"scan": "Scan with the camera",
+			"picture": "Pick a picture of the code",
+			"paste": "or paste the code",
+			"use": "Add",
+			"stop": "Camera off",
+			"noCamera": "The camera isn't available or isn't allowed.",
+			"noQr": "No QR code found in the picture."
+		}
 	},
 	"push": {
 		"title": "Notifications",
