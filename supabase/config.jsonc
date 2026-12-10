@@ -30,5 +30,15 @@
     "stripe-webhook": { "verify_jwt": false },
     // the public cancel page (§ 312k BGB) must work signed out
     "cancel-contract": { "verify_jwt": false }
+  },
+
+  "remotes": {
+    // dev: no new accounts. The repository is public and points to dev by default, and dev's Stripe sandbox gives
+    // Plus for a test card, so open sign-ups would hand out the dev relay for free. Test accounts: Supabase dashboard,
+    // Authentication → Add user.
+    "dev": {
+      "project_id": "ihysbgievdbggkxhelpe",
+      "auth": { "enable_signup": false }
+    }
   }
 }

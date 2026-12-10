@@ -453,8 +453,12 @@ Decided (2026-12-08), reviewed in `design/preview.html` (plain HTML, open in a b
    - Supabase prod (`jfxowjiklrpbaraafasi`) is set up: migrations, functions, auth config with SendGrid SMTP, all
      function secrets (restricted Stripe live key, live webhook). The cancel path was tested on prod; checkout and
      webhook are proven by the first real purchase once the app runs.
-   - Parked until the feature gaps below are closed: the two Cloudflare Pages projects, GitHub environments and
-     variables, then the launch.
+   - Keys and variables set (2026-12-10), the list in `infra/README.md`: both Pages projects' production variables,
+     the GitHub environments `dev` and `production` (variables, and `SUPABASE_ACCESS_TOKEN` as one scoped token per
+     project: Project settings read, Database, Migrations and Edge Functions read and write, nothing else). The dev
+     token tested locally with the workflow's commands: `db push --dry-run` (login role, no database password) and
+     all five functions deployed (`stripe-webhook` still without a JWT check). The workflows themselves first run
+     when this branch reaches `main`; `main` has only the Firebase workflows so far.
    - Feature gaps against the old app, closed before launch: the shared config imports again and has Test (connected,
      device, reading, valid rooms) and Transfer (writes this device's rooms to FHEM) in settings, and an import is
      pushed there too; rooms reorder by a grip in the room list while editing (a floating copy, the drop spot, the
@@ -466,6 +470,10 @@ Decided (2026-12-08), reviewed in `design/preview.html` (plain HTML, open in a b
      Firebase's records for the apex and `www`, keep the mail records, add the custom domains in Pages); check the
      FHEM update command, the app and the old links; last iOS update and App Store text (to app.fhemnative.de,
      cancel in the iPhone's settings, nothing about paying elsewhere); then delete `legacy/` and Firebase.
+     Internal notes go with the release: `MIGRATION.md` is deleted (the public repo keeps `README.md`,
+     `CONTRIBUTING.md` and `infra/README.md`), its mentions in `CLAUDE.md`, `README.md`, `settings.vue` and
+     `SiteFooter.vue` reworded, and what still matters (the public-repo rules, the compatibility rules) moved to
+     `CLAUDE.md` or `CONTRIBUTING.md`.
 10. **Plus: remote access and push** (before the launch, for the launch story; phase 9's launch waits for it):
    - Crypto first. *Done*: `packages/fhem/src/relay-crypto.ts` (`@noble/hashes`) and its Perl twin
      `fhem/FHEM/FhemNativeCrypto.pm` (core Perl only, `/dev/urandom` for nonces): cipher, per-connection session
@@ -523,9 +531,19 @@ Decided (2026-12-08), reviewed in `design/preview.html` (plain HTML, open in a b
      `stripe-portal` `upgrade: 'plus'` (the portal opens on the confirmation, same interval), entitlements
      `plus` → relay, push, supporter, the badge shows Plus. On dev: a second abo is refused (409), the switch opens
      the portal's confirmation (also for a Supporter abo cancelled to its period end: confirming renews it as Plus;
-     4,99 € a month, 2,93 € prorated that day in the test). Open: Plus in Stripe live, a code issued to a real
-     Plus user, the prod relay's Cloudflare setup (Worker, custom
-     domain, secrets) and its deploy in CI; prod gets the migration and function with the next release.
+     4,99 € a month, 2,93 € prorated that day in the test). Prod (2026-12-10): Plus copied to Stripe live
+     with the Customer Portal's switching (by the user); the four relay migrations and all five functions deployed
+     to prod Supabase, tested there in rolled-back transactions (31 relay checks, 8 cleanup cases), the cleanup job
+     scheduled; the prod relay's secrets set and its VAPID public key in `wrangler.jsonc`; the Pages project
+     `fhemnative-app` has `NUXT_PUBLIC_RELAY_URL` and `NUXT_PUBLIC_VAPID_PUBLIC_KEY`. The prod relay deployed
+     to relay.fhemnative.de (2026-12-10): it reaches prod Supabase with its secret key (a made-up module secret gets
+     401 "not paired", not 503). The relay deploys through Cloudflare's Workers Builds (main → dev, release → prod; no Cloudflare token in
+     GitHub, set up in the dashboard, infra/README.md); the release's FHEM bundle and the website's build need the
+     prod relay's variables too. Open: a code issued to a real Plus user on prod and the
+     first push there (proves the VAPID pair).
+     Dev is closed to new accounts (2026-12-10, `remotes.dev` in `supabase/config.jsonc`): the repository is public
+     and points to dev, and dev's Stripe sandbox gives Plus for a test card, so open sign-ups would have handed out
+     the dev relay. Checked: dev answers `signup_disabled`, prod still allows sign-ups.
    - App: `useEntitlement`, the relay transport in `FhemClient`, "Fernzugriff" and "Benachrichtigungen" in settings
      (set up at home, add a device), web push in the service worker, Plus on `/account`.
      *Push built (2026-12-10)*: the module's `pushRules` attribute (JSON rules: device, reading, when any/eq/ne/gt/lt,
@@ -613,7 +631,9 @@ FhemNative?" link on the start screen, the Supporter hint in the release notes.
 - License owner is Slap Apps (agreement with FHEM in place); MIT stays.
 - Subscriptions: Supporter (1,99 €/month) and Plus (4,99 €/month, 49,99 €/year; includes Supporter).
 - Plus launches with remote access (relay, end-to-end encrypted) and push notifications, before the launch.
+- No free trial for Plus.
+- Internal notes (`MIGRATION.md`) are deleted with the release.
 
 ## Open questions
 
-- A free trial for Plus (e.g. 14 days)?
+- None.

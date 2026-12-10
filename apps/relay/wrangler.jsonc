@@ -25,7 +25,7 @@
 			"durable_objects": { "bindings": [{ "name": "INSTANCE", "class_name": "Instance" }] },
 			"vars": {
 				"SUPABASE_URL": "https://jfxowjiklrpbaraafasi.supabase.co",
-				"VAPID_PUBLIC_KEY": "",
+				"VAPID_PUBLIC_KEY": "BD30m60hZDT7K-w0iLg5vI_lmBQvS86bzbwjtiDN9Wfb7PpaqG6LAYEFhk4y-5f8sc-juTaFJ60iZk1ntu-aSwc",
 				"VAPID_SUBJECT": "mailto:info@fhemnative.de"
 			}
 		}

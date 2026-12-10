@@ -1,8 +1,9 @@
 # A push to release (pnpm release, infra/README.md "A release"): tags v<version> of apps/app/package.json and creates
 # the GitHub release with the release notes (apps/app/release-notes/<version>.<de|en>.md) and the FHEM bundle as a zip,
 # for installing by hand. fhemnative.de serves the same bundle for FHEM's update command; Cloudflare Pages builds it
-# from the same push (pnpm build:prd:website). The bundle talks to prod's Supabase: the repository variables
-# NUXT_PUBLIC_SUPABASE_URL and NUXT_PUBLIC_SUPABASE_KEY of the environment `production` (public values).
+# from the same push (pnpm build:prd:website). The bundle talks to prod's Supabase and relay: the variables
+# NUXT_PUBLIC_SUPABASE_URL, NUXT_PUBLIC_SUPABASE_KEY, NUXT_PUBLIC_RELAY_URL and NUXT_PUBLIC_VAPID_PUBLIC_KEY of the
+# environment `production` (public values).
 name: Release
 
 on:
@@ -45,9 +46,13 @@ jobs:
         env:
           NUXT_PUBLIC_SUPABASE_URL: ${{ vars.NUXT_PUBLIC_SUPABASE_URL }}
           NUXT_PUBLIC_SUPABASE_KEY: ${{ vars.NUXT_PUBLIC_SUPABASE_KEY }}
+          NUXT_PUBLIC_RELAY_URL: ${{ vars.NUXT_PUBLIC_RELAY_URL }}
+          NUXT_PUBLIC_VAPID_PUBLIC_KEY: ${{ vars.NUXT_PUBLIC_VAPID_PUBLIC_KEY }}
         run: |
-          # without them the bundle would quietly ship without accounts and the Supporter subscription
-          [[ -n $NUXT_PUBLIC_SUPABASE_URL && -n $NUXT_PUBLIC_SUPABASE_KEY ]] || { echo "::error::set the production variables NUXT_PUBLIC_SUPABASE_URL and NUXT_PUBLIC_SUPABASE_KEY"; exit 1; }
+          # without them the bundle would quietly ship without accounts and subscriptions, or with dev's relay
+          for v in NUXT_PUBLIC_SUPABASE_URL NUXT_PUBLIC_SUPABASE_KEY NUXT_PUBLIC_RELAY_URL NUXT_PUBLIC_VAPID_PUBLIC_KEY; do
+            [[ -n ${!v} ]] || { echo "::error::set the production variable $v"; exit 1; }
+          done
           pnpm nx run app:build:fhem
           mkdir -p dist && cp -r apps/app/.output-fhem/public dist/fhemnative
           (cd dist && zip -qr "fhemnative-$VERSION.zip" fhemnative)
