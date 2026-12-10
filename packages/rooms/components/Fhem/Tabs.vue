@@ -16,7 +16,7 @@
 
 <template>
 	<div class="flex size-full overflow-hidden bg-elevated" :class="flow[i.tabPosition]" :style="{ borderRadius: radius }">
-		<div role="tablist" class="flex flex-none gap-1 rounded-full bg-default p-1" :class="side ? 'w-[45px] flex-col' : 'h-[45px]'" :aria-orientation="side ? 'vertical' : 'horizontal'">
+		<div role="tablist" class="flex flex-none gap-1 rounded-full bg-default p-1" :class="side ? 'w-11.25 flex-col' : 'h-11.25'" :aria-orientation="side ? 'vertical' : 'horizontal'">
 			<button
 				v-for="(container, n) in containers ?? []" :key="container.containerUID" type="button" role="tab"
 				:aria-selected="n === tab" :aria-label="String(n + 1)"

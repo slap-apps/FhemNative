@@ -122,7 +122,7 @@
 			<Transition
 				enter-active-class="transition duration-200 ease-out" enter-from-class="opacity-0 scale-90"
 				leave-active-class="transition duration-100 ease-in" leave-to-class="opacity-0" mode="out-in">
-				<g :key="mode" class="pointer-events-none origin-center tabular-nums [transform-box:view-box]">
+				<g :key="mode" class="pointer-events-none origin-center tabular-nums transform-view">
 					<!-- the numbers, then once more in the knob's text colour, visible only inside the knob -->
 					<g v-for="layer in ['face', 'knob']" :key="layer" :clip-path="layer === 'knob' ? `url(#${knob})` : undefined">
 						<template v-for="mark in marks" :key="mark.value">

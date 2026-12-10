@@ -15,7 +15,7 @@
 		<template #content>
 			<div class="relative px-5 pt-6 pb-1 text-center">
 				<span class="absolute top-2.5 left-1/2 h-1 w-9.5 -translate-x-1/2 rounded-full bg-accented"/>
-				<h2 class="text-[22px] font-medium tracking-tight break-words">{{ title }}</h2>
+				<h2 class="text-[22px] font-medium tracking-tight wrap-break-word">{{ title }}</h2>
 				<p v-if="subtitle" class="mt-1 text-[13px] text-muted">{{ subtitle }}</p>
 			</div>
 			<component :is="as" class="mx-auto mt-3 flex w-full max-w-md flex-col gap-3 px-1.5" @submit.prevent="emit('submit')">

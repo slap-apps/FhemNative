@@ -34,7 +34,7 @@ export default defineAppConfig({
 			},
 			compoundVariants: [
 				// 48 × 28 with 3px around the 20px knob: 48 − 2 (border) − 6 (padding) leaves 40, so xl's 20px travel fits
-				{ size: 'xl', class: { base: 'w-12 border p-[3px]', container: 'h-7' } },
+				{ size: 'xl', class: { base: 'w-12 border p-0.75', container: 'h-7' } },
 			],
 		},
 		// text fields and selects: a filled box on the page colour with soft corners, no outline; focus draws the primary

@@ -39,7 +39,7 @@
 
 <template>
 	<!-- contain: layout makes the box the reference of the overlays' fixed positions -->
-	<div ref="box" class="relative flex h-full flex-col [contain:layout]">
+	<div ref="box" class="relative flex h-full flex-col contain-[layout]">
 		<component :is="lines" class="w-full flex-none" :class="page ? '' : 'px-4'">
 			<header class="flex h-18 flex-none items-center gap-3 pl-1">
 				<NuxtLink :to="localePath('/')" :aria-label="t('demo.home')"><LogoMark class="size-8 flex-none text-primary"/></NuxtLink>

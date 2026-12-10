@@ -176,11 +176,11 @@
 			<FhemState v-else state="unknown" :label="component.name"/>
 		</div>
 		<!-- selected: a light primary veil on top of the frame -->
-		<div v-if="selected" class="pointer-events-none absolute inset-0 z-[998] rounded-[14px] bg-primary/12"/>
+		<div v-if="selected" class="pointer-events-none absolute inset-0 z-998 rounded-[14px] bg-primary/12"/>
 		<template v-if="selected && editor.selection.value.length === 1">
 			<button
 				v-for="corner in corners" :key="corner.class" type="button" :aria-label="$t('editor.resize')"
-				class="absolute z-[999] size-5 touch-none rounded-full border-2 border-(--ui-bg) bg-primary" :class="[corner.class, corner.cursor]"
+				class="absolute z-999 size-5 touch-none rounded-full border-2 border-(--ui-bg) bg-primary" :class="[corner.class, corner.cursor]"
 				@pointerdown.prevent="claim($event) && begin($event, corner)"/>
 		</template>
 	</div>

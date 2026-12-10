@@ -38,7 +38,7 @@
 		<UIcon
 			:name="iconName(on ? i.iconOn : i.iconOff)"
 			class="absolute transition-all duration-300"
-			:class="[showIndicator ? `size-[82%] ${corner[1]}` : 'inset-0 size-full', glow && '[filter:var(--fn-glow)]']"
+			:class="[showIndicator ? `size-[82%] ${corner[1]}` : 'inset-0 size-full', glow && 'filter-(--fn-glow)']"
 			:style="{ color, transform: `rotate(${i.rotation}deg)` }"/>
 		<span
 			v-if="showIndicator"

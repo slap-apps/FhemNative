@@ -39,7 +39,7 @@
 			<p class="leading-tight font-medium text-(--label,var(--ui-text-highlighted)) tabular-nums" :style="{ fontSize: `min(${i.textSize}px, 22cqmin)` }">
 				{{ value }}{{ i.labelExtension }}
 			</p>
-			<p class="max-w-[60cqmin] truncate text-[length:max(0.75rem,6cqmin)] text-(--sub,var(--ui-text-muted))">{{ label }}</p>
+			<p class="max-w-[60cqmin] truncate text-[max(0.75rem,6cqmin)] text-(--sub,var(--ui-text-muted))">{{ label }}</p>
 		</div>
 	</ArcDial>
 </template>

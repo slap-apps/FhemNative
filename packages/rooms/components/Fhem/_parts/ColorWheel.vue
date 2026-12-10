@@ -111,7 +111,7 @@
 				class="ml-auto flex-none rounded-full" color="neutral" variant="soft" size="lg" :aria-label="$t('fhemUi.favorite')" :aria-pressed="isFav"
 				:icon="isFav ? 'i-lucide-star-off' : 'i-lucide-star'" @click="toggleFav"/>
 		</div>
-		<div class="min-h-0 flex-1 [container-type:size]">
+		<div class="min-h-0 flex-1 @container-size">
 			<div class="relative mx-auto aspect-square w-[min(100cqw,100cqh)]" data-vaul-no-drag>
 				<!-- lightness ring: a 5 % band -->
 				<div

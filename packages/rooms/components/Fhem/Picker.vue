@@ -30,7 +30,7 @@
 <template>
 	<FhemState v-if="fhem.state.value !== 'ready'" :state="fhem.state.value" :label="i.device"/>
 	<button
-		v-else type="button" class="grid size-full place-items-center overflow-hidden transition-colors [container-type:size]"
+		v-else type="button" class="grid size-full place-items-center overflow-hidden transition-colors @container-size"
 		:class="on ? 'bg-primary text-(--fn-on-primary)' : 'bg-elevated text-highlighted'"
 		:style="{ borderRadius: radius, background: (on ? i.backgroundColorOn : i.backgroundColorOff) || undefined, color: (on ? i.iconColorOn : i.iconColorOff) || undefined }"
 		:aria-label="i.headline || 'Picker'" :aria-expanded="open" @click="open = !open">
@@ -45,7 +45,7 @@
 			<div class="relative px-5 pt-6 pb-1 text-center">
 				<span class="absolute top-2.5 left-1/2 h-1 w-9.5 -translate-x-1/2 rounded-full bg-accented"/>
 				<UButton v-if="editing" icon="i-lucide-x" color="neutral" variant="soft" class="absolute top-3 right-3" :aria-label="$t('editor.close')" @click="open = false"/>
-				<h2 v-if="i.headline" class="text-[22px] font-medium tracking-tight break-words">{{ i.headline }}</h2>
+				<h2 v-if="i.headline" class="text-[22px] font-medium tracking-tight wrap-break-word">{{ i.headline }}</h2>
 			</div>
 			<div class="relative mx-auto overflow-y-auto" :style="area">
 				<!-- its own right-click menu: the room's one doesn't reach into the sheet -->

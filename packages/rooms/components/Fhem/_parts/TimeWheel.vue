@@ -130,7 +130,7 @@
 <template>
 	<div
 		role="spinbutton" tabindex="0" :aria-label="label" :aria-valuetext="valueAt(centre)"
-		class="relative w-20 cursor-grab touch-none overflow-hidden select-none [mask-image:linear-gradient(transparent,rgb(0_0_0/.3)_16%,#000_42%,#000_58%,rgb(0_0_0/.3)_84%,transparent)] focus-visible:outline-2 focus-visible:outline-primary active:cursor-grabbing"
+		class="relative w-20 cursor-grab touch-none overflow-hidden select-none mask-[linear-gradient(transparent,rgb(0_0_0/.3)_16%,#000_42%,#000_58%,rgb(0_0_0/.3)_84%,transparent)] focus-visible:outline-2 focus-visible:outline-primary active:cursor-grabbing"
 		:style="{ height: `${height}px` }"
 		@pointerdown="down" @pointermove="move" @pointerup="up" @pointercancel="up" @wheel.prevent="wheel"
 		@keydown.up.prevent="step(-1)" @keydown.down.prevent="step(1)">

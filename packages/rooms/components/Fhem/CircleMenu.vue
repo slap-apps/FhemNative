@@ -40,7 +40,7 @@
 
 <template>
 	<FhemState v-if="fhem.state.value !== 'ready'" :state="fhem.state.value" :label="i.device"/>
-	<div v-else ref="root" class="relative size-full [container-type:size]">
+	<div v-else ref="root" class="relative size-full @container-size">
 		<!-- the items wait behind the button -->
 		<button
 			v-for="(item, n) in items" :key="n" type="button"

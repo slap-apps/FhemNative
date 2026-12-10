@@ -30,7 +30,7 @@
 <template>
 	<FhemState v-if="fhem.state.value !== 'ready'" :state="fhem.state.value" :label="i.device"/>
 	<button
-		v-else type="button" class="grid size-full place-items-center overflow-hidden transition-colors [container-type:size]"
+		v-else type="button" class="grid size-full place-items-center overflow-hidden transition-colors @container-size"
 		:class="on ? 'bg-primary text-(--fn-on-primary)' : 'bg-elevated text-highlighted'"
 		:style="{ borderRadius: radius, background: (on ? i.backgroundColorOn : i.backgroundColorOff) || undefined, color: (on ? i.iconColorOn : i.iconColorOff) || undefined }"
 		:aria-label="i.headline || 'Popup'" :aria-expanded="open" @click="open = !open">

@@ -15,14 +15,14 @@
 		v-model:open="open" side="right" :title="title" :description="subtitle" :close="false"
 		:modal="!belowHeader" :overlay="!belowHeader" :dismissible="!belowHeader"
 		:ui="{
-			content: ['z-70 sm:max-w-md bg-elevated ring-0 pb-[env(safe-area-inset-bottom)]', belowHeader ? 'top-[calc(4.5rem+env(safe-area-inset-top))] sm:rounded-tl-[32px] shadow-[-10px_0_30px_-12px_rgb(0_0_0/0.45)]' : 'sm:rounded-l-[32px] pt-[env(safe-area-inset-top)]'].join(' '),
+			content: ['z-70 sm:max-w-md bg-elevated ring-0 pb-[env(safe-area-inset-bottom)]', belowHeader ? 'top-[calc(4.5rem+env(safe-area-inset-top))] sm:rounded-tl-4xl shadow-[-10px_0_30px_-12px_rgb(0_0_0/0.45)]' : 'sm:rounded-l-4xl pt-[env(safe-area-inset-top)]'].join(' '),
 			overlay: 'z-70 bg-(--ui-bg)/50',
 		}">
 		<template #content>
 			<component :is="as" class="flex h-full min-h-0 flex-col" @submit.prevent="emit('submit')">
 				<div class="flex flex-none items-start gap-3 px-6 pt-6 pb-3">
 					<div class="min-w-0 flex-1">
-						<h2 class="text-[22px] font-medium tracking-tight break-words">{{ title }}</h2>
+						<h2 class="text-[22px] font-medium tracking-tight wrap-break-word">{{ title }}</h2>
 						<p v-if="subtitle" class="mt-0.5 text-[13px] text-muted">{{ subtitle }}</p>
 					</div>
 					<UButton v-if="!belowHeader" icon="i-lucide-x" color="neutral" variant="soft" :aria-label="closeLabel" @click="open = false"/>

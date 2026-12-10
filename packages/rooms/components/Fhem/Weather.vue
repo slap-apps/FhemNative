@@ -54,7 +54,7 @@
 
 <template>
 	<FhemState v-if="fhem.state.value !== 'ready'" :state="fhem.state.value" :label="i.device"/>
-	<div v-else-if="i.displayType === 'cards'" class="flex size-full snap-x snap-mandatory gap-2.5 overflow-x-auto select-none [scrollbar-width:none]">
+	<div v-else-if="i.displayType === 'cards'" class="flex size-full snap-x snap-mandatory gap-2.5 overflow-x-auto select-none scrollbar-none">
 		<div v-for="(d, n) in days" :key="n" class="flex size-full flex-none snap-start flex-col items-center justify-between gap-2 rounded-2xl bg-elevated p-3 text-center">
 			<b class="text-sm font-medium text-highlighted">{{ d.date }}</b>
 			<img v-if="d.icon" :src="d.icon" alt="" class="min-h-0 w-1/2 max-w-37.5 min-w-12.5 object-contain">
@@ -64,7 +64,7 @@
 	</div>
 	<div v-else class="flex size-full flex-col gap-2.5 overflow-hidden select-none">
 		<PillToggle v-if="i.displayType === 'details'" v-model="kind" :options="kinds" class="self-start"/>
-		<div ref="scroller" class="flex min-h-0 flex-1 snap-x snap-mandatory overflow-x-auto [scrollbar-width:none]" @scroll.passive="onScroll">
+		<div ref="scroller" class="flex min-h-0 flex-1 snap-x snap-mandatory overflow-x-auto scrollbar-none" @scroll.passive="onScroll">
 			<div v-for="(d, n) in days" :key="n" class="size-full flex-none snap-start">
 				<svg v-if="charts[n]" class="size-full overflow-visible" :viewBox="`0 0 ${width} ${height}`" role="img" :aria-label="d.date">
 					<defs>
@@ -85,12 +85,12 @@
 					</g>
 					<path :d="charts[n]!.area" :fill="`url(#${id}-${n})`"/>
 					<path
-						:d="charts[n]!.line" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="[filter:var(--fn-glow)]"
+						:d="charts[n]!.line" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="filter-(--fn-glow)"
 						:style="{ stroke: color[shown] }"/>
 				</svg>
 			</div>
 		</div>
-		<div class="flex flex-none gap-1 overflow-x-auto [scrollbar-width:none]">
+		<div class="flex flex-none gap-1 overflow-x-auto scrollbar-none">
 			<button
 				v-for="(d, n) in days" :key="n" type="button" class="flex min-w-14 flex-1 flex-col items-center gap-0.5 rounded-2xl px-1.5 py-2 transition-colors"
 				:class="n === day ? 'bg-elevated' : 'hover:bg-elevated/60'" :aria-pressed="n === day" @click="show(n)">

@@ -148,7 +148,7 @@
 </script>
 
 <template>
-	<div class="relative size-full select-none [container-type:size]">
+	<div class="relative size-full select-none @container-size">
 		<svg
 			ref="svg" viewBox="0 0 200 200" class="absolute inset-0 size-full rounded-full outline-none focus-visible:ring-2 focus-visible:ring-primary"
 			role="slider" tabindex="0" :aria-label="label" :aria-valuemin="min" :aria-valuemax="max" :aria-valuenow="model" :aria-valuetext="valueText"
@@ -164,7 +164,7 @@
 			<path :d="track" fill="none" :stroke-width="thickness" stroke-linecap="round" class="stroke-(--dial-track,var(--ui-bg-accented))"/>
 			<path
 				:d="track" fill="none" :stroke-width="thickness" stroke-linecap="round" pathLength="100"
-				class="[filter:var(--fn-glow-soft)]" :class="{ 'transition-[stroke-dasharray] duration-300': !dragging }"
+				class="filter-(--fn-glow-soft)" :class="{ 'transition-[stroke-dasharray] duration-300': !dragging }"
 				:style="{ stroke: gradient ? `url(#${id})` : 'var(--ui-primary)', strokeDasharray: `${f * 100} 200` }"/>
 			<line
 				v-for="(t, n) in ticks" :key="n" :x1="t.x1" :y1="t.y1" :x2="t.x2" :y2="t.y2" stroke-width="1.5" stroke-linecap="round"

@@ -40,7 +40,7 @@
 	}
 	// the drop spot: the row's place, outlined, while its copy follows the pointer. The grips carry data-vaul-no-drag: in
 	// the dock's sheet, dragging one moves the room, not the sheet
-	const spot = (list: Room[], index: number) => (reorder.isActive(list, index) ? 'rounded-[18px] outline-2 -outline-offset-4 outline-dashed outline-primary/60 bg-primary/5 [&>*]:invisible' : '');
+	const spot = (list: Room[], index: number) => (reorder.isActive(list, index) ? 'rounded-[18px] outline-2 -outline-offset-4 outline-dashed outline-primary/60 bg-primary/5 *:invisible' : '');
 </script>
 
 <template>

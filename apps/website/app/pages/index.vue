@@ -41,7 +41,7 @@
 
 			<div class="mx-auto flex flex-col items-center gap-4">
 				<!-- the shape of a phone at every size: the rooms are laid out in percent of its height, so a shorter frame squashes them -->
-				<div class="aspect-[1/2] w-[min(360px,calc(100vw-2rem))] overflow-hidden rounded-[48px] border-[10px] border-elevated bg-default shadow-2xl shadow-black/40">
+				<div class="aspect-1/2 w-[min(360px,calc(100vw-2rem))] overflow-hidden rounded-[48px] border-10 border-elevated bg-default shadow-2xl shadow-black/40">
 					<ClientOnly>
 						<DemoRooms/>
 						<template #fallback>

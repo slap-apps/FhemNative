@@ -29,7 +29,7 @@
 	<FhemState v-if="fhem.state.value !== 'ready'" :state="fhem.state.value" :label="i.device"/>
 	<button
 		v-else type="button" :aria-label="i.iconOnly ? label : undefined"
-		class="flex size-full items-center justify-between gap-2 overflow-hidden rounded-[26px] bg-elevated px-3 text-left transition-colors [container-type:size] active:bg-accented"
+		class="flex size-full items-center justify-between gap-2 overflow-hidden rounded-[26px] bg-elevated px-3 text-left transition-colors @container-size active:bg-accented"
 		:style="{ borderRadius: radius, backgroundColor: pick(i.buttonColors) }" @click="press">
 		<span v-if="!i.iconOnly" class="truncate text-[15px] font-medium text-highlighted" :style="{ color: pick(i.labelColors) }">{{ label }}</span>
 		<UIcon
