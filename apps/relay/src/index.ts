@@ -7,8 +7,9 @@
 //   /v1/app/<instance>   the app: subprotocols `fhemnative.v1` and `fhemnative.auth.<Supabase access token>` (browsers
 //                        can't set headers on a websocket); the user must own the instance
 //
-// Both need the owner's FhemNative Plus (402). Answers: 400 bad request, 401 not paired / not signed in, 402 no Plus,
-// 404 no such instance (also for someone else's), 426 not a websocket, 503 the backend didn't answer.
+// Both need the owner's FhemNative Plus (402) and wss (403 over plain ws://). Answers: 400 bad request, 401 not paired /
+// not signed in, 402 no Plus, 403 not wss, 404 no such instance (also for someone else's), 426 not a websocket, 503 the
+// backend didn't answer.
 // Never logged: Authorization, X-FhemNative-Pairing, the protocol header (they carry secrets and tokens).
 import { claim, hasPlus, instanceOf, sha256hex, touchInstance, userOf, type Env } from './supabase';
 
@@ -64,6 +65,9 @@ export default {
 		if (url.pathname === '/') return text(200, 'FhemNative relay');
 		const route = url.pathname.match(/^\/v1\/(fhem|app)\/([A-Za-z0-9_-]{8,64})$/);
 		if (!route) return text(404, 'not found');
+		// wss only: over ws:// the module's secret and the app's token would cross the internet readable (a relayUrl
+		// set to ws:// by hand); wrangler dev (NO_JURISDICTION, see below) runs on plain http
+		if (url.protocol !== 'https:' && env.NO_JURISDICTION !== '1') return text(403, 'wss only');
 		if (request.headers.get('upgrade')?.toLowerCase() !== 'websocket') return text(426, 'websocket only');
 		const [, role, id] = route as [string, 'fhem' | 'app', string];
 		try {
