@@ -16,6 +16,9 @@
 	"scripts": {
 		"test": "vitest run"
 	},
+	"dependencies": {
+		"@noble/hashes": "catalog:crypto"
+	},
 	"devDependencies": {
 		"vitest": "catalog:testing"
 	}

@@ -1,5 +1,5 @@
 // Puts the FHEM bundle on the website: the files of `nx run app:build:fhem` (apps/app/.output-fhem/public) go to
-// <site>/fhem/www/fhemnative/, and <site>/fhem/controls_fhemnative.txt lists them the way FHEM's own update file does
+// <site>/fhem/www/fhemnative/, the relay module and its crypto (fhem/FHEM/*.pm) to <site>/fhem/FHEM/, and <site>/fhem/controls_fhemnative.txt lists them the way FHEM's own update file does
 // (https://fhem.de/fhemupdate/controls_fhem.txt): `UPD <date> <bytes> ./<path>`, paths relative to the controls file,
 // which FHEM mirrors into its installation (www/fhemnative/ is served at /fhem/fhemnative/). So
 //   update all https://fhemnative.de/fhem/controls_fhemnative.txt
@@ -21,6 +21,8 @@ const target = join(site, 'fhem/www/fhemnative');
 rmSync(join(site, 'fhem'), { recursive: true, force: true });
 mkdirSync(target, { recursive: true });
 cpSync(bundle, target, { recursive: true });
+mkdirSync(join(site, 'fhem/FHEM'));
+for (const name of readdirSync('fhem/FHEM').filter((n) => n.endsWith('.pm'))) cpSync(join('fhem/FHEM', name), join(site, 'fhem/FHEM', name));
 
 // the commit's date in FHEM's format, 2026-12-09_17:45:11 (UTC)
 const committed = new Date(Number(execSync('git log -1 --format=%ct').toString().trim()) * 1000);
@@ -33,7 +35,7 @@ const files = [];
 		if (statSync(path).isDirectory()) walk(path);
 		else files.push(path);
 	}
-})(target);
+})(join(site, 'fhem'));
 const lines = files.map((path) => `UPD ${date} ${statSync(path).size} ./${relative(join(site, 'fhem'), path)}`);
 writeFileSync(join(site, 'fhem/controls_fhemnative.txt'), `${lines.join('\n')}\n`);
 

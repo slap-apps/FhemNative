@@ -81,6 +81,20 @@ export function useEditor() {
 		history.value = [...history.value.slice(0, at.value + 1), snapshot];
 		at.value = history.value.length - 1;
 	}
+	/** the rooms in a new order (by UID), dragged in the room list; one undo step */
+	function reorderRooms(uids: string[]) {
+		const byUID = new Map(draft.value.map((room) => [room.UID, room]));
+		draft.value = [...uids.map((uid) => byUID.get(uid)!).filter(Boolean), ...draft.value.filter((room) => !uids.includes(room.UID))];
+		commit();
+	}
+	/** a group's rooms (its groupRooms, by room ID) in a new order; one undo step */
+	function reorderGroup(uid: string, ids: number[]) {
+		const group = draft.value.find((room) => room.UID === uid);
+		if (!group) return;
+		const entries = (group.groupRooms ?? []) as { ID?: number }[];
+		group.groupRooms = ids.map((id) => entries.find((entry) => entry?.ID === id)).filter(Boolean);
+		commit();
+	}
 	function jump(to: number) {
 		if (to < 0 || to >= history.value.length) return;
 		at.value = to;
@@ -290,7 +304,7 @@ export function useEditor() {
 		select, clearSelection, selectAll,
 		snap, place,
 		remove, copy, paste, duplicate, sendTo, group, ungroup,
-		addComponent, updateComponent, saveRoom, deleteRoom,
+		addComponent, updateComponent, saveRoom, deleteRoom, reorderRooms, reorderGroup,
 		panels,
 		/** a Popup/Picker calls this with its open state while editing */
 		containerOpen: (open: boolean) => (openContainers.value = Math.max(0, openContainers.value + (open ? 1 : -1))),

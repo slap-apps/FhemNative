@@ -27,7 +27,8 @@
 		"components": "Keine Komponenten | Eine Komponente | {n} Komponenten",
 		"edit": "{name} bearbeiten",
 		"new": "Neuer Raum",
-		"close": "Schließen"
+		"close": "Schließen",
+		"move": "{name} verschieben"
 	},
 	"settings": {
 		"title": "Einstellungen",
@@ -60,6 +61,8 @@
 		"import": "Räume importieren",
 		"importHint": "Export-Datei auswählen, auch aus der alten App",
 		"version": "Version {version}",
+		"log": "Log exportieren",
+		"logHint": "Verbindungsmeldungen und Fehler, für einen Fehlerbericht",
 		"releaseNotes": "Neuigkeiten",
 		"releaseNotesHint": "Was sich in dieser Version geändert hat",
 		"navigation": "Navigation",
@@ -68,7 +71,20 @@
 		"dock": "Leiste",
 		"menu": "Menü",
 		"demo": "Demo ausprobieren",
-		"demoHint": "Alle Komponenten an einem simulierten FHEM, deine Räume bleiben unberührt"
+		"demoHint": "Alle Komponenten an einem simulierten FHEM, deine Räume bleiben unberührt",
+		"about": "Infos",
+		"docs": "Hilfe und Docs",
+		"docsHint": "Einrichten, Editor, Fehlerbehebung auf fhemnative.de",
+		"source": "Quellcode",
+		"sourceHint": "FhemNative auf GitHub, quelloffen unter MIT-Lizenz",
+		"imprint": "Impressum",
+		"privacy": "Datenschutz",
+		"terms": "AGB",
+		"madeBy": "Mit {heart} gemacht von {slap}",
+		"love": "Liebe",
+		"forum": "FHEM-Forum",
+		"forumHint": "Fragen und Austausch im FhemNative-Board",
+		"trademark": "Hinweis zur Markennutzung"
 	},
 	"palettes": {
 		"glut": "Glut",
@@ -104,7 +120,25 @@
 		"wrongType": "Die Datei enthält einzelne Komponenten, keine Räume."
 	},
 	"sharedConfig": {
-		"invalid": "Die geteilte Konfiguration in FHEM ist ungültig."
+		"invalid": "Die geteilte Konfiguration in FHEM ist ungültig.",
+		"test": "Testen",
+		"transfer": "Übertragen",
+		"transferTitle": "Keine Räume übertragen? | Einen Raum nach FHEM übertragen? | {n} Räume nach FHEM übertragen?",
+		"transferText": "Das Reading {reading} von {device} wird mit den Räumen dieses Geräts überschrieben. Alle Geräte mit dieser geteilten Konfiguration übernehmen sie.",
+		"sent": "Räume nach FHEM übertragen",
+		"notSent": "Nicht übertragen: keine Verbindung zu FHEM",
+		"check": {
+			"connected": "Mit FHEM verbunden",
+			"device": "Gerät {device} gefunden",
+			"reading": "Reading {reading} vorhanden",
+			"valid": "Gültige Räume im Reading: {n}"
+		},
+		"fix": {
+			"connected": "Prüfe das Verbindungsprofil.",
+			"device": "Lege es in FHEM an: define {device} dummy",
+			"reading": "Noch leer: in FHEM attr {device} readingList {reading}, dann hier Übertragen.",
+			"valid": "Das Reading enthält keine Räume von FhemNative. Übertragen überschreibt es."
+		}
 	},
 	"release": {
 		"title": "Neu in FhemNative {version}",

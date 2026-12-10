@@ -39,8 +39,8 @@ FhemNative/
 │  ├─ fhem/         @org/fhem     framework-free TS: types, both connection protocols, demo backend (vitest)
 │  ├─ ui/           @org/ui       Nuxt layer: FhemNative design system (theme.css, app.config.ts), shared components, i18n base
 │  └─ rooms/        @org/rooms    Nuxt layer: room canvas, the 28 FHEM components, their definitions, icons, demo data
-│  └─ relay/        (later, if chosen) Cloudflare Worker + Durable Objects for remote access
-├─ fhem/            (later, if chosen) the FHEM relay module, shipped through controls_fhemnative.txt
+│  └─ relay/        Cloudflare Worker + Durable Objects for remote access and push (phase 10)
+├─ fhem/            98_FhemNativeRelay.pm, shipped through controls_fhemnative.txt (phase 10)
 ├─ supabase/        migrations + Edge Functions (accounts, Stripe), as in Smart-Sprinkler
 ├─ infra/           environments.json (dev/prod refs), env.sh, README.md (setup, release, secrets)
 ├─ tools/           sb.sh, release script, FHEM bundle builder
@@ -125,15 +125,16 @@ Slap Apps is a company, so there are no donations: the old support memberships b
   - Stripe Tax for VAT (OSS), Stripe-generated invoices, prices and products defined in Stripe, not in code.
 - **App**: one composable `useEntitlement(feature)` that answers from the signed-in user's subscription, cached
   with its period end so the FHEM bundle keeps working offline until then. Paid features check only through it.
-- **Two kinds of subscription** (prices live in Stripe, not in code; at launch only Supporter is offered):
-  - **Supporter**: what users paid for so far (1.99 €/month, optional). No features, maybe a badge in the app.
-  - **Plus**: the paid features. May include Supporter.
+- **Two kinds of subscription** (prices live in Stripe, not in code; both offered at launch):
+  - **Supporter**: what users paid for so far (1,99 €/month, optional). No features, a badge in the app.
+  - **Plus**: remote access and push notifications, 4,99 €/month or 49,99 €/year (gross, VAT included). Includes
+    the Supporter badge; a Supporter can switch to Plus in the Customer Portal.
 - **Paid features are what a server does for you.** In a public MIT repo any client-only check can be patched out,
-  so the features worth charging for run on our side, where the check is real. Candidates, first one undecided:
-  - **Remote access relay** (strongest candidate, see below)
-  - cloud backup and sync of rooms across devices and FHEM instances (the reading-based shared config stays free)
-  - push notifications triggered by FHEM events (FHEM calls a webhook, an Edge Function sends web push)
-  - extra design themes / component packs (client-side only, so a soft gate; accepted as such)
+  so the features worth charging for run on our side, where the check is real. Plus starts with the first two:
+  - **remote access** through our relay (see below)
+  - **push notifications** triggered by FHEM events (see below)
+  - later candidates: cloud backup and sync of rooms across devices and FHEM instances (the reading-based shared
+    config stays free); extra design themes / component packs (client-side only, so a soft gate)
 - **Legal**: AGB, Widerrufsbelehrung for digital services, privacy update (Stripe, Supabase, relay), imprint as Slap Apps.
   All legal texts live on slap-apps.de, not on fhemnative.de: the website footer and the app's settings link to them
   directly: `/impressum`, `/datenschutz#zusatz-fhemnative`, and `/agb-fhemnative` (consumer terms with the
@@ -146,22 +147,76 @@ Slap Apps is a company, so there are no donations: the old support memberships b
   app.fhemnative.de; there is no automatic move to Stripe. The iOS update only points to the new app and does not
   mention paying outside the App Store, so it passes review.
 
-### Candidate: remote access relay
+### Plus: remote access and push
 
-Users control FHEM over the mobile network without opening ports, DynDNS or certificates. It also removes the
-`wss://` requirement for the hosted PWA, since the app talks only to our relay.
+Users control FHEM over the mobile network without opening ports, DynDNS or certificates, and get push
+notifications from FHEM events. It also removes the `wss://` requirement for the hosted PWA away from home.
 
-- **FHEM side**: a small FHEM module (Perl, e.g. `98_FhemNativeRelay.pm`) that opens an *outbound* websocket to the
-  relay and passes messages to the local FHEM. Installed and updated through the same `controls_fhemnative.txt`.
-  Fits the agreement with FHEM; no extra software on the user's machine.
-- **Relay**: a Cloudflare Worker with one Durable Object per FHEM instance (websockets with hibernation, cheap when
-  idle). New project `apps/relay`, deployed with the same `main`/`release` flow.
-- **Auth**: the app sends the user's Supabase token, the FHEM module a per-instance key created in the app when
-  pairing. The relay checks `useEntitlement('relay')` on our side, so the gate is real.
-- **Privacy**: the relay sees every command to someone's home. Decide before building: end-to-end encryption
-  between app and module (the relay only forwards bytes) or a clear statement in the privacy policy. E2E is the
-  better selling point and keeps us out of the data.
-- **Limits**: rate limits and a message size cap per instance; the relay never stores messages.
+- **FHEM side**: one small FHEM module, `98_FhemNativeRelay.pm`, shipped through the same `controls_fhemnative.txt`
+  as the bundle. Something has to run in the home network and connect *out*; a FHEM module needs no extra software,
+  and the app installs it: while at home and connected, "Fernzugriff einrichten" runs
+  `update all https://fhemnative.de/fhem/controls_fhemnative.txt` (FHEM runs it in the background: wait until the
+  files are there), `reload 98_FhemNativeRelay` (FHEM only knows modules it saw at start), `define`,
+  `set … pair <code>` and `get … key` over its connection, then `save` with the user's consent. No terminal, no
+  fhem.cfg editing.
+- **A pipe, not a second protocol**: the module opens an outbound websocket to the relay (connect and TLS through
+  FHEM's `HttpUtils`, the frames its own: `DevIo` merges messages) and, for each app that connects through it, a
+  websocket to FHEMWEB on localhost, with the app's login. It passes the messages both ways, so the app's
+  `FhemClient` runs unchanged over a relay transport and FHEMWEB's own checks (allowed, basicAuth) apply. The wire
+  format (channels, OPEN/DATA/CLOSE/PUSH) is described at the top of the module.
+- **Relay**: a Cloudflare Worker with one Durable Object per FHEM instance (websocket hibernation: an idle FHEM link
+  costs nothing). New project `apps/relay`, deployed with the same `main`/`release` flow. Rate limit and message size
+  cap per instance; nothing stored.
+- **Auth**: the app sends its Supabase token; the relay checks Plus on our side, so the gate is real. The module
+  sends its own per-instance secret (`relay_instances` in Supabase: owner, name, hash of the secret).
+- **Pairing without secrets on a command line** (FHEM logs every command at verbose 5, and logs get posted in the
+  forum): the app gets a single-use, short-lived pairing code for a new instance and sends `set … pair <code>`; the
+  module makes its own relay secret and end-to-end key (kept with `setKeyValue`, not in fhem.cfg) and claims the code
+  on its first connection (header `X-FhemNative-Pairing`), after which the relay knows it by the secret. The app
+  reads the key with `get … key` (the output isn't logged). Another device gets the key the same way while at home,
+  or from a paired device by QR code.
+- **End-to-end encrypted**: the relay forwards bytes it can't read. Built only from what core
+  Perl has (`Digest::SHA`): HMAC-SHA256 in counter mode as the cipher, encrypt-then-MAC with a separate key, a nonce
+  and counter per message against replays; `@noble/hashes` on the app's side. The vitest runs the Perl twin too,
+  and a review before launch.
+- **Push**: the user defines notifications in the app (device, reading, condition, text); the app writes them to the
+  module (an attribute such as `pushRules`, JSON, saved in fhem.cfg), and the module watches the events itself
+  (NotifyFn), so the rules work while the app is closed and device names never reach our servers. A match goes as a
+  sealed PUSH through the relay link; the Worker delivers Web Push (VAPID) to the owner's subscribed devices
+  (`push_subscriptions` in Supabase), and the service worker decrypts it, so the Worker doesn't read it either.
+  `set <relay> push "<title>" "<text>"` stays for notify/DOIF. On iPhones only once the app is on the home screen
+  (iOS 16.4+).
+- **What the relay, backend and app must enforce** (from the security review of the crypto and the module; the
+  crypto itself was found sound):
+  - Instance auth: look the instance up by the id in the path, compare SHA-256 of the secret in constant time; one
+    FHEM socket per instance (a new authenticated one replaces the old); never log `Authorization` or
+    `X-FhemNative-Pairing`. Send nothing to the module before its HELLO.
+  - Pairing codes: ≥ 128 bit random, single use, ≤ 10 min, issued only to a signed-in Plus user and bound to the
+    owner and a server-made instance id; consumed atomically; a repeated claim with the same secret hash succeeds
+    (the 101 can get lost); re-pairing replaces the hash and drops the old FHEM socket. The app checks one round trip
+    after pairing (a code read from a log and claimed first shows up there).
+  - Plus gate: checked on every FHEM connect (402), every app connect and every push; Supabase JWTs verified
+    (signature, expiry, owner = `relay_instances.owner`), long-lived app sockets re-validated; on cancellation or
+    expiry (Stripe webhook → backend → Durable Object) all sockets of the instance closed, or re-checked
+    periodically, as hibernated sockets live for days.
+  - Abuse: caps on instances per account, app sockets per instance and per user, and messages and bytes per instance
+    per day (a patched module and app make the relay a generic tunnel; quotas are the real limit). The module's
+    16-channel cap is client-side.
+  - Channels: the relay assigns channel ids and writes the type/channel header itself; an app only ever reaches its
+    own channel and never sends OPEN or CLOSE for another; channels FHEM doesn't answer within seconds are dropped.
+  - Push: only from an authenticated FHEM socket, rate-limited per instance, size within Web Push limits, only to
+    the owner's subscriptions.
+  - Framing: messages ≤ 8 MB (the module's limit; check the platform's websocket limit for big `jsonlist2`),
+    backpressure instead of unbounded buffers.
+  - App: a fresh session per connection, closed on the first failed frame (the session locks itself); a heartbeat
+    (empty frame) every 15 s and closing when FHEM's stop for 45 s, so a held-back command can't arrive late; the
+    connect request's path percent-encoded (printable ASCII only); push messages older than a few minutes or seen
+    before are dropped; the key kept like a password, and its QR code treated as one.
+  - Accepted limits: no forward secrecy (the key plus recorded relay traffic opens past sessions, so a leaked key
+    means re-pairing); the relay sees message sizes and timing; `get … key` works for every FHEMWEB client that may
+    run `get`. Self-hosting the open-source relay is possible and accepted: it doesn't use our servers.
+- **Costs**: about 0,10 € per Plus user and month on Cloudflare (Workers paid plan 5 $/month for the account);
+  the rest of the price goes to VAT, Stripe and us.
 
 ## Public repo: what is public, what stays ours
 
@@ -380,13 +435,52 @@ Decided (2026-12-08), reviewed in `design/preview.html` (plain HTML, open in a b
      `pnpm build:prd:website`, publishes the bundle under `/fhem/` with `controls_fhemnative.txt` in the format of
      FHEM's own update file), forwards of the old site's addresses (`apps/website/public/_redirects`), the 5.0.0
      release notes; `infra/README.md` as a short reference (release, where things are configured).
-   - Waiting for the accounts: Supabase prod project (SMTP, secrets), Stripe live webhook, the two Cloudflare Pages
-     projects, GitHub environments and variables.
+   - Supabase prod (`jfxowjiklrpbaraafasi`) is set up: migrations, functions, auth config with SendGrid SMTP, all
+     function secrets (restricted Stripe live key, live webhook). The cancel path was tested on prod; checkout and
+     webhook are proven by the first real purchase once the app runs.
+   - Parked until the feature gaps below are closed: the two Cloudflare Pages projects, GitHub environments and
+     variables, then the launch.
+   - Feature gaps against the old app, closed before launch: the shared config imports again and has Test (connected,
+     device, reading, valid rooms) and Transfer (writes this device's rooms to FHEM) in settings, and an import is
+     pushed there too; rooms reorder by a grip in the room list while editing (a floating copy, the drop spot, the
+     other rows sliding aside; arrow keys on the grip; a group's rooms reorder among themselves; one undo step each);
+     "Log exportieren" in settings (the last 500 FHEM messages and uncaught errors, in memory only, as a text file);
+     the trademark notice in the app's settings and on the website (`/markennutzung`, the old address forwards);
+     links to docs, the FHEM forum, GitHub and the legal pages in settings.
    - Launch: first `pnpm release` (5.0.0); move `fhemnative.de` from Firebase to the website project (delete
      Firebase's records for the apex and `www`, keep the mail records, add the custom domains in Pages); check the
      FHEM update command, the app and the old links; last iOS update and App Store text (to app.fhemnative.de,
      cancel in the iPhone's settings, nothing about paying elsewhere); then delete `legacy/` and Firebase.
-10. **First paid feature** (after launch, once chosen; the relay is the lead candidate).
+10. **Plus: remote access and push** (before the launch, for the launch story; phase 9's launch waits for it):
+   - Crypto first. *Done*: `packages/fhem/src/relay-crypto.ts` (`@noble/hashes`) and its Perl twin
+     `fhem/FHEM/FhemNativeCrypto.pm` (core Perl only, `/dev/urandom` for nonces): cipher, per-connection session
+     keys from a nonce of each side (frames with a counter: no replay, reordering, reflection or moving to another
+     connection), push messages. The vitest runs the Perl file too (needs `perl`, skipped without), and pins the
+     format. About 16 MB/s on both sides on an M-series Mac, so a 1 MB `jsonlist2` takes 60 ms there, roughly
+     0,3–0,6 s on a Raspberry Pi. Still open: a review by someone else before launch.
+   - `98_FhemNativeRelay.pm`: outbound link, pipe to FHEMWEB, pairing, push command; published with the bundle.
+     *Done*: `fhem/FHEM/98_FhemNativeRelay.pm` (core Perl and FHEM's `HttpUtils`; relay link with reconnect from
+     5 s up to 5 min, hourly after 401/402, pings; up to 16 apps; 8 MB per message; readings `state`, `clients`,
+     `lastError`; attributes `fhemweb`, `relayUrl`, `disable`; commandref). `tools/fhem-bundle.mjs` publishes
+     `fhem/FHEM/*.pm` next to the app. Tested end to end against FHEM 6.5 and a stand-in relay (pairing, jsonlist2,
+     events, 300 kB both ways, two apps, a changed frame, push with umlauts, reconnect, unpair, nothing secret in the
+     log at verbose 5), and after the security review: key checked before every channel, channel state outside the
+     device hash (`list` printed session keys), printable ASCII only in the connect request (a wide character
+     could stop FHEM), control frames ≤ 125 bytes and a bounded write buffer, HELLO first, heartbeats and
+     timeouts (10 s for the first frame, 45 s of silence), connect attempts by generation (a late answer is
+     dropped), TLS with forced host name and no redirects, `ws://` only to local addresses, FHEMWEB `WEB` or the
+     `fhemweb` attribute (no guess), one device per instance, no define without /dev/urandom, `clients` without
+     events. Also against a real FHEM of revision 29494 (Dec 2024, Perl 5.28, IO::Socket::SSL 2.060):
+     installed through `update`, paired, `set` and events through the relay, push; TLS to fhemnative.de with chain
+     and host name checked (a wrong host, self-signed and expired certificates are refused). Still to test on a
+     Raspberry Pi and against the real relay.
+   - `apps/relay`: the Worker and Durable Object, auth (Supabase token + Plus, instance secret), limits.
+   - Supabase: `relay_instances`, `push_subscriptions`, a pairing function; Stripe: the Plus product
+     (`plan = plus`, lookup keys `plus_month` / `plus_year`) in sandbox and live.
+   - App: `useEntitlement`, the relay transport in `FhemClient`, "Fernzugriff" and "Benachrichtigungen" in settings
+     (set up at home, add a device), web push in the service worker, Plus on `/account`.
+   - Website: pricing with Plus, docs for remote access and push; privacy policy and AGB on slap-apps.de (relay,
+     push, Plus).
 
 The `main` part of the pipeline (PR CI, previews, dev deploys) is set up in phase 0 and grows with each phase;
 phase 9 adds `release`.
@@ -396,15 +490,16 @@ phase 9 adds `release`.
 Electron desktop, Capacitor/native plugins, cordova-plugin-purchase, unused deps (Firebase SDK, recaptcha,
 cookie service, haptics, keyboard, screen orientation), the docs "config converter" for pre-v4 configs
 (unless still needed), the Cypress e2e apps.
+From the feature comparison with the old app: saving own colours (the colour picker stays as it is), the "Neu bei
+FhemNative?" link on the start screen, the Supporter hint in the release notes.
 
 ## Decided
 
 - iOS app stays live for now; subscribers are told to cancel and move to app.fhemnative.de.
 - License owner is Slap Apps (agreement with FHEM in place); MIT stays.
-- Subscriptions: a Supporter plan (like today's 1.99 €/month) and a Plus plan for paid features.
+- Subscriptions: Supporter (1,99 €/month) and Plus (4,99 €/month, 49,99 €/year; includes Supporter).
+- Plus launches with remote access (relay, end-to-end encrypted) and push notifications, before the launch.
 
 ## Open questions
 
-- Prices of Supporter and Plus, monthly/yearly; does Plus include Supporter?
-- First paid feature: relay (lead candidate), cloud sync or push notifications.
-- Relay, if chosen: end-to-end encrypted or not.
+- A free trial for Plus (e.g. 14 days)?

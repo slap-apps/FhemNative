@@ -27,7 +27,8 @@
 		"components": "No components | One component | {n} components",
 		"edit": "Edit {name}",
 		"new": "New room",
-		"close": "Close"
+		"close": "Close",
+		"move": "Move {name}"
 	},
 	"settings": {
 		"title": "Settings",
@@ -60,6 +61,8 @@
 		"import": "Import rooms",
 		"importHint": "Pick an export file, also from the old app",
 		"version": "Version {version}",
+		"log": "Export log",
+		"logHint": "connection messages and errors, for a bug report",
 		"releaseNotes": "What's new",
 		"releaseNotesHint": "What changed in this version",
 		"navigation": "Navigation",
@@ -68,7 +71,20 @@
 		"dock": "Bar",
 		"menu": "Menu",
 		"demo": "Try the demo",
-		"demoHint": "Every component on a simulated FHEM; your rooms stay untouched"
+		"demoHint": "Every component on a simulated FHEM; your rooms stay untouched",
+		"about": "About",
+		"docs": "Help and docs",
+		"docsHint": "Setup, editor and troubleshooting on fhemnative.de",
+		"source": "Source code",
+		"sourceHint": "FhemNative on GitHub, open source under the MIT license",
+		"imprint": "Imprint",
+		"privacy": "Privacy",
+		"terms": "Terms",
+		"madeBy": "Made with {heart} by {slap}",
+		"love": "love",
+		"forum": "FHEM forum",
+		"forumHint": "Questions and ideas in the FhemNative board",
+		"trademark": "Trademark notice"
 	},
 	"palettes": {
 		"glut": "Ember",
@@ -104,7 +120,25 @@
 		"wrongType": "The file holds single components, not rooms."
 	},
 	"sharedConfig": {
-		"invalid": "The shared configuration in FHEM is invalid."
+		"invalid": "The shared configuration in FHEM is invalid.",
+		"test": "Test",
+		"transfer": "Transfer",
+		"transferTitle": "Transfer no rooms? | Transfer one room to FHEM? | Transfer {n} rooms to FHEM?",
+		"transferText": "The reading {reading} of {device} is overwritten with this device's rooms. Every device using this shared configuration takes them over.",
+		"sent": "Rooms transferred to FHEM",
+		"notSent": "Not transferred: no connection to FHEM",
+		"check": {
+			"connected": "Connected to FHEM",
+			"device": "Device {device} found",
+			"reading": "Reading {reading} present",
+			"valid": "Valid rooms in the reading: {n}"
+		},
+		"fix": {
+			"connected": "Check the connection profile.",
+			"device": "Create it in FHEM: define {device} dummy",
+			"reading": "Still empty: in FHEM attr {device} readingList {reading}, then Transfer here.",
+			"valid": "The reading holds no FhemNative rooms. Transfer overwrites it."
+		}
 	},
 	"release": {
 		"title": "New in FhemNative {version}",

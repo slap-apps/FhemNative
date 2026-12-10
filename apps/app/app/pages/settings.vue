@@ -4,10 +4,21 @@
 	const settings = useSettings();
 	const { profiles, allowEditing, allowToasts, grid, sharedConfig, navigation } = settings;
 	const { rooms } = useRooms();
-	const { profile: active, status } = useFhem();
+	const { profile: active, status, log, pushSharedConfig, testSharedConfig } = useFhem();
 	const palette = usePalette();
 	const colorMode = useColorMode();
 	const { locale, setLocale, t } = useI18n();
+	const links = computed(() => [
+		{ title: t('settings.docs'), hint: t('settings.docsHint'), url: `https://fhemnative.de${locale.value === 'en' ? '/en' : ''}/docs/getting-started` },
+		{ title: t('settings.forum'), hint: t('settings.forumHint'), url: 'https://forum.fhem.de/index.php/board,102.0.html' },
+		{ title: t('settings.source'), hint: t('settings.sourceHint'), url: 'https://github.com/slap-apps/FhemNative' },
+		{ title: t('settings.imprint'), url: 'https://slap-apps.de/impressum' },
+		{ title: t('settings.privacy'), url: 'https://slap-apps.de/datenschutz#zusatz-fhemnative' },
+		{ title: t('settings.terms'), url: 'https://slap-apps.de/agb-fhemnative' },
+	]);
+	const trademarkOpen = ref(false);
+	// outside the app, in a new tab (from the FHEM bundle too)
+	const openLink = (url: string) => window.open(url, '_blank', 'noopener');
 	const { version } = useRuntimeConfig().public;
 	const toast = useToast();
 	const demo = useDemoMode();
@@ -36,6 +47,13 @@
 		a.click();
 		setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 	}
+	function exportLog() {
+		const head = [`FhemNative ${version}`, navigator.userAgent, `${demo.value ? 'demo' : status.value}`, ''];
+		const blob = new Blob([[...head, ...log].join('\n')], { type: 'text/plain' });
+		const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `FhemNative-log-${new Date().toISOString().slice(0, 10)}.txt` });
+		a.click();
+		setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+	}
 	const fileInput = useTemplateRef<HTMLInputElement>('file');
 	const pending = ref<Room[] | null>(null);
 	async function importRooms(event: Event) {
@@ -49,7 +67,26 @@
 	function confirmImport() {
 		rooms.value = pending.value ?? [];
 		pending.value = null;
+		// with a shared config the imported rooms go to FHEM too, else its next change would bring the old ones back
+		if (sharedConfig.value.enabled) pushSharedConfig(rooms.value);
 		toast.add({ title: t('import.done'), color: 'success' });
+	}
+
+	// shared config: test the four things it needs, or write this device's rooms into the reading now
+	const checks = ref<Awaited<ReturnType<typeof testSharedConfig>> | null>(null);
+	const testing = ref(false);
+	watch(() => ({ ...sharedConfig.value }), () => (checks.value = null));
+	async function testShared() {
+		testing.value = true;
+		checks.value = await testSharedConfig();
+		testing.value = false;
+	}
+	const transferOpen = ref(false);
+	function transfer() {
+		transferOpen.value = false;
+		const sent = pushSharedConfig(rooms.value);
+		toast.add({ title: t(sent ? 'sharedConfig.sent' : 'sharedConfig.notSent'), color: sent ? 'success' : 'error' });
+		if (sent) checks.value = null;
 	}
 
 	const releaseOpen = ref(false);
@@ -114,9 +151,24 @@
 				<SettingsRow :title="t('settings.sharedConfig')" :hint="t('settings.sharedConfigHint')">
 					<USwitch v-model="sharedConfig.enabled" :aria-label="t('settings.sharedConfig')"/>
 				</SettingsRow>
-				<div v-if="sharedConfig.enabled" class="grid grid-cols-2 gap-3 border-t border-default px-5 py-3">
-					<UFormField :label="t('settings.device')"><UInput v-model.lazy.trim="sharedConfig.device" autocapitalize="off" spellcheck="false" class="w-full"/></UFormField>
-					<UFormField :label="t('settings.reading')"><UInput v-model.lazy.trim="sharedConfig.reading" autocapitalize="off" spellcheck="false" class="w-full"/></UFormField>
+				<div v-if="sharedConfig.enabled" class="flex flex-col gap-3 border-t border-default px-5 py-3">
+					<div class="grid grid-cols-2 gap-3">
+						<UFormField :label="t('settings.device')"><UInput v-model.lazy.trim="sharedConfig.device" autocapitalize="off" spellcheck="false" class="w-full"/></UFormField>
+						<UFormField :label="t('settings.reading')"><UInput v-model.lazy.trim="sharedConfig.reading" autocapitalize="off" spellcheck="false" class="w-full"/></UFormField>
+					</div>
+					<div class="flex gap-2">
+						<UButton color="neutral" variant="soft" icon="i-lucide-stethoscope" :loading="testing" :disabled="!sharedConfig.device || !sharedConfig.reading" @click="testShared">{{ t('sharedConfig.test') }}</UButton>
+						<UButton color="neutral" variant="soft" icon="i-lucide-upload" :disabled="!sharedConfig.device || !sharedConfig.reading" @click="transferOpen = true">{{ t('sharedConfig.transfer') }}</UButton>
+					</div>
+					<ul v-if="checks" class="flex flex-col gap-1.5 text-sm" aria-live="polite">
+						<li v-for="check in checks" :key="check.key" class="flex items-start gap-2">
+							<UIcon :name="check.ok ? 'i-lucide-circle-check' : 'i-lucide-circle-x'" class="mt-0.5 size-4 flex-none" :class="check.ok ? 'text-success' : 'text-error'"/>
+							<span>
+								{{ t(`sharedConfig.check.${check.key}`, { device: sharedConfig.device, reading: sharedConfig.reading, n: check.rooms ?? 0 }) }}
+								<span v-if="!check.ok" class="block text-xs text-muted">{{ t(`sharedConfig.fix.${check.key}`, { device: sharedConfig.device, reading: sharedConfig.reading }) }}</span>
+							</span>
+						</li>
+					</ul>
 				</div>
 				<SettingsRow :title="t('settings.export')" :hint="t('settings.exportHint')" @click="exportRooms">
 					<UIcon name="i-lucide-download" class="size-5 flex-none text-muted"/>
@@ -139,13 +191,41 @@
 					<UIcon name="i-lucide-chevron-right" class="size-5 flex-none text-muted"/>
 				</SettingsRow>
 				<SettingsRow v-if="!demo" :title="t('settings.demo')" :hint="t('settings.demoHint')" @click="startDemo">
-				<UIcon name="i-lucide-flask-conical" class="size-5 flex-none text-muted"/>
-			</SettingsRow>
-			<SettingsRow :title="t('settings.releaseNotes')" :hint="t('settings.releaseNotesHint')" @click="releaseOpen = true">
+					<UIcon name="i-lucide-flask-conical" class="size-5 flex-none text-muted"/>
+				</SettingsRow>
+				<SettingsRow :title="t('settings.log')" :hint="t('settings.logHint')" @click="exportLog">
+					<UIcon name="i-lucide-file-text" class="size-5 flex-none text-muted"/>
+				</SettingsRow>
+				<SettingsRow :title="t('settings.releaseNotes')" :hint="t('settings.releaseNotesHint')" @click="releaseOpen = true">
 					<span class="flex-none rounded-[14px] bg-accented px-3 py-1.5 text-[13.5px]">{{ version }}</span>
 				</SettingsRow>
 			</div>
 
+			<!-- infos: the docs, the source and the legal texts (they live on slap-apps.de, MIGRATION.md "Legal") -->
+			<h2 class="mt-8 px-2 text-[13px] text-muted">{{ t('settings.about') }}</h2>
+			<div class="mt-3 overflow-hidden rounded-[22px] bg-elevated">
+				<SettingsRow v-for="link in links" :key="link.url" :title="link.title" :hint="link.hint" @click="openLink(link.url)">
+					<UIcon name="i-lucide-external-link" class="size-4.5 flex-none text-muted"/>
+				</SettingsRow>
+				<SettingsRow :title="t('settings.trademark')" @click="trademarkOpen = true">
+					<UIcon name="i-lucide-chevron-right" class="size-5 flex-none text-muted"/>
+				</SettingsRow>
+			</div>
+			<Sheet v-model:open="trademarkOpen" :title="t('settings.trademark')">
+				<TrademarkNotice class="px-2 pb-2"/>
+			</Sheet>
+
+			<i18n-t keypath="settings.madeBy" tag="p" scope="global" class="mt-10 flex items-center justify-center gap-1 text-center text-xs text-muted">
+				<template #heart><UIcon name="i-lucide-heart" class="size-3.5 text-primary" :aria-label="t('settings.love')"/></template>
+				<template #slap><a href="https://slap-apps.de" target="_blank" rel="noopener" class="font-medium text-toned hover:text-default">Slap Apps</a></template>
+			</i18n-t>
+
+			<Sheet v-model:open="transferOpen" :title="t('sharedConfig.transferTitle', rooms.length)" :subtitle="t('sharedConfig.transferText', { device: sharedConfig.device, reading: sharedConfig.reading })">
+				<template #actions>
+					<UButton color="neutral" variant="soft" size="lg" @click="transferOpen = false">{{ t('import.cancel') }}</UButton>
+					<UButton size="lg" @click="transfer">{{ t('sharedConfig.transfer') }}</UButton>
+				</template>
+			</Sheet>
 			<ProfileSheet v-model:open="profileOpen" :index="profileIndex"/>
 			<ReleaseNotesSheet v-model:open="releaseOpen"/>
 			<Sheet :open="!!pending" :title="t('import.confirm', pending?.length ?? 0)" :subtitle="t('import.confirmText')" @update:open="!$event && (pending = null)">

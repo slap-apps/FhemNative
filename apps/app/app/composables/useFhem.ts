@@ -1,4 +1,4 @@
-import { type ConnectionProfile, type ConnectionStatus, type FhemDevice, FhemClient, parseSharedConfig } from '@org/fhem';
+import { type ConnectionProfile, type ConnectionStatus, type FhemDevice, type Room, FhemClient, parseSharedConfig, writeSharedConfig } from '@org/fhem';
 
 /**
  * The one connection to FHEM, started with the app (app.vue): status for the header, the client for components, and
@@ -19,11 +19,21 @@ export const useFhem = createSharedComposable(() => {
 		return [{ ...defaultProfile(), IP: location.hostname, PORT: location.port, WSS: location.protocol === 'https:' }];
 	});
 
+	// the last messages, for the log export in settings (FHEM's and uncaught errors); in memory only
+	const log: string[] = [];
+	const note = (level: string, message: string) => {
+		log.push(`${new Date().toISOString()} ${level.toUpperCase()} ${message}`);
+		if (log.length > 500) log.shift();
+	};
+	addEventListener('error', (event) => note('error', event.message));
+	addEventListener('unhandledrejection', (event) => note('error', String(event.reason?.stack ?? event.reason)));
+
 	const status = ref<ConnectionStatus>('idle');
 	const realProfile = ref<ConnectionProfile>();
 	const client = new FhemClient({
 		profiles: profiles.value,
 		onLog(level, message) {
+			note(level, message);
 			if (!settings.allowToasts.value) return console[level === 'error' ? 'error' : 'info']('[FHEM]', message);
 			toast.add({ title: 'FHEM', description: message, color: level === 'error' ? 'error' : level === 'warn' ? 'warning' : level === 'success' ? 'success' : 'neutral' });
 		},
@@ -72,8 +82,35 @@ export const useFhem = createSharedComposable(() => {
 		applySharedConfig(await client.getDevice(shared.device, shared.reading));
 	}, { deep: true, immediate: true });
 
+	/**
+	 * Writes the rooms into the shared-config reading: after editing, importing a file, or "transfer" in the settings.
+	 * False when it isn't on, not connected, or in demo mode (whose rooms are the demo's).
+	 */
+	const { version } = useRuntimeConfig().public;
+	function pushSharedConfig(value: Room[]): boolean {
+		if (demo.value || status.value !== 'connected') return false;
+		return writeSharedConfig(client, settings.sharedConfig.value, { versionCode: version, rooms: value });
+	}
+
+	/** The settings' "test": the four things a shared config needs, in order; a later check only runs when the one before holds. */
+	async function testSharedConfig() {
+		const { device, reading } = settings.sharedConfig.value;
+		const checks: { key: 'connected' | 'device' | 'reading' | 'valid', ok: boolean, rooms?: number }[] = [];
+		checks.push({ key: 'connected', ok: status.value === 'connected' && !demo.value });
+		if (!checks[0]!.ok) return checks;
+		const found = device ? await client.getDevice(device, reading) : null;
+		checks.push({ key: 'device', ok: !!found });
+		if (!found) return checks;
+		const value = found.readings[reading]?.Value;
+		checks.push({ key: 'reading', ok: !!reading && value !== undefined });
+		if (value === undefined) return checks;
+		const config = parseSharedConfig(value);
+		checks.push({ key: 'valid', ok: !!config, rooms: config?.rooms.length });
+		return checks;
+	}
+
 	// what the header shows: the demo's connection in demo mode
 	const { status: shown } = useConnection();
 	const profile = computed(() => (demo.value ? undefined : realProfile.value));
-	return { client, status: shown, profile };
+	return { client, status: shown, profile, log, pushSharedConfig, testSharedConfig };
 });

@@ -1,24 +1,21 @@
 <script setup lang="ts">
-	import { writeSharedConfig } from '@org/fhem';
-
 	const { locale } = useI18n();
 	const palette = usePalette();
 	const colorMode = useColorMode();
-	const { informedVersion, grid, sharedConfig } = useSettings();
+	const { informedVersion, grid } = useSettings();
 	const { version } = useRuntimeConfig().public;
 
 	// the connection runs as long as the app does
-	const { client } = useFhem();
+	const { pushSharedConfig } = useFhem();
 	const { rooms, currentUID } = useRooms();
-	const demo = useDemoMode();
 	// the room editor (@org/rooms) edits these rooms; when done they are stored here and, with a shared config, in FHEM
-	// (never from demo mode, whose rooms are the demo's)
+	// (pushSharedConfig: never from demo mode, whose rooms are the demo's)
 	provideEditor({
 		rooms,
 		grid,
 		save(edited) {
 			rooms.value = edited;
-			if (!demo.value) writeSharedConfig(client, sharedConfig.value, { versionCode: version, rooms: edited });
+			pushSharedConfig(edited);
 		},
 	});
 	// a Button Menu in a room switches the room on screen; stored configs name the target room by name, not UID

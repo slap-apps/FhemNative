@@ -31,6 +31,7 @@
 				{ label: t('footer.privacy'), to: 'https://slap-apps.de/datenschutz#zusatz-fhemnative' },
 				{ label: t('footer.terms'), to: 'https://slap-apps.de/agb-fhemnative' },
 				{ label: t('footer.cancel'), to: 'https://app.fhemnative.de/cancel' },
+				{ label: t('footer.trademark'), to: localePath('/markennutzung') },
 			],
 		},
 	]);
