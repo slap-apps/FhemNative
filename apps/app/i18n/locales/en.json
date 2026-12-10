@@ -39,6 +39,7 @@
 		"rooms": "Rooms",
 		"app": "App",
 		"active": "active",
+		"skipped": "skipped here (no wss)",
 		"addProfile": "Add profile",
 		"mode": "Mode",
 		"dark": "Dark",
@@ -111,7 +112,7 @@
 		"testFail": "No connection",
 		"save": "Save",
 		"delete": "Delete",
-		"httpsHint": "From an https page the browser only allows encrypted connections (wss). On a home network without wss, open FhemNative straight from FHEM."
+		"httpsHint": "From an https page FhemNative only uses encrypted connections (wss); without wss this profile is skipped here. On a home network without wss, open FhemNative straight from FHEM."
 	},
 	"import": {
 		"confirm": "Import no rooms? | Import one room? | Import {n} rooms?",

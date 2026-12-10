@@ -18,7 +18,7 @@ export const useFhem = createSharedComposable(() => {
 	const relayAllowed = useEntitlement('relay');
 	const profiles = computed<ConnectionProfile[]>(() => {
 		const own = settings.profiles.value.length || !fhemBundle
-			? settings.profiles.value
+			? settings.profiles.value.filter((profile) => !insecureOnHttps(profile))
 			: [{ ...defaultProfile(), IP: location.hostname, PORT: location.port, WSS: location.protocol === 'https:' }];
 		const remote = settings.remote.value;
 		if (!remote || !relayAllowed.value) return own;

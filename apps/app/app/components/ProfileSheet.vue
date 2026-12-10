@@ -14,10 +14,11 @@
 		form.value = { ...(props.index === null ? defaultProfile() : profiles.value[props.index]!) };
 		test.value = 'idle';
 	});
-	// an https page (app.fhemnative.de) can't open ws:// at all
-	const needsWss = computed(() => location.protocol === 'https:' && !form.value.WSS);
+	// an https page (app.fhemnative.de) doesn't try ws://: the profile is kept, but only used from FHEM's own copy
+	const needsWss = computed(() => insecureOnHttps(form.value));
 
 	async function runTest() {
+		if (needsWss.value) return (test.value = false);
 		test.value = 'running';
 		test.value = await testConnection(form.value);
 	}

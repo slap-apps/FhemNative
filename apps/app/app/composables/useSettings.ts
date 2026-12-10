@@ -5,6 +5,13 @@ const key = (name: string) => `fhemnative.${name}`;
 
 export const defaultProfile = (): ConnectionProfile => ({ IP: '', PORT: '8083', WSS: false, type: 'fhemweb', basicAuth: false, USER: '', PASSW: '' });
 
+/**
+ * A profile an https page (app.fhemnative.de) must not try: ws:// to anything but this device. Chrome's "local network"
+ * permission lets such a connection through and then marks the whole page insecure, where users sign in and pay.
+ */
+export const insecureOnHttps = (profile: ConnectionProfile) =>
+	location.protocol === 'https:' && !profile.WSS && !profile.relay && !['localhost', '127.0.0.1', '[::1]'].includes(profile.IP);
+
 export const useSettings = createSharedComposable(() => ({
 	// shortcut: basic-auth passwords sit in localStorage as plain text; encrypt if accounts come
 	profiles: useLocalStorage<ConnectionProfile[]>(key('connectionProfiles'), []),
