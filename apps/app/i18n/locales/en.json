@@ -191,7 +191,21 @@
 			"relay-failed": "The module didn't connect to the relay.",
 			"timeout": "The test through the relay took too long.",
 			"other": "That didn't work: {message}"
-		}
+		},
+		"remove": "Remove remote access for this FHEM",
+		"removeHint": "the module and the account's entry, for every device",
+		"removeText": "The relay module is deleted from FHEM and the installation from your account. Every device loses remote access to this FHEM; you can set it up again any time.",
+		"removeConfirm": "Remove",
+		"removedText": "Removed. Save FHEM's configuration so the module stays gone after a restart.",
+		"removedSaved": "Removed and saved to fhem.cfg.",
+		"lastSeen": "last connected {date}",
+		"neverSeen": "never connected",
+		"thisDevice": "this device",
+		"deleteInstance": "Delete {name}",
+		"deleteTitle": "Delete installation?",
+		"deleteText": "Every device loses remote access to this FHEM, and the relay lets its module in no more. The module stays in FHEM until you delete it there or set it up again.",
+		"deleteConfirm": "Delete",
+		"instancesHint": "Your FHEM installations with remote access, three at most. Delete one whose FHEM is gone."
 	},
 	"release": {
 		"title": "New in FhemNative {version}",

@@ -530,7 +530,14 @@ Decided (2026-12-08), reviewed in `design/preview.html` (plain HTML, open in a b
      and FHEM's own changes arrived in the app; everything removed again afterwards. The test found and fixed: the
      relay device is `fhemnative_relay` (a free name; `fhemnative` is often the shared config's dummy), an instance
      made for a failed setup is deleted again, and the module loads its crypto again on every reload (an update takes
-     effect without restart). Open: the key by QR code for a device away from home.
+     effect without restart). No orphans in the database: "Fernzugriff für dieses FHEM entfernen" (at home) deletes
+     the module from FHEM and the instance from the account (`save` on request); the account page lists the user's
+     instances with "zuletzt verbunden" (`last_seen_at`, set by the relay on connect and hourly while connected,
+     migration `20261210120000_relay_last_seen.sql`) and deletes one whose FHEM is gone; `relay-pair` deletes the
+     user's instances never paired an hour after they were made before counting. On dev with the test FHEM: a stale
+     test instance went with the next setup, `last_seen_at` was set by the relay and shown in the account's list,
+     and removing for the FHEM left no device in FHEM and no instance or code in the database. Open: the key by QR
+     code for a device away from home.
    - Website: pricing with Plus, docs for remote access and push; privacy policy and AGB on slap-apps.de (relay,
      push, Plus).
 

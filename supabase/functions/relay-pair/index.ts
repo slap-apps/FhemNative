@@ -3,7 +3,8 @@
 // POST { instance?, name? } → { instance, code, expiresAt }. Without `instance` a new instance is made (at most
 // MAX_INSTANCES per user); with one of the user's own instances it is paired again (new secret, new key: its devices
 // are added again). 401 not-signed-in, 402 no-plus, 404 no-instance, 409 too-many-instances.
-// The code is single use, valid for 10 minutes, 192 bit; only its hash is kept.
+// The code is single use, valid for 10 minutes, 192 bit; only its hash is kept. Instances never paired an hour after
+// they were made (a setup that broke off) are deleted before counting, so they never use up the limit.
 import { cors, reply, userOf } from '../_shared/http.ts';
 import { db } from '../_shared/customers.ts';
 
@@ -35,6 +36,7 @@ Deno.serve(async (req) => {
 		if (!data) return reply(404, { error: 'no-instance' });
 		instance = data.id;
 	} else {
+		await db.from('relay_instances').delete().eq('owner', user.id).is('paired_at', null).lt('created_at', new Date(Date.now() - 3600_000).toISOString());
 		const { count } = await db.from('relay_instances').select('id', { count: 'exact', head: true }).eq('owner', user.id);
 		if ((count ?? 0) >= MAX_INSTANCES) return reply(409, { error: 'too-many-instances' });
 		instance = `fn${random(15)}`;

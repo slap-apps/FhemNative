@@ -10,7 +10,7 @@
 // Both need the owner's FhemNative Plus (402). Answers: 400 bad request, 401 not paired / not signed in, 402 no Plus,
 // 404 no such instance (also for someone else's), 426 not a websocket, 503 the backend didn't answer.
 // Never logged: Authorization, X-FhemNative-Pairing, the protocol header (they carry secrets and tokens).
-import { claim, hasPlus, instanceOf, sha256hex, userOf, type Env } from './supabase';
+import { claim, hasPlus, instanceOf, sha256hex, touchInstance, userOf, type Env } from './supabase';
 
 export { Instance } from './instance';
 
@@ -59,7 +59,7 @@ async function app(request: Request, env: Env, id: string): Promise<Who | Respon
 }
 
 export default {
-	async fetch(request: Request, env: Env): Promise<Response> {
+	async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
 		const url = new URL(request.url);
 		if (url.pathname === '/') return text(200, 'FhemNative relay');
 		const route = url.pathname.match(/^\/v1\/(fhem|app)\/([A-Za-z0-9_-]{8,64})$/);
@@ -70,6 +70,7 @@ export default {
 			const who = role === 'fhem' ? await fhem(request, env, id) : await app(request, env, id);
 			if (who instanceof Response) return who;
 			if (!(await hasPlus(env, who.owner))) return text(402, 'no FhemNative Plus');
+			if (role === 'fhem') ctx.waitUntil(touchInstance(env, id).catch((error) => console.error('relay: touch failed', String(error))));
 			// a fresh request: nothing of the client's goes on, only what was checked here
 			const headers = new Headers({ upgrade: 'websocket', 'x-relay-role': role, 'x-relay-owner': who.owner, 'x-relay-instance': id });
 			if (who.secretHash) headers.set('x-relay-secret', who.secretHash);

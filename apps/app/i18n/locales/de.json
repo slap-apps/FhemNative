@@ -191,7 +191,21 @@
 			"relay-failed": "Das Modul hat sich nicht mit dem Relay verbunden.",
 			"timeout": "Der Test über das Relay hat zu lange gedauert.",
 			"other": "Das hat nicht geklappt: {message}"
-		}
+		},
+		"remove": "Fernzugriff für dieses FHEM entfernen",
+		"removeHint": "Modul und Eintrag im Konto, für alle Geräte",
+		"removeText": "Das Relay-Modul wird aus FHEM gelöscht und die Installation aus deinem Konto. Alle Geräte verlieren den Fernzugriff auf dieses FHEM; einrichten kannst du ihn jederzeit neu.",
+		"removeConfirm": "Entfernen",
+		"removedText": "Entfernt. Speichere FHEMs Konfiguration, damit das Modul auch nach einem Neustart weg ist.",
+		"removedSaved": "Entfernt und in fhem.cfg gespeichert.",
+		"lastSeen": "zuletzt verbunden {date}",
+		"neverSeen": "noch nie verbunden",
+		"thisDevice": "dieses Gerät",
+		"deleteInstance": "{name} löschen",
+		"deleteTitle": "Installation löschen?",
+		"deleteText": "Alle Geräte verlieren den Fernzugriff auf dieses FHEM, und das Relay lässt sein Modul nicht mehr herein. Das Modul in FHEM bleibt, bis du es dort löschst oder neu einrichtest.",
+		"deleteConfirm": "Löschen",
+		"instancesHint": "Deine FHEM-Installationen mit Fernzugriff, höchstens drei. Lösche eine, deren FHEM es nicht mehr gibt."
 	},
 	"release": {
 		"title": "Neu in FhemNative {version}",

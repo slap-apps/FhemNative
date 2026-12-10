@@ -40,7 +40,8 @@ Dev's Supabase URL and publishable key are the defaults in `apps/app/nuxt.config
 - `cancellations`: every cancellation sent through `/cancel` (§ 312k BGB), as proof of receipt. `outcome = 'review'`
   or `'none'` needs a person (the mail to `MAIL_NOTIFY` says why); rows go three years after the end of their year.
 
-- `relay_instances`: a user's FHEM instances for remote access (at most 3), with the hash of the module's secret;
+- `relay_instances`: a user's FHEM instances for remote access (at most 3; never-paired ones go after an hour), with
+  the hash of the module's secret and when its module was last connected;
   `relay_pairings`: single-use pairing codes (hashes, 10 minutes); `push_subscriptions`: the user's devices for push.
 
 Users read their own `customers` and `subscriptions` rows; they read, rename and delete their own instances (not the

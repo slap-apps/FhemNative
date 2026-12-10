@@ -173,5 +173,37 @@ export const useRemote = createSharedComposable(() => {
 	/** forgets remote access on this device (FHEM and other devices keep theirs) */
 	const forget = () => (remote.value = null);
 
-	return { remote, atHome, here, setup, join, save, forget };
+	/**
+	 * Deletes an instance of this user (relay_instances): the relay lets its module in no more (it closes it at its next
+	 * hourly check at the latest), and every device loses remote access to that FHEM. This device forgets it too.
+	 */
+	async function deleteInstance(id: string): Promise<boolean> {
+		const { error } = await supabase!.from('relay_instances').delete().eq('id', id);
+		if (error) return false;
+		if (remote.value?.instance === id) forget();
+		if (here.value?.instance === id) here.value = null;
+		return true;
+	}
+
+	/**
+	 * Ends remote access for the FHEM this device is connected to: the relay module's device goes from FHEM (with its
+	 * secret and key) and the instance from the account. null when it worked, else an error key or FHEM's message.
+	 * FHEM's `save` afterwards keeps it out of fhem.cfg.
+	 */
+	async function removeHere(): Promise<string | null> {
+		if (!atHome.value) return 'not-home';
+		const found = await find();
+		if (found === undefined) return 'no-answer';
+		if (found) {
+			const out = await run(`delete ${found.device}`);
+			if (out) return out;
+		}
+		const instance = found?.instance ?? remote.value?.instance;
+		if (instance && !(await deleteInstance(instance))) return 'network';
+		forget();
+		here.value = null;
+		return null;
+	}
+
+	return { remote, atHome, here, setup, join, save, forget, removeHere, deleteInstance };
 });

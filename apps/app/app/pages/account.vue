@@ -52,6 +52,32 @@
 	const upgrade = () => open('stripe-portal', { upgrade: 'plus', returnUrl: returnUrl() }, 'upgrade');
 	const portal = () => open('stripe-portal', { returnUrl: returnUrl() }, 'portal');
 
+	// remote access: the account's FHEM instances (relay_instances, own rows), so one whose FHEM is gone can be deleted
+	// and doesn't use up the limit unseen
+	type Instance = { id: string, name: string, created_at: string, last_seen_at: string | null };
+	const { remote, deleteInstance } = useRemote();
+	const instances = ref<Instance[]>([]);
+	const loadInstances = async () => {
+		if (!supabase || !user.value) return (instances.value = []);
+		const { data } = await supabase.from('relay_instances').select('id, name, created_at, last_seen_at').order('created_at');
+		instances.value = (data ?? []) as Instance[];
+	};
+	watch(user, loadInstances, { immediate: true });
+	const deleting = ref<Instance | null>(null);
+	const busyDelete = ref(false);
+	async function confirmDelete() {
+		busyDelete.value = true;
+		const ok = await deleteInstance(deleting.value!.id);
+		busyDelete.value = false;
+		deleting.value = null;
+		if (!ok) return toast.add({ title: t('account.error.failed'), color: 'error' });
+		await loadInstances();
+	}
+	const instanceHint = (i: Instance) => [
+		i.last_seen_at ? t('remote.lastSeen', { date: new Date(i.last_seen_at).toLocaleString(locale.value, { dateStyle: 'medium', timeStyle: 'short' }) }) : t('remote.neverSeen'),
+		...(remote.value?.instance === i.id ? [t('remote.thisDevice')] : []),
+	].join(' · ');
+
 	// back from Stripe: `?checkout=done`, in the route or (hash routes) before the hash
 	watch(() => route.query.checkout, (checkout) => {
 		const search = new URLSearchParams(location.search);
@@ -109,6 +135,22 @@
 					</SettingsRow>
 				</div>
 			</template>
+
+			<template v-if="user && instances.length">
+				<h2 class="mt-8 px-2 text-[13px] text-muted">{{ t('remote.title') }}</h2>
+				<div class="mt-3 overflow-hidden rounded-[22px] bg-elevated">
+					<SettingsRow v-for="i in instances" :key="i.id" :title="`${i.name} · ${i.id.slice(-6)}`" :hint="instanceHint(i)">
+						<UButton color="neutral" variant="ghost" icon="i-lucide-trash-2" :aria-label="t('remote.deleteInstance', { name: i.name })" @click="deleting = i"/>
+					</SettingsRow>
+				</div>
+				<p class="mt-2 px-2 text-xs leading-relaxed text-muted">{{ t('remote.instancesHint') }}</p>
+			</template>
+			<Sheet :open="!!deleting" :title="t('remote.deleteTitle')" :subtitle="t('remote.deleteText')" @update:open="!$event && (deleting = null)">
+				<template #actions>
+					<UButton color="neutral" variant="soft" size="lg" :disabled="busyDelete" @click="deleting = null">{{ t('import.cancel') }}</UButton>
+					<UButton color="error" size="lg" :loading="busyDelete" @click="confirmDelete">{{ t('remote.deleteConfirm') }}</UButton>
+				</template>
+			</Sheet>
 
 			<NuxtLink v-if="supabase" to="/cancel" class="mt-6 block px-2 text-sm text-muted underline">{{ t('cancel.link') }}</NuxtLink>
 		</PageLimiterOverflow>

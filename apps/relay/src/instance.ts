@@ -1,6 +1,6 @@
 import { DurableObject } from 'cloudflare:workers';
 import { isPushService, sendPush, base64url } from './push';
-import { dropPushSubscription, hasPlus, instanceOf, pushSubscriptions, type Env } from './supabase';
+import { dropPushSubscription, hasPlus, instanceOf, pushSubscriptions, touchInstance, type Env } from './supabase';
 
 /**
  * One FHEM instance: its module's socket and the apps connected to it, passing on bytes it can't read (both ends
@@ -172,6 +172,8 @@ export class Instance extends DurableObject<Env> {
 				else if (who.role === 'fhem' && instance.secret_hash !== who.secret) close(ws, 4401, 'paired again');
 				else if (who.role === 'app' && who.exp * 1000 < Date.now()) close(ws, 4401, 'sign in again');
 			}
+			// the module still connected: the instance is in use
+			if (id && instance && this.fhem()) await touchInstance(this.env, id);
 		} catch (error) {
 			// the backend didn't answer: keep everything, check again next time
 			console.error('relay: check failed', String(error));

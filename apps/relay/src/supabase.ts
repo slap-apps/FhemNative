@@ -31,6 +31,10 @@ export const hasPlus = (env: Env, user: string) => rpc<boolean>(env, 'has_plus',
 export const claim = (env: Env, instance: string, codeHash: string, secretHash: string) =>
 	rpc<string | null>(env, 'relay_claim', { p_instance: instance, p_code_hash: codeHash, p_secret_hash: secretHash });
 
+/** notes that the instance's module is connected (relay_instances.last_seen_at) */
+export const touchInstance = (env: Env, id: string) =>
+	rest<null>(env, `relay_instances?id=eq.${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify({ last_seen_at: new Date().toISOString() }) });
+
 export async function instanceOf(env: Env, id: string) {
 	const rows = await rest<{ owner: string, secret_hash: string | null }[]>(env, `relay_instances?id=eq.${encodeURIComponent(id)}&select=owner,secret_hash`);
 	return rows[0] ?? null;
