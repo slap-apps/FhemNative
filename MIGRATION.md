@@ -534,7 +534,11 @@ Decided (2026-12-08), reviewed in `design/preview.html` (plain HTML, open in a b
      sealed message) and the relay delivers only to them. Tested: the module's frames with a stand-in relay (ids,
      without `to` to all, bad `to` refused), and on dev with the test FHEM paired to the dev relay and two stand-in
      subscriptions at FCM: a rule to A reached only A (deleted after FCM's answer, B untouched), then one to B only B;
-     nothing left afterwards.
+     nothing left afterwards. With the user's real FHEM in Chrome (built app): set up remote access, notifications on
+     ("Mac · Chrome"), a rule on Steckdosen/Ente to this device made in the editor; `Ente` on and Chrome showed
+     "Ente – ist on (über das Relay)"; a setup whose update failed deleted its instance again; everything removed.
+     The app's public config (relay, update URL, VAPID key) is baked in at build time: set NUXT_PUBLIC_* as build
+     variables, a server's environment doesn't change it.
      *Remote access done (2026-12-10)*: `relaySocket` in `packages/fhem` (a socket for FhemClient: the query and
      login of the direct URL go to the module, handshake, sealed frames, heartbeat every 15 s, closes after three
      missed or one frame that doesn't open; the relay's close codes reported) and `FhemClient.evaluate()` (a tagged
