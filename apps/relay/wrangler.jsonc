@@ -7,7 +7,9 @@
 	"main": "src/index.ts",
 	"routes": [{ "pattern": "relay-dev.fhemnative.de", "custom_domain": true }],
 	"compatibility_date": "2026-12-01",
-	"observability": { "enabled": true },
+	// only what the relay logs itself (errors): Cloudflare's invocation logs would keep the request headers for 7 days,
+	// with the app's token (Sec-WebSocket-Protocol), the module's secret and pairing codes
+	"observability": { "enabled": true, "logs": { "invocation_logs": false } },
 	"durable_objects": { "bindings": [{ "name": "INSTANCE", "class_name": "Instance" }] },
 	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["Instance"] }],
 	"vars": {
@@ -19,6 +21,7 @@
 		"production": {
 			"name": "fhemnative-relay",
 			"routes": [{ "pattern": "relay.fhemnative.de", "custom_domain": true }],
+			"observability": { "enabled": true, "logs": { "invocation_logs": false } },
 			"durable_objects": { "bindings": [{ "name": "INSTANCE", "class_name": "Instance" }] },
 			"vars": {
 				"SUPABASE_URL": "https://jfxowjiklrpbaraafasi.supabase.co",

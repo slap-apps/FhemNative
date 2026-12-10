@@ -169,8 +169,12 @@ notifications from FHEM events. It also removes the `wss://` requirement for the
   cap per instance; nothing stored. The Durable Objects are pinned to the EU jurisdiction (2026-12-10): they run
   and keep their state (instance id, channel counter, daily bytes) only in EU data centres, as the privacy policy
   says; the Worker in front stays at the nearest edge. workerd has no jurisdictions, so `wrangler dev` needs
-  `--var NO_JURISDICTION:1`. Deployed to dev; an authenticated connection through the EU Durable Object on dev is
-  still to be seen (next real remote access test).
+  `--var NO_JURISDICTION:1`. Deployed to dev and confirmed by the dress rehearsal (2026-12-10). Cloudflare's
+  invocation logs are off (`observability.logs.invocation_logs: false`, dev and production): they kept the request
+  headers for 7 days, with the app's token in `Sec-WebSocket-Protocol`; only the relay's own error lines are logged.
+  After Plus: `relay_cleanup` (pg_cron, daily) deletes an instance unconnected for 12 months once its owner has no
+  Plus, and the owner's push subscriptions once no instance is left (tested on dev, rolled back). Both deployed to dev
+  (2026-12-10): the job runs at 03:30, the function is callable by postgres only.
 - **Auth**: the app sends its Supabase token; the relay checks Plus on our side, so the gate is real. The module
   sends its own per-instance secret (`relay_instances` in Supabase: owner, name, hash of the secret).
 - **Pairing without secrets on a command line** (FHEM logs every command at verbose 5, and logs get posted in the
@@ -586,7 +590,11 @@ Decided (2026-12-08), reviewed in `design/preview.html` (plain HTML, open in a b
      landing page and three plans in the pricing (free, Plus highlighted, Supporter); docs `remote-access` and
      `push` (de/en), "Supporter und Plus" in place of the Supporter page (same slug), troubleshooting and developer
      renumbered behind them, connection, settings and troubleshooting point to Plus. Checked in the prerendered
-     build at desktop and phone width. Open: privacy policy and AGB on slap-apps.de (relay, push, Plus).
+     build at desktop and phone width. Privacy policy and AGB on slap-apps.de (relay, push, Plus): *published
+     (2026-12-10)*. Decided: no availability figure for the relay, the usage limits stay in the AGB, installations
+     go 12 months after their last connection once Plus has ended, no trial for Plus.
+   - Dress rehearsal on dev with the user's FHEM and browser: remote access set up, rooms through the relay, a second
+     device by QR code, push from a rule, removed again. *Done (2026-12-10)*, run by the user.
 
 The `main` part of the pipeline (PR CI, previews, dev deploys) is set up in phase 0 and grows with each phase;
 phase 9 adds `release`.
