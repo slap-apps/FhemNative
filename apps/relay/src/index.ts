@@ -75,7 +75,9 @@ export default {
 			const headers = new Headers({ upgrade: 'websocket', 'x-relay-role': role, 'x-relay-owner': who.owner, 'x-relay-instance': id });
 			if (who.secretHash) headers.set('x-relay-secret', who.secretHash);
 			if (who.exp) headers.set('x-relay-exp', String(who.exp));
-			return env.INSTANCE.get(env.INSTANCE.idFromName(id)).fetch('https://relay/connect', { headers });
+			// EU jurisdiction: the instance's Durable Object runs and keeps its state only in EU data centres (privacy policy)
+			const instances = env.NO_JURISDICTION === '1' ? env.INSTANCE : env.INSTANCE.jurisdiction('eu');
+			return instances.get(instances.idFromName(id)).fetch('https://relay/connect', { headers });
 		} catch (error) {
 			console.error('relay: backend failed', String(error));
 			return text(503, 'try again later');

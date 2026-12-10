@@ -12,6 +12,8 @@ export interface Env {
 	PUSH_ANY_HOST?: string;
 	/** seconds between the checks of Plus, instance, secret and tokens; default 3600 (tests set a few) */
 	RECHECK_SECONDS?: string;
+	/** '1' only for wrangler dev: workerd has no jurisdictions, so the Durable Objects aren't pinned to the EU */
+	NO_JURISDICTION?: string;
 }
 
 async function rest<T>(env: Env, path: string, init: RequestInit = {}): Promise<T> {

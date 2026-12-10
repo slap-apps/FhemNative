@@ -166,7 +166,11 @@ notifications from FHEM events. It also removes the `wss://` requirement for the
   format (channels, OPEN/DATA/CLOSE/PUSH) is described at the top of the module.
 - **Relay**: a Cloudflare Worker with one Durable Object per FHEM instance (websocket hibernation: an idle FHEM link
   costs nothing). New project `apps/relay`, deployed with the same `main`/`release` flow. Rate limit and message size
-  cap per instance; nothing stored.
+  cap per instance; nothing stored. The Durable Objects are pinned to the EU jurisdiction (2026-12-10): they run
+  and keep their state (instance id, channel counter, daily bytes) only in EU data centres, as the privacy policy
+  says; the Worker in front stays at the nearest edge. workerd has no jurisdictions, so `wrangler dev` needs
+  `--var NO_JURISDICTION:1`. Deployed to dev; an authenticated connection through the EU Durable Object on dev is
+  still to be seen (next real remote access test).
 - **Auth**: the app sends its Supabase token; the relay checks Plus on our side, so the gate is real. The module
   sends its own per-instance secret (`relay_instances` in Supabase: owner, name, hash of the secret).
 - **Pairing without secrets on a command line** (FHEM logs every command at verbose 5, and logs get posted in the
