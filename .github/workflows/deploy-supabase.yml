@@ -33,6 +33,10 @@ jobs:
           version: 3.5.0
       - name: Project of ${{ env.FN_ENV }}
         run: echo "REF=$(jq -er ".$FN_ENV.supabase | select(. != \"\")" infra/environments.json)" >> "$GITHUB_ENV"
+      # GitHub's runners have no IPv6 and the database's direct host has nothing else: link fetches the pooler's
+      # address (IPv4), which db push falls back to (the token needs "Connection pooling: Read only")
+      - name: Link
+        run: supabase link --project-ref "$REF" --yes && test -s supabase/.temp/pooler-url
       - name: Migrations
         run: supabase db push "--remote=$REF" --yes
       - name: Edge Functions
