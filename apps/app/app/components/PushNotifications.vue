@@ -5,7 +5,8 @@
 	// The settings' push notifications (FhemNative Plus, with remote access): whether this device gets them, and the rules
 	// FHEM's relay module watches (its pushRules attribute), made here: when <device> <reading> changes, starts to equal,
 	// differ from, rise above or fall below a value, a notification with a title and a text ({value}, {device},
-	// {reading} filled in). Editing needs a connection to FHEM, at home or through the relay.
+	// {reading} filled in), to all of the user's devices or the ones the rule names (`to`). This device has a name the
+	// rules show it by. Editing needs a connection to FHEM, at home or through the relay.
 	const { t, te } = useI18n();
 	const toast = useToast();
 	const { status } = useFhem();
@@ -26,6 +27,16 @@
 		busy.value = false;
 		if (error) toast.add({ title: t('push.title'), description: t(`push.error.${error}`), color: 'error' });
 	}
+	// this device's name, saved when the field is left
+	const nameDraft = ref('');
+	watch(() => push.thisDevice.value?.name, (name) => (nameDraft.value = name ?? ''), { immediate: true });
+	async function renameThis() {
+		const device = push.thisDevice.value;
+		if (device && nameDraft.value.trim() && nameDraft.value.trim() !== device.name) await push.rename(device.id, nameDraft.value);
+	}
+	const deviceItems = computed(() => push.devices.value.map((d) => ({ value: d.id, label: d.name || t('push.unnamed') })));
+	const recipients = (r: PushRule) => (r.to ?? []).map((id) => push.devices.value.find((d) => d.id === id)?.name || t('push.gone')).join(', ');
+
 	const deviceHint = computed(() => (!push.supported ? t('push.unsupported') : push.permission.value === 'denied' ? t('push.blocked') : t('push.deviceHint')));
 
 	// a rule in the sheet: a copy, or a new one
@@ -34,13 +45,13 @@
 	const isNew = ref(false);
 	function edit(rule?: PushRule) {
 		isNew.value = !rule;
-		editing.value = rule ? { ...rule } : { id: crypto.randomUUID().slice(0, 8), device: '', reading: 'state', when: 'eq', value: '', title: '', text: '' };
+		editing.value = rule ? { ...rule, to: [...(rule.to ?? [])] } : { id: crypto.randomUUID().slice(0, 8), device: '', reading: 'state', when: 'eq', value: '', title: '', text: '', to: [] };
 	}
 	const complete = computed(() => {
 		const r = editing.value;
 		return !!r && !!r.device.trim() && !!r.reading.trim() && !!r.title.trim() && (r.when === 'any' || !!r.value?.trim());
 	});
-	const describe = (r: PushRule) => `${r.device} · ${r.reading} ${t(`push.when.${r.when}`)}${r.when === 'any' ? '' : ` ${r.value}`}`;
+	const describe = (r: PushRule) => `${r.device} · ${r.reading} ${t(`push.when.${r.when}`)}${r.when === 'any' ? '' : ` ${r.value}`}${r.to?.length ? ` → ${recipients(r)}` : ''}`;
 
 	// the chosen device, for the inputs' suggestions (as the component editor does)
 	const fhemDevice = shallowRef<FhemDevice | null>(null);
@@ -68,6 +79,7 @@
 	const clean = (r: PushRule): PushRule => ({
 		id: r.id, device: r.device.trim(), reading: r.reading.trim(), when: r.when,
 		...(r.when !== 'any' && { value: r.value?.trim() }), title: r.title.trim(), ...(r.text?.trim() && { text: r.text.trim() }),
+		...(r.to?.length && { to: r.to }),
 	});
 	const saveRule = () => store(isNew.value ? [...(rules.value ?? []), clean(editing.value!)] : (rules.value ?? []).map((r) => (r.id === editing.value!.id ? clean(editing.value!) : r)));
 	const deleteRule = () => store((rules.value ?? []).filter((r) => r.id !== editing.value!.id));
@@ -82,6 +94,9 @@
 		<div class="mt-3 overflow-hidden rounded-[22px] bg-elevated">
 			<SettingsRow :title="t('push.device')" :hint="deviceHint">
 				<USwitch :model-value="push.subscribed.value" :disabled="!push.supported || busy" :loading="busy" :aria-label="t('push.device')" @update:model-value="toggle"/>
+			</SettingsRow>
+			<SettingsRow v-if="push.thisDevice.value" :title="t('push.name')" :hint="t('push.nameHint')">
+				<UInput v-model="nameDraft" maxlength="60" :aria-label="t('push.name')" class="w-40" @blur="renameThis" @keydown.enter="renameThis"/>
 			</SettingsRow>
 			<template v-if="rules">
 				<SettingsRow v-for="rule in rules" :key="rule.id" :title="rule.title" :hint="describe(rule)" @click="edit(rule)">
@@ -116,6 +131,9 @@
 				</UFormField>
 				<UFormField :label="t('push.fields.text')" :description="t('push.fields.textHint')">
 					<UInput v-model="editing.text" maxlength="500" class="w-full"/>
+				</UFormField>
+				<UFormField :label="t('push.fields.to')" :description="t('push.fields.toHint')">
+					<USelectMenu v-model="editing.to" :items="deviceItems" value-key="value" multiple :placeholder="t('push.allDevices')" class="w-full"/>
 				</UFormField>
 			</div>
 			<template #actions>

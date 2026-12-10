@@ -19,7 +19,7 @@ import { dropPushSubscription, hasPlus, instanceOf, pushSubscriptions, touchInst
 type Fhem = { role: 'fhem', owner: string, secret: string, hello: boolean };
 type App = { role: 'app', owner: string, ch: number, exp: number, state: 'hello' | 'waiting' | 'open' };
 
-const OP = { open: 1, data: 2, close: 3, push: 4, hello: 5 } as const;
+const OP = { open: 1, data: 2, close: 3, push: 4, hello: 5, pushto: 6 } as const;
 const MAX_APPS = 16;                    // as the module
 const MAX_MESSAGE = 8 * 1024 * 1024;    // as the module
 const DAILY_BYTES = 2 * 1024 ** 3;      // per instance and UTC day, both directions: the relay is no general tunnel
@@ -112,6 +112,16 @@ export class Instance extends DurableObject<Env> {
 			return;
 		}
 		if (type === OP.push) return this.ctx.waitUntil(this.push(fhem.owner, payload));
+		// to some devices: n, then n subscription ids (16 bytes each), then the sealed message
+		if (type === OP.pushto) {
+			const n = payload[0] ?? 0;
+			if (!n || payload.length <= 1 + 16 * n) return;
+			const ids = Array.from({ length: n }, (_, i) => {
+				const hex = [...payload.subarray(1 + 16 * i, 17 + 16 * i)].map((b) => b.toString(16).padStart(2, '0')).join('');
+				return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+			});
+			return this.ctx.waitUntil(this.push(fhem.owner, payload.subarray(1 + 16 * n), ids));
+		}
 		const app = this.ctx.getWebSockets(`ch:${channel}`)[0];
 		if (!app) return;
 		const state = (app.deserializeAttachment() as App).state;
@@ -204,7 +214,8 @@ export class Instance extends DurableObject<Env> {
 		return !over;
 	}
 
-	private async push(owner: string, sealed: Uint8Array) {
+	/** to the owner's subscriptions, or only those of `to` (their ids) */
+	private async push(owner: string, sealed: Uint8Array, to?: string[]) {
 		const now = Date.now();
 		this.pushes = this.pushes.filter((t) => t > now - 3600_000);
 		if (sealed.length > MAX_PUSH || this.pushes.length >= PUSH_PER_HOUR || !this.env.VAPID_PRIVATE_KEY) return;
@@ -213,7 +224,7 @@ export class Instance extends DurableObject<Env> {
 		const payload = new TextEncoder().encode(JSON.stringify({ instance, message: base64url.encode(sealed) }));
 		const keys = { publicKey: this.env.VAPID_PUBLIC_KEY, privateKey: this.env.VAPID_PRIVATE_KEY, subject: this.env.VAPID_SUBJECT };
 		try {
-			const subscriptions = await pushSubscriptions(this.env, owner);
+			const subscriptions = (await pushSubscriptions(this.env, owner)).filter((s) => !to || to.includes(s.id));
 			await Promise.all(subscriptions.filter((s) => isPushService(s.endpoint) || this.env.PUSH_ANY_HOST === '1').map(async (s) => {
 				const status = await sendPush(s, payload, keys);
 				if (status === 404 || status === 410) await dropPushSubscription(this.env, s.id);

@@ -13,7 +13,8 @@ import type { RemoteAccess } from './useSettings';
  */
 const DEFAULT_RELAY = 'wss://relay.fhemnative.de';
 /** a push rule as the module's pushRules attribute holds it (98_FhemNativeRelay.pm) */
-export type PushRule = { id: string, device: string, reading: string, when: 'any' | 'eq' | 'ne' | 'gt' | 'lt', value?: string, title: string, text?: string };
+/** to: the push subscriptions (devices) to notify by their ids; none: all of the user's */
+export type PushRule = { id: string, device: string, reading: string, when: 'any' | 'eq' | 'ne' | 'gt' | 'lt', value?: string, title: string, text?: string, to?: string[] };
 export type SetupStep = 'code' | 'install' | 'pair' | 'relay' | 'test';
 type Found = { device: string, instance: string };
 

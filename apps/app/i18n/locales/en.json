@@ -235,7 +235,9 @@
 			"value": "Value",
 			"title": "Title",
 			"text": "Text",
-			"textHint": "{'{value}'}, {'{device}'} and {'{reading}'} are filled in"
+			"textHint": "{'{value}'}, {'{device}'} and {'{reading}'} are filled in",
+			"to": "To",
+			"toHint": "empty: all your devices with notifications"
 		},
 		"error": {
 			"unsupported": "This browser can't receive push notifications.",
@@ -244,7 +246,12 @@
 			"no-worker": "Push works only in the installed or hosted app.",
 			"subscribe-failed": "The browser refused to subscribe.",
 			"network": "No connection to the server. Are you online?"
-		}
+		},
+		"name": "This device's name",
+		"nameHint": "how the rules show it",
+		"unnamed": "Unnamed device",
+		"gone": "removed device",
+		"allDevices": "All devices"
 	},
 	"release": {
 		"title": "New in FhemNative {version}",

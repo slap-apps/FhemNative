@@ -21,7 +21,9 @@
 #                    1 OPEN  ch fhem-nonce(16)   the answer to OPEN; both sides now derive the session keys
 #                    2 DATA  ch frame            a sealed frame to that app
 #                    3 CLOSE ch                  closed here (FHEMWEB left, a bad frame, silence, too many apps)
-#                    4 PUSH  0  message          a sealed push message for the owner's devices
+#                    4 PUSH  0  message          a sealed push message for all of the owner's devices
+#                    6 PUSHTO 0 n ids message   the same for some of them: n (1 byte) push subscriptions' ids (16 bytes
+#                                                each, the relay delivers only to those), then the sealed message
 # Inside a channel the app's first frame is the connect request, JSON {"path":"?XHR=1&inform=...","auth":"Basic ..."}
 # (printable ASCII only: the app percent-encodes), the module's first frame the answer, {"ok":1} or {"error":"..."};
 # after that each frame is one websocket message. An empty frame is a heartbeat, sent by both sides every 15 s: a
@@ -29,8 +31,8 @@
 # one whose first frame doesn't arrive within 10 s too.
 #
 # Push: the attribute pushRules holds the rules the app makes (JSON: [{"id","device","reading","when","value","title",
-# "text"}], when: any, eq, ne, gt, lt), and the module watches the events itself (NotifyFn), so the rules work while no
-# app is open and device names never reach the relay. A rule fires when its condition starts to hold (any: on every
+# "text","to"}], when: any, eq, ne, gt, lt; to: the ids of the push subscriptions to notify, none for all), and the module
+# watches the events itself (NotifyFn), so the rules work while no app is open and device names never reach the relay. A rule fires when its condition starts to hold (any: on every
 # change), at most every 10 s; title and text may use {value}, {device}, {reading}. `set ... push` stays for notify/DOIF.
 package main;
 
@@ -53,7 +55,7 @@ my $FNR_PING     = 45;                # seconds between pings; the relay is gone
 my $FNR_BEAT     = 15;                # heartbeat on each channel
 my $FNR_IDLE     = 45;                # a channel without a valid frame this long is closed
 my $FNR_AUTH     = 10;                # time for an app's first frame
-my %FNR_OP = (open => 1, data => 2, close => 3, push => 4, hello => 5);
+my %FNR_OP = (open => 1, data => 2, close => 3, push => 4, hello => 5, pushto => 6);
 # the apps' channels per device, outside the device's hash: `list` prints nested hashes, and these hold session keys
 my %FNR_channels;
 
@@ -177,9 +179,10 @@ sub FhemNativeRelay_Set {
     return $usage;
 }
 
-# a push message to the owner's devices, sealed end to end; undef when sent, else why not
+# a push message to the owner's devices (or those of $to, push subscription ids), sealed end to end; undef when sent,
+# else why not
 sub FhemNativeRelay_Push {
-    my ($hash, $title, $body) = @_;
+    my ($hash, $title, $body, $to) = @_;
     my $name = $hash->{NAME};
     # characters for JSON: FHEM without unicode encoding hands over UTF-8 bytes
     ($title, $body) = map { my $v = $_ // ''; utf8::is_utf8($v) ? $v : Encode::decode('UTF-8', $v) } $title, $body;
@@ -191,7 +194,12 @@ sub FhemNativeRelay_Push {
     my $message = JSON::PP->new->utf8->canonical->encode({ title => $title, body => $body, time => int(time) });
     my $sealed = eval { FhemNativeCrypto::seal_push($key, $message) };
     return "$name: " . ($@ || 'no key') if !defined $sealed;
-    FhemNativeRelay_SendRelay($hash, $FNR_OP{push}, 0, $sealed);
+    my @to = @{ $to // [] };
+    if (@to) {
+        FhemNativeRelay_SendRelay($hash, $FNR_OP{pushto}, 0, pack('C', scalar @to) . join('', map { pack('H32', s/-//gr) } @to) . $sealed);
+    } else {
+        FhemNativeRelay_SendRelay($hash, $FNR_OP{push}, 0, $sealed);
+    }
     return undef;
 }
 
@@ -211,6 +219,9 @@ sub FhemNativeRelay_Rules {
                 if ref $rule ne 'HASH' || grep { !defined $rule->{$_} || ref $rule->{$_} } qw(id device reading when title);
             return "pushRules: unknown condition $rule->{when}" if $rule->{when} !~ /\A(?:any|eq|ne|gt|lt)\z/;
             return "pushRules: $rule->{when} needs a value" if $rule->{when} ne 'any' && !defined $rule->{value};
+            return 'pushRules: to is a list of up to 20 push subscription ids'
+                if defined $rule->{to} && (ref $rule->{to} ne 'ARRAY' || @{ $rule->{to} } > 20
+                    || grep { !defined || ref || !/\A[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}\z/i } @{ $rule->{to} });
         }
         @rules = @$parsed;
     }
@@ -252,7 +263,7 @@ sub FhemNativeRelay_Notify {
             next if time - ($hash->{'.fired'}{ $rule->{id} } // 0) < 10;
             $hash->{'.fired'}{ $rule->{id} } = time;
             my %fill = (value => $value, device => $dev->{NAME}, reading => $reading);
-            my $error = FhemNativeRelay_Push($hash, map { ($_ // '') =~ s/\{(value|device|reading)\}/$fill{$1}/gr } $rule->{title}, $rule->{text});
+            my $error = FhemNativeRelay_Push($hash, (map { ($_ // '') =~ s/\{(value|device|reading)\}/$fill{$1}/gr } $rule->{title}, $rule->{text}), $rule->{to});
             Log3 $hash->{NAME}, 4, "$hash->{NAME}: push rule $rule->{id}: $error" if $error;
         }
     }
@@ -706,7 +717,7 @@ sub FhemNativeRelay_Unframe {
     <li><a id="FhemNativeRelay-attr-relayUrl"></a>relayUrl: default wss://relay.fhemnative.de</li>
     <li><a id="FhemNativeRelay-attr-pushRules"></a>pushRules: the push notifications made in the app (JSON). A rule
       fires when its condition starts to hold: <code>[{"id":"1","device":"door","reading":"state","when":"eq","value":"open","title":"Door","text":"is {value}"}]</code>;
-      when: any, eq, ne, gt, lt</li>
+      when: any, eq, ne, gt, lt; to (optional): the ids of the push subscriptions (devices) to notify, else all</li>
     <li><a href="#disable">disable</a></li>
   </ul>
 </ul>

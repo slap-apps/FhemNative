@@ -235,7 +235,9 @@
 			"value": "Wert",
 			"title": "Titel",
 			"text": "Text",
-			"textHint": "{'{value}'}, {'{device}'} und {'{reading}'} werden eingesetzt"
+			"textHint": "{'{value}'}, {'{device}'} und {'{reading}'} werden eingesetzt",
+			"to": "An",
+			"toHint": "leer: alle deine Geräte mit Benachrichtigungen"
 		},
 		"error": {
 			"unsupported": "Dieser Browser kann keine Push-Benachrichtigungen.",
@@ -244,7 +246,12 @@
 			"no-worker": "Push geht nur in der installierten oder gehosteten App.",
 			"subscribe-failed": "Der Browser hat das Abonnieren abgelehnt.",
 			"network": "Keine Verbindung zum Server. Bist du online?"
-		}
+		},
+		"name": "Name dieses Geräts",
+		"nameHint": "so erscheint es bei den Regeln",
+		"unnamed": "Gerät ohne Namen",
+		"gone": "entferntes Gerät",
+		"allDevices": "Alle Geräte"
 	},
 	"release": {
 		"title": "Neu in FhemNative {version}",

@@ -528,6 +528,13 @@ Decided (2026-12-08), reviewed in `design/preview.html` (plain HTML, open in a b
      dich", opened by the service worker; then push off, the FHEM's remote access removed and saved, nothing left in
      the database. (The app's browser pane can't run service workers; Chrome can.) Found on the way: the remove row
      had broken the settings' v-if chain, so setup and "add this device" hid once FHEM had the module; fixed.
+     Push to chosen devices: each subscription has a name (suggested from the browser, e.g. "Mac · Chrome", renamed in
+     the settings; migration `20261210140000_push_device_names.sql`), a rule may name its recipients (`to`: the
+     subscriptions' ids, "An" in the editor; empty: all), the module sends those as PUSHTO (type 6: the ids before the
+     sealed message) and the relay delivers only to them. Tested: the module's frames with a stand-in relay (ids,
+     without `to` to all, bad `to` refused), and on dev with the test FHEM paired to the dev relay and two stand-in
+     subscriptions at FCM: a rule to A reached only A (deleted after FCM's answer, B untouched), then one to B only B;
+     nothing left afterwards.
      *Remote access done (2026-12-10)*: `relaySocket` in `packages/fhem` (a socket for FhemClient: the query and
      login of the direct URL go to the module, handshake, sealed frames, heartbeat every 15 s, closes after three
      missed or one frame that doesn't open; the relay's close codes reported) and `FhemClient.evaluate()` (a tagged
