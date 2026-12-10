@@ -4,7 +4,8 @@
 // Ordinary: every running subscription of that email ends at its period end; a yearly plan past its first year ends
 // after one month at the latest (§ 309 Nr. 9 BGB, the rest is refunded by hand). Extraordinary, a later end than
 // possible, an unknown email or a Stripe error go to review. Each cancellation is stored (public.cancellations) and
-// confirmed by mail to the customer (§ 312k Abs. 4), with a note to MAIL_NOTIFY.
+// confirmed by mail to the customer (§ 312k Abs. 4), with a note to MAIL_NOTIFY; both name the subscriptions found
+// (Supporter, Plus) and when each ends.
 // Env: STRIPE_SECRET_KEY, SENDGRID_API_KEY, MAIL_FROM (a verified SendGrid sender), MAIL_NOTIFY. Deployed without
 // JWT check (supabase/config.jsonc): anyone may cancel; the mail goes to the account's address, so the owner learns of it.
 import type Stripe from 'npm:stripe@18.0.0';
@@ -40,15 +41,18 @@ Deno.serve(async (req) => {
 	const receivedAt = new Date();
 	let outcome: Outcome = 'none', endsAt: Date | null = null, subscriptionId: string | null = null;
 	const notes: string[] = [];
+	const found: Found[] = [];
 	try {
 		for (const sub of await runningSubscriptions(email)) {
 			subscriptionId = sub.id;
 			if (kind === 'extraordinary') {
 				outcome = 'review';
+				found.push({ id: sub.id, plan: planOf(sub), endsAt: null });
 				continue;
 			}
 			const result = await endOrdinary(sub, end, receivedAt);
 			endsAt = result.endsAt;
+			found.push({ id: sub.id, plan: planOf(sub), endsAt: result.endsAt });
 			if (result.note) notes.push(`${sub.id}: ${result.note}`);
 			outcome = outcome === 'review' || result.note ? 'review' : 'done';
 		}
@@ -64,12 +68,21 @@ Deno.serve(async (req) => {
 	if (error) console.error('cancellation not stored', error, entry);
 
 	const summary = summaryOf({ receivedAt, email, name, kind, reason, end });
-	const mailed = await mail(email, 'Deine Kündigung bei FhemNative', confirmation(summary, outcome, endsAt));
-	await mail(NOTIFY, `FhemNative-Kündigung: ${outcome}`, [summary, '', `Ergebnis: ${outcome}`, `Endet: ${endsAt ? dateOf(endsAt) : '–'}`, ...notes, `Mail an Kunden: ${mailed ? 'ja' : 'NEIN'}`].join('\n'));
+	const mailed = await mail(email, 'Deine Kündigung bei FhemNative', confirmation(summary, outcome, found));
+	const abos = found.map((f) => `${f.plan} (${f.id}), endet ${f.endsAt ? dateOf(f.endsAt) : '–'}`).join('; ') || '–';
+	await mail(NOTIFY, `FhemNative-Kündigung: ${outcome}`, [summary, '', `Ergebnis: ${outcome}`, `Abos: ${abos}`, ...notes, `Mail an Kunden: ${mailed ? 'ja' : 'NEIN'}`].join('\n'));
 	if (mailed && row) await db.from('cancellations').update({ mailed: true }).eq('id', row.id);
 
 	return reply(200, { receivedAt: receivedAt.toISOString(), outcome, endsAt: endsAt?.toISOString() ?? null, mailed });
 });
+
+type Found = { id: string; plan: string; endsAt: Date | null };
+
+/** the plan's name for the mails, from the price's lookup key (supporter_month, plus_year) */
+function planOf(sub: Stripe.Subscription) {
+	const plan = sub.items.data[0]?.price.lookup_key?.split('_')[0];
+	return plan === 'plus' ? 'Plus' : plan === 'supporter' ? 'Supporter' : plan || 'unbekannt';
+}
 
 async function runningSubscriptions(email: string): Promise<Stripe.Subscription[]> {
 	const customers = await stripe.customers.list({ email, limit: 10 });
@@ -106,7 +119,7 @@ const dateOf = (d: Date) => d.toLocaleDateString('de-DE', berlin);
 function summaryOf(c: { receivedAt: Date; email: string; name: string; kind: string; reason: string; end: string | null }) {
 	return [
 		`Eingang: ${c.receivedAt.toLocaleString('de-DE', berlin)} Uhr`,
-		'Vertrag: FhemNative-Abonnement (Supporter)',
+		'Vertrag: FhemNative-Abonnement (Supporter oder Plus)',
 		`E-Mail-Adresse des Kontos: ${c.email}`,
 		...(c.name ? [`Name: ${c.name}`] : []),
 		`Art der Kündigung: ${c.kind === 'ordinary' ? 'ordentlich' : 'außerordentlich'}`,
@@ -115,12 +128,13 @@ function summaryOf(c: { receivedAt: Date; email: string; name: string; kind: str
 	].join('\n');
 }
 
-function confirmation(summary: string, outcome: Outcome, endsAt: Date | null) {
-	const result = outcome === 'done' && endsAt
-		? `Dein Abo endet am ${dateOf(endsAt)}. Bis dahin bleibt es aktiv, danach wird nichts mehr abgebucht.`
+function confirmation(summary: string, outcome: Outcome, found: Found[]) {
+	const named = found.map((f) => `„${f.plan}"`).join(' und ');
+	const result = outcome === 'done' && found.every((f) => f.endsAt)
+		? found.map((f) => `Dein Abo „${f.plan}" endet am ${dateOf(f.endsAt!)}. Bis dahin bleibt es aktiv, danach wird nichts mehr abgebucht.`).join('\n')
 		: outcome === 'none'
 			? 'Zu dieser E-Mail-Adresse haben wir kein laufendes Abo gefunden. Wir prüfen deine Kündigung und melden uns bei dir.'
-			: 'Wir prüfen deine Kündigung und teilen dir mit, zu welchem Datum dein Abo endet.';
+			: `Wir prüfen deine Kündigung${named ? ` (Abo ${named})` : ''} und teilen dir mit, zu welchem Datum dein Abo endet.`;
 	return [
 		'Hallo,', '',
 		'wir haben deine Kündigung erhalten:', '',

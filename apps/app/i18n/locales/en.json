@@ -202,7 +202,7 @@
 		"title": "Cancellation",
 		"lead": "Cancel your FhemNative subscription here, no sign-in needed. You get a confirmation by email right away.",
 		"contract": "Contract",
-		"contractName": "FhemNative subscription (Supporter)",
+		"contractName": "FhemNative subscription (Supporter or Plus)",
 		"kind": "Type of cancellation",
 		"ordinary": "Regular",
 		"extraordinary": "For cause",
