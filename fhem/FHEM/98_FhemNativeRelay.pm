@@ -27,6 +27,11 @@
 # after that each frame is one websocket message. An empty frame is a heartbeat, sent by both sides every 15 s: a
 # channel without a valid frame for 45 s is closed (so the relay can't hold back a command and deliver it later), and
 # one whose first frame doesn't arrive within 10 s too.
+#
+# Push: the attribute pushRules holds the rules the app makes (JSON: [{"id","device","reading","when","value","title",
+# "text"}], when: any, eq, ne, gt, lt), and the module watches the events itself (NotifyFn), so the rules work while no
+# app is open and device names never reach the relay. A rule fires when its condition starts to hold (any: on every
+# change), at most every 10 s; title and text may use {value}, {device}, {reading}. `set ... push` stays for notify/DOIF.
 package main;
 
 use strict;
@@ -64,7 +69,8 @@ sub FhemNativeRelay_Initialize {
     $hash->{GetFn}    = 'FhemNativeRelay_Get';
     $hash->{AttrFn}   = 'FhemNativeRelay_Attr';
     $hash->{ReadFn}   = 'FhemNativeRelay_Read';
-    $hash->{AttrList} = 'disable:0,1 fhemweb relayUrl ' . $readingFnAttributes;
+    $hash->{NotifyFn} = 'FhemNativeRelay_Notify';
+    $hash->{AttrList} = 'disable:0,1 fhemweb relayUrl pushRules:textField-long ' . $readingFnAttributes;
 }
 
 sub FhemNativeRelay_Channels { $FNR_channels{"$_[0]"} //= {} }
@@ -81,6 +87,7 @@ sub FhemNativeRelay_Define {
     my ($other) = grep { $_ ne $hash->{NAME} && ($defs{$_}{TYPE} // '') eq 'FhemNativeRelay' && ($defs{$_}{INSTANCE} // '') eq $instance } keys %defs;
     return "$other already uses instance $instance" if $other;
     $hash->{INSTANCE} = $instance;
+    FhemNativeRelay_Rules($hash, undef);
     FhemNativeRelay_Start($hash) if $init_done;
     InternalTimer(gettimeofday() + 1, 'FhemNativeRelay_Start', $hash) if !$init_done;
     return undef;
@@ -104,6 +111,7 @@ sub FhemNativeRelay_Delete {
 sub FhemNativeRelay_Attr {
     my ($cmd, $name, $attr, $value) = @_;
     my $hash = $defs{$name};
+    return FhemNativeRelay_Rules($hash, $cmd eq 'set' ? $value : undef) if $attr eq 'pushRules';
     # plain ws:// only for a development relay on this machine or in the home network: it carries the relay secret
     return "$name: relayUrl must be wss://<host>, or ws:// to a local address"
         if $attr eq 'relayUrl' && $cmd eq 'set'
@@ -164,18 +172,91 @@ sub FhemNativeRelay_Set {
         my $text = join ' ', @args;
         return 'Usage: set <name> push "<title>" "<text>"' if $text !~ /\S/;
         my ($title, $body) = $text =~ /^"([^"]*)"\s+"?(.*?)"?\s*$/s ? ($1, $2) : ('FHEM', $text =~ s/^"(.*)"$/$1/sr);
-        # characters for JSON: FHEM without unicode encoding hands over UTF-8 bytes
-        ($title, $body) = map { utf8::is_utf8($_) ? $_ : Encode::decode('UTF-8', $_) } $title, $body;
-        my $key = FhemNativeRelay_Key($hash);
-        return "$name is not paired" if !$key;
-        return "$name is not connected to the relay" if !$hash->{CONNECTED};
-        my $message = JSON::PP->new->utf8->canonical->encode({ title => $title, body => $body, time => int(time) });
-        my $sealed = eval { FhemNativeCrypto::seal_push($key, $message) };
-        return "$name: " . ($@ || 'no key') if !defined $sealed;
-        FhemNativeRelay_SendRelay($hash, $FNR_OP{push}, 0, $sealed);
-        return undef;
+        return FhemNativeRelay_Push($hash, $title, $body);
     }
     return $usage;
+}
+
+# a push message to the owner's devices, sealed end to end; undef when sent, else why not
+sub FhemNativeRelay_Push {
+    my ($hash, $title, $body) = @_;
+    my $name = $hash->{NAME};
+    # characters for JSON: FHEM without unicode encoding hands over UTF-8 bytes
+    ($title, $body) = map { my $v = $_ // ''; utf8::is_utf8($v) ? $v : Encode::decode('UTF-8', $v) } $title, $body;
+    # the relay takes 2 kB sealed; a notification shows far less
+    ($title, $body) = (substr($title, 0, 100), substr($body, 0, 500));
+    my $key = FhemNativeRelay_Key($hash);
+    return "$name is not paired" if !$key;
+    return "$name is not connected to the relay" if !$hash->{CONNECTED};
+    my $message = JSON::PP->new->utf8->canonical->encode({ title => $title, body => $body, time => int(time) });
+    my $sealed = eval { FhemNativeCrypto::seal_push($key, $message) };
+    return "$name: " . ($@ || 'no key') if !defined $sealed;
+    FhemNativeRelay_SendRelay($hash, $FNR_OP{push}, 0, $sealed);
+    return undef;
+}
+
+# ---- push rules ----------------------------------------------------------------------------------------------------
+
+# takes pushRules (JSON, or undef for none): checked, kept parsed, and only the rules' devices are watched
+sub FhemNativeRelay_Rules {
+    my ($hash, $value) = @_;
+    my @rules;
+    if (defined $value && $value =~ /\S/) {
+        my $json = utf8::is_utf8($value) ? Encode::encode('UTF-8', $value) : $value;
+        my $parsed = eval { JSON::PP->new->utf8->decode($json) };
+        return "pushRules: not JSON ($@)" if ref $parsed ne 'ARRAY';
+        return 'pushRules: at most 50 rules' if @$parsed > 50;
+        for my $rule (@$parsed) {
+            return 'pushRules: each rule needs id, device, reading, when, title'
+                if ref $rule ne 'HASH' || grep { !defined $rule->{$_} || ref $rule->{$_} } qw(id device reading when title);
+            return "pushRules: unknown condition $rule->{when}" if $rule->{when} !~ /\A(?:any|eq|ne|gt|lt)\z/;
+            return "pushRules: $rule->{when} needs a value" if $rule->{when} ne 'any' && !defined $rule->{value};
+        }
+        @rules = @$parsed;
+    }
+    $hash->{'.rules'} = \@rules;
+    $hash->{'.matched'} = {};
+    # its own name when there are no rules: no other device's events at all
+    my %devices = map { $_->{device} => 1 } @rules;
+    setNotifyDev($hash, %devices ? join(',', sort keys %devices) : $hash->{NAME});
+    return undef;
+}
+
+sub FhemNativeRelay_Number { ($_[0] // '') =~ /(-?\d+(?:[.,]\d+)?)/ ? ($1 =~ tr/,/./r) + 0 : undef }
+
+sub FhemNativeRelay_Holds {
+    my ($rule, $value) = @_;
+    my $when = $rule->{when};
+    return 1 if $when eq 'any';
+    return $value eq $rule->{value} if $when eq 'eq';
+    return $value ne $rule->{value} if $when eq 'ne';
+    my ($have, $limit) = (FhemNativeRelay_Number($value), FhemNativeRelay_Number($rule->{value}));
+    return 0 if !defined $have || !defined $limit;
+    return $when eq 'gt' ? $have > $limit : $have < $limit;
+}
+
+sub FhemNativeRelay_Notify {
+    my ($hash, $dev) = @_;
+    my $rules = $hash->{'.rules'} or return;
+    my @mine = grep { $_->{device} eq $dev->{NAME} } @$rules or return;
+    return if IsDisabled($hash->{NAME});
+    for my $event (@{ deviceEvents($dev, 1) // [] }) {
+        next if !defined $event;
+        my ($reading, $value) = $event =~ /\A([^:\s]+):\s?(.*)\z/s ? ($1, $2) : ('state', $event);
+        for my $rule (grep { $_->{reading} eq $reading } @mine) {
+            # a condition fires when it starts to hold, not again while it keeps holding (any: every change)
+            my $holds = FhemNativeRelay_Holds($rule, $value);
+            my $was = $hash->{'.matched'}{ $rule->{id} };
+            $hash->{'.matched'}{ $rule->{id} } = $holds;
+            next if !$holds || ($was && $rule->{when} ne 'any');
+            next if time - ($hash->{'.fired'}{ $rule->{id} } // 0) < 10;
+            $hash->{'.fired'}{ $rule->{id} } = time;
+            my %fill = (value => $value, device => $dev->{NAME}, reading => $reading);
+            my $error = FhemNativeRelay_Push($hash, map { ($_ // '') =~ s/\{(value|device|reading)\}/$fill{$1}/gr } $rule->{title}, $rule->{text});
+            Log3 $hash->{NAME}, 4, "$hash->{NAME}: push rule $rule->{id}: $error" if $error;
+        }
+    }
+    return undef;
 }
 
 sub FhemNativeRelay_Get {
@@ -623,6 +704,9 @@ sub FhemNativeRelay_Unframe {
   <ul>
     <li><a id="FhemNativeRelay-attr-fhemweb"></a>fhemweb: the FHEMWEB device the app reaches (default WEB)</li>
     <li><a id="FhemNativeRelay-attr-relayUrl"></a>relayUrl: default wss://relay.fhemnative.de</li>
+    <li><a id="FhemNativeRelay-attr-pushRules"></a>pushRules: the push notifications made in the app (JSON). A rule
+      fires when its condition starts to hold: <code>[{"id":"1","device":"door","reading":"state","when":"eq","value":"open","title":"Door","text":"is {value}"}]</code>;
+      when: any, eq, ne, gt, lt</li>
     <li><a href="#disable">disable</a></li>
   </ul>
 </ul>

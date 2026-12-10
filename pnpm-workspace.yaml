@@ -12,6 +12,8 @@ catalogs:
     '@nuxt/ui': ^4.13.0
     '@nuxtjs/i18n': ^10.6.0
     '@vite-pwa/nuxt': ^2.0.5
+    # the app's own service worker (apps/app/service-worker/sw.ts: precaching, push)
+    '@vite-pwa/workbox-swkit': ^8.0.15
     '@vueuse/nuxt': ^14.4.0
     h3: ^1.15.11
     nuxt: ^4.6.4

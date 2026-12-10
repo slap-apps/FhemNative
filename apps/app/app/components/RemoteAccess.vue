@@ -94,10 +94,6 @@
 					<UIcon name="i-lucide-unlink" class="size-5 flex-none text-muted"/>
 				</SettingsRow>
 			</template>
-			<!-- the whole FHEM, at home: module and instance go, for every device -->
-			<SettingsRow v-if="plus && atHome && (here || remote)" :title="t('remote.remove')" :hint="t('remote.removeHint')" @click="removeOpen = true">
-				<UIcon name="i-lucide-trash-2" class="size-5 flex-none text-error"/>
-			</SettingsRow>
 
 			<template v-else>
 				<SettingsRow v-if="here && atHome" :title="t('remote.add')" :hint="t('remote.addHint')" :disabled="!!running" @click="add">
@@ -109,6 +105,10 @@
 					<UIcon name="i-lucide-chevron-right" class="size-5 flex-none text-muted"/>
 				</SettingsRow>
 			</template>
+			<!-- the whole FHEM, at home: module and instance go, for every device -->
+			<SettingsRow v-if="plus && atHome && (here || remote)" :title="t('remote.remove')" :hint="t('remote.removeHint')" @click="removeOpen = true">
+				<UIcon name="i-lucide-trash-2" class="size-5 flex-none text-error"/>
+			</SettingsRow>
 		</div>
 
 		<Sheet v-model:open="open" :title="t('remote.setup')" :subtitle="t('remote.setupText')">

@@ -513,6 +513,21 @@ Decided (2026-12-08), reviewed in `design/preview.html` (plain HTML, open in a b
      domain, secrets) and its deploy in CI; prod gets the migration and function with the next release.
    - App: `useEntitlement`, the relay transport in `FhemClient`, "Fernzugriff" and "Benachrichtigungen" in settings
      (set up at home, add a device), web push in the service worker, Plus on `/account`.
+     *Push built (2026-12-10)*: the module's `pushRules` attribute (JSON rules: device, reading, when any/eq/ne/gt/lt,
+     value, title, text with {value}/{device}/{reading}) and a NotifyFn watching only the rules' devices; a rule
+     fires when its condition starts to hold (any: every change), at most every 10 s. Settings "Benachrichtigungen"
+     (Plus, remote access on): this device on or off (`usePush`: permission, subscription with the relay's VAPID key
+     into `push_subscriptions`, the instance's key to the service worker through IndexedDB), the rules with an editor
+     (the component editor's device, reading and value inputs), written into FHEM over the connection (home or relay),
+     `save` on request. The app has its own service worker now (`service-worker/sw.ts`, strategy `buildSW`,
+     `@vite-pwa/workbox-swkit`): precaching and navigation as before, push opened with `openPush`, dropped when older
+     than 10 minutes or seen before, a tap opens the app. Tested: the rule logic in FHEM 6.5 (edges, 10 s,
+     conditions, bad input), the editor writing a rule with umlauts, a fired rule's push reaching Google's push
+     service through the relay (a stand-in subscription, deleted after FCM's answer), and end to end in Chrome with
+     the built app: device added, notifications on, the rule fired in FHEM and Chrome showed "Lampe – ist on – grüß
+     dich", opened by the service worker; then push off, the FHEM's remote access removed and saved, nothing left in
+     the database. (The app's browser pane can't run service workers; Chrome can.) Found on the way: the remove row
+     had broken the settings' v-if chain, so setup and "add this device" hid once FHEM had the module; fixed.
      *Remote access done (2026-12-10)*: `relaySocket` in `packages/fhem` (a socket for FhemClient: the query and
      login of the direct URL go to the module, handshake, sealed frames, heartbeat every 15 s, closes after three
      missed or one frame that doesn't open; the relay's close codes reported) and `FhemClient.evaluate()` (a tagged

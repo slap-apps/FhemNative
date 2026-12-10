@@ -113,6 +113,8 @@
 			</div>
 			<!-- remote access through the relay (FhemNative Plus); only with accounts -->
 			<RemoteAccess v-if="accounts && !demo"/>
+			<!-- push notifications, with remote access set up on this device (FhemNative Plus) -->
+			<PushNotifications v-if="accounts && !demo && plus && settings.remote.value"/>
 
 			<!-- display -->
 			<h2 class="mt-8 px-2 text-[13px] text-muted">{{ t('settings.display') }}</h2>

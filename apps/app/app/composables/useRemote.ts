@@ -12,6 +12,8 @@ import type { RemoteAccess } from './useSettings';
  * command line: FHEM logs those at verbose 5 (the code is spent seconds later).
  */
 const DEFAULT_RELAY = 'wss://relay.fhemnative.de';
+/** a push rule as the module's pushRules attribute holds it (98_FhemNativeRelay.pm) */
+export type PushRule = { id: string, device: string, reading: string, when: 'any' | 'eq' | 'ne' | 'gt' | 'lt', value?: string, title: string, text?: string };
 export type SetupStep = 'code' | 'install' | 'pair' | 'relay' | 'test';
 type Found = { device: string, instance: string };
 
@@ -205,5 +207,32 @@ export const useRemote = createSharedComposable(() => {
 		return null;
 	}
 
-	return { remote, atHome, here, setup, join, save, forget, removeHere, deleteInstance };
+	// ---- push rules: the module's pushRules attribute, read and written over the connection (home or relay) ----
+	const ruleDevice = () => remote.value?.device ?? here.value?.device;
+
+	/** the rules, or null without a connection or module */
+	async function readRules(): Promise<PushRule[] | null> {
+		const device = ruleDevice();
+		const raw = device ? await perl(`AttrVal("${device}","pushRules","[]")`) : null;
+		if (raw === null) return null;
+		try {
+			const rules = JSON.parse(raw || '[]');
+			return Array.isArray(rules) ? rules : [];
+		} catch {
+			return [];
+		}
+	}
+
+	/** stores the rules in FHEM (the attribute; `save` keeps them in fhem.cfg): null, or FHEM's message */
+	async function writeRules(rules: PushRule[]): Promise<string | null> {
+		const device = ruleDevice();
+		if (!device) return 'no-module';
+		if (!rules.length) return (await run(`deleteattr ${device} pushRules`)) || null;
+		// base64: quotes, braces and umlauts reach FHEM's command line untouched
+		const json = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(rules))));
+		const out = await perl(`fhem("attr ${device} pushRules " . MIME::Base64::decode_base64("${json}"), 1) // ""`);
+		return out === null ? 'no-answer' : out || null;
+	}
+
+	return { remote, atHome, here, setup, join, save, forget, removeHere, deleteInstance, readRules, writeRules };
 });

@@ -207,6 +207,45 @@
 		"deleteConfirm": "Delete",
 		"instancesHint": "Your FHEM installations with remote access, three at most. Delete one whose FHEM is gone."
 	},
+	"push": {
+		"title": "Notifications",
+		"device": "On this device",
+		"deviceHint": "push notifications from your FHEM",
+		"unsupported": "This browser can't receive push notifications. On an iPhone: “Add to Home Screen” first.",
+		"blocked": "Blocked in the browser: allow notifications in the site settings.",
+		"rules": "Rules",
+		"offline": "Connect to FHEM to see and change the rules.",
+		"add": "Add rule",
+		"edit": "Edit rule",
+		"editText": "FHEM checks the rule itself and sends a notification once the condition holds, even with the app closed.",
+		"delete": "Delete",
+		"save": "Save",
+		"saveHint": "so the rules survive a restart of FHEM",
+		"when": {
+			"any": "changes",
+			"eq": "becomes",
+			"ne": "is no longer",
+			"gt": "rises above",
+			"lt": "falls below"
+		},
+		"fields": {
+			"device": "Device",
+			"reading": "Reading",
+			"when": "When",
+			"value": "Value",
+			"title": "Title",
+			"text": "Text",
+			"textHint": "{'{value}'}, {'{device}'} and {'{reading}'} are filled in"
+		},
+		"error": {
+			"unsupported": "This browser can't receive push notifications.",
+			"not-signed-in": "Please sign in to your account.",
+			"denied": "Notifications aren't allowed.",
+			"no-worker": "Push works only in the installed or hosted app.",
+			"subscribe-failed": "The browser refused to subscribe.",
+			"network": "No connection to the server. Are you online?"
+		}
+	},
 	"release": {
 		"title": "New in FhemNative {version}",
 		"ok": "Continue"

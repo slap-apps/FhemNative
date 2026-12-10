@@ -23,6 +23,7 @@
 	},
 	"devDependencies": {
 		"@nuxt/test-utils": "catalog:testing",
+		"@vite-pwa/workbox-swkit": "catalog:nuxt",
 		"@vue/test-utils": "catalog:testing",
 		"happy-dom": "catalog:testing",
 		"vitest": "catalog:testing"

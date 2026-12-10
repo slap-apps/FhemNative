@@ -207,6 +207,45 @@
 		"deleteConfirm": "Löschen",
 		"instancesHint": "Deine FHEM-Installationen mit Fernzugriff, höchstens drei. Lösche eine, deren FHEM es nicht mehr gibt."
 	},
+	"push": {
+		"title": "Benachrichtigungen",
+		"device": "Auf diesem Gerät",
+		"deviceHint": "Push-Benachrichtigungen von deinem FHEM",
+		"unsupported": "Dieser Browser kann keine Push-Benachrichtigungen. Auf dem iPhone: erst „Zum Home-Bildschirm“.",
+		"blocked": "Im Browser blockiert: erlaube Benachrichtigungen in den Website-Einstellungen.",
+		"rules": "Regeln",
+		"offline": "Verbinde dich mit FHEM, um die Regeln zu sehen und zu ändern.",
+		"add": "Regel hinzufügen",
+		"edit": "Regel bearbeiten",
+		"editText": "FHEM prüft die Regel selbst und meldet sich, sobald die Bedingung eintritt, auch wenn die App geschlossen ist.",
+		"delete": "Löschen",
+		"save": "Speichern",
+		"saveHint": "damit die Regeln einen Neustart von FHEM überstehen",
+		"when": {
+			"any": "ändert sich",
+			"eq": "wird",
+			"ne": "ist nicht mehr",
+			"gt": "steigt über",
+			"lt": "fällt unter"
+		},
+		"fields": {
+			"device": "Gerät",
+			"reading": "Reading",
+			"when": "Wann",
+			"value": "Wert",
+			"title": "Titel",
+			"text": "Text",
+			"textHint": "{'{value}'}, {'{device}'} und {'{reading}'} werden eingesetzt"
+		},
+		"error": {
+			"unsupported": "Dieser Browser kann keine Push-Benachrichtigungen.",
+			"not-signed-in": "Bitte melde dich in deinem Konto an.",
+			"denied": "Benachrichtigungen sind nicht erlaubt.",
+			"no-worker": "Push geht nur in der installierten oder gehosteten App.",
+			"subscribe-failed": "Der Browser hat das Abonnieren abgelehnt.",
+			"network": "Keine Verbindung zum Server. Bist du online?"
+		}
+	},
 	"release": {
 		"title": "Neu in FhemNative {version}",
 		"ok": "Weiter"

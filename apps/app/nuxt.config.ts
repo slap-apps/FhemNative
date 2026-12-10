@@ -37,6 +37,9 @@ export default defineNuxtConfig({
 			// FHEM's update gets the relay module from (the website publishes it with the FHEM bundle)
 			relayUrl: 'wss://relay-dev.fhemnative.de',
 			fhemUpdateUrl: 'https://fhemnative.de/fhem/controls_fhemnative.txt',
+			// push (FhemNative Plus): the dev relay's VAPID public key (apps/relay/wrangler.jsonc); NUXT_PUBLIC_VAPID_PUBLIC_KEY
+			// for prod
+			vapidPublicKey: 'BG5lKTHFijv9FfH697cJ1aWLECI7X3sMGcSdCPdNMsnv1C4_Bfju2evH_-Xx1xgvGM_hF_Ly7k6DwB_OO6Uf2gM',
 		},
 	},
 	// dark by default; settings switch it per device
@@ -74,6 +77,9 @@ export default defineNuxtConfig({
 	pwa: {
 		disable: bundle,
 		registerType: 'autoUpdate',
+		// our own worker (service-worker/sw.ts, built by the plugin): precaching as before, and push
+		strategies: 'buildSW',
+		filename: 'sw.js',
 		manifest: {
 			name: 'FhemNative',
 			short_name: 'FhemNative',
@@ -91,9 +97,9 @@ export default defineNuxtConfig({
 				{ src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
 			],
 		},
-		generateSW: {
+		buildSW: {
+			swSrc: 'service-worker/sw.ts',
 			globPatterns: ['**/*.{js,css,html,png,svg,woff2}'],
-			navigateFallback: '/',
 		},
 	},
 	i18n: {
