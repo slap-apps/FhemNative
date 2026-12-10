@@ -100,6 +100,10 @@ export default defineNuxtConfig({
 		buildSW: {
 			swSrc: 'service-worker/sw.ts',
 			globPatterns: ['**/*.{js,css,html,png,svg,woff2}'],
+			// every file with a revision (the module leaves _nuxt/ without one): then Workbox fetches with cache 'reload', past
+			// the browser's cache. Without it a device that once got the app page in place of a script (after 5.0.2) kept it
+			// for good, a black screen; the new keys also replace such broken entries once
+			dontCacheBustURLsMatching: undefined,
 		},
 	},
 	i18n: {
