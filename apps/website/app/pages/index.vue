@@ -1,5 +1,6 @@
 <script setup lang="ts">
-	// The landing page: the live demo in a phone, what FhemNative does, the two ways to run it, pricing.
+	// The landing page: the live demo in a phone, what FhemNative does, FhemNative Plus (remote access and push), the two
+	// ways to run it, pricing.
 	const { t, tm, rt } = useI18n();
 	const localePath = useLocalePath();
 	useSeoMeta({ title: 'FhemNative', titleTemplate: '%s', description: () => t('home.lead'), ogTitle: () => t('home.title'), ogDescription: () => t('home.lead') });
@@ -12,6 +13,11 @@
 		{ key: 'anywhere', icon: 'i-lucide-smartphone' },
 		{ key: 'shared', icon: 'i-lucide-share-2' },
 		{ key: 'themes', icon: 'i-lucide-palette' },
+	];
+	const plus = [
+		{ key: 'remote', icon: 'i-lucide-globe-lock' },
+		{ key: 'e2e', icon: 'i-lucide-shield-check' },
+		{ key: 'push', icon: 'i-lucide-bell-ring' },
 	];
 	const list = (key: string) => (tm(key) as unknown[]).map((item) => rt(item as never));
 </script>
@@ -60,6 +66,21 @@
 			</div>
 		</UPageSection>
 
+		<!-- FhemNative Plus: the launch story -->
+		<UPageSection :title="t('home.plus.title')" :description="t('home.plus.lead')" :ui="{ container: 'max-w-400' }">
+			<div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+				<UPageCard
+					v-for="item in plus" :key="item.key" :icon="item.icon" variant="subtle"
+					:to="localePath(item.key === 'push' ? '/docs/push' : '/docs/remote-access')"
+					:title="t(`home.plus.${item.key}.title`)" :description="t(`home.plus.${item.key}.text`)"
+					:ui="{ root: 'rounded-[26px]', leadingIcon: 'text-primary' }"/>
+			</div>
+			<div class="flex flex-wrap justify-center gap-3">
+				<UButton :to="localePath('/docs/remote-access')" size="lg" trailing-icon="i-lucide-arrow-right">{{ t('home.plus.more') }}</UButton>
+				<UButton :to="localePath('/docs/push')" color="neutral" variant="subtle" size="lg">{{ t('home.plus.pushMore') }}</UButton>
+			</div>
+		</UPageSection>
+
 		<!-- two ways to run it -->
 		<UPageSection :title="t('home.ways.title')" :description="t('home.ways.lead')" :ui="{ container: 'max-w-400' }">
 			<!-- min-w-0: the long install command scrolls in its box instead of widening the page -->
@@ -78,16 +99,22 @@
 
 		<!-- pricing -->
 		<UPageSection id="pricing" :title="t('home.pricing.title')" :description="t('home.pricing.lead')" :ui="{ container: 'max-w-400' }">
-			<UPricingPlans class="mx-auto max-w-4xl">
+			<UPricingPlans class="mx-auto max-w-6xl">
 				<UPricingPlan
 					:title="t('home.pricing.free.title')" :description="t('home.pricing.free.text')" price="0 €"
 					:features="list('home.pricing.free.features')" :button="{ label: t('nav.openApp'), to: 'https://app.fhemnative.de', color: 'neutral', variant: 'subtle' }"
 					:ui="{ root: 'rounded-[26px]' }"/>
 				<UPricingPlan
+					:title="t('home.pricing.plus.title')" :description="t('home.pricing.plus.text')" :price="t('home.pricing.plus.price')"
+					:billing-cycle="t('home.pricing.plus.cycle')" :billing-period="t('home.pricing.plus.period')"
+					:badge="t('home.pricing.plus.badge')" :features="list('home.pricing.plus.features')" highlight
+					:button="{ label: t('home.pricing.plus.cta'), to: 'https://app.fhemnative.de/account' }"
+					:terms="t('home.pricing.plus.terms')" :ui="{ root: 'rounded-[26px]' }"/>
+				<UPricingPlan
 					:title="t('home.pricing.supporter.title')" :description="t('home.pricing.supporter.text')" :price="t('home.pricing.supporter.price')"
 					:billing-cycle="t('home.pricing.supporter.cycle')" :billing-period="t('home.pricing.supporter.period')"
-					:badge="t('home.pricing.supporter.badge')" :features="list('home.pricing.supporter.features')" highlight
-					:button="{ label: t('home.pricing.supporter.cta'), to: 'https://app.fhemnative.de/account' }"
+					:badge="t('home.pricing.supporter.badge')" :features="list('home.pricing.supporter.features')"
+					:button="{ label: t('home.pricing.supporter.cta'), to: 'https://app.fhemnative.de/account', color: 'neutral', variant: 'subtle' }"
 					:terms="t('home.pricing.supporter.terms')" :ui="{ root: 'rounded-[26px]' }"/>
 			</UPricingPlans>
 		</UPageSection>

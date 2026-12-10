@@ -1,6 +1,6 @@
 {
 	"home": {
-		"badge": "New: FhemNative as a web app",
+		"badge": "New: remote access and push with FhemNative Plus",
 		"title": "Your smart home. Your interface.",
 		"lead": "FhemNative turns FHEM into an app for your phone, tablet and computer. Build rooms from switches, sliders and thermostats, no programming needed.",
 		"install": "Install in FHEM",
@@ -39,6 +39,24 @@
 				"text": "Glut, Limette, Polar and Aurora, each light and dark."
 			}
 		},
+		"plus": {
+			"title": "FhemNative Plus: your FHEM from anywhere",
+			"lead": "No port forwarding, no DynDNS, no certificate. A small module in FHEM connects out, and everything between the app and FHEM is end-to-end encrypted.",
+			"remote": {
+				"title": "Remote access",
+				"text": "Directly at home, through the relay when away: the app switches by itself. Set up with one tap in the app, more devices by QR code."
+			},
+			"e2e": {
+				"title": "End-to-end encrypted",
+				"text": "The relay only passes on bytes it can’t read. Commands, states and notifications stay between your devices and FHEM."
+			},
+			"push": {
+				"title": "Push notifications",
+				"text": "Click rules together in the app: FHEM tells you when the front door opens or the basement gets too damp, even with the app closed and on the device you choose."
+			},
+			"more": "How remote access works",
+			"pushMore": "Push notifications"
+		},
 		"ways": {
 			"title": "Two ways to the app",
 			"lead": "Both with the same features.",
@@ -48,13 +66,13 @@
 			},
 			"hosted": {
 				"title": "app.fhemnative.de",
-				"text": "Always up to date and installable as an app. Needs an encrypted connection to FHEM, e.g. through a reverse proxy.",
+				"text": "Always up to date and installable as an app. Needs an encrypted connection to FHEM, e.g. through a reverse proxy, or FhemNative Plus.",
 				"more": "Set up the connection"
 			}
 		},
 		"pricing": {
 			"title": "Pricing",
-			"lead": "Every feature is free. If you like, support its development.",
+			"lead": "The app is free. Plus adds remote access and push notifications, Supporter supports the development.",
 			"free": {
 				"title": "Free",
 				"text": "The whole app, forever.",
@@ -64,6 +82,24 @@
 					"Shared config in FHEM",
 					"No account needed"
 				]
+			},
+			"plus": {
+				"title": "Plus",
+				"text": "Your FHEM from anywhere, with push notifications.",
+				"badge": "New",
+				"price": "€4.99",
+				"cycle": "/ month",
+				"period": "or €49.99 a year",
+				"features": [
+					"Remote access, no port forwarding",
+					"End-to-end encrypted",
+					"Push on your own rules",
+					"Up to three FHEM installations",
+					"Includes the Supporter badge",
+					"Cancel any time"
+				],
+				"cta": "Get Plus",
+				"terms": "Incl. VAT."
 			},
 			"supporter": {
 				"title": "Supporter",
@@ -101,7 +137,7 @@
 			"docs": "Set up and develop",
 			"components": "{n} components, live",
 			"demo": "Try it without FHEM",
-			"pricing": "Free, Supporter optional"
+			"pricing": "Free, Plus and Supporter optional"
 		},
 		"back": "Back"
 	},

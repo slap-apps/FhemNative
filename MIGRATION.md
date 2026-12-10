@@ -571,8 +571,11 @@ Decided (2026-12-08), reviewed in `design/preview.html` (plain HTML, open in a b
      component next to it. Tested with the test FHEM and the dev relay: the QR code read back by the browser's
      detector matches the access, a foreign code is refused, the pasted code set up a device that had forgotten its
      access. Not tried in the browser: camera and picture, and the editor's import on the shared scanner.
-   - Website: pricing with Plus, docs for remote access and push; privacy policy and AGB on slap-apps.de (relay,
-     push, Plus).
+   - Website: pricing with Plus, docs for remote access and push. *Done (2026-12-10)*: a Plus section on the
+     landing page and three plans in the pricing (free, Plus highlighted, Supporter); docs `remote-access` and
+     `push` (de/en), "Supporter und Plus" in place of the Supporter page (same slug), troubleshooting and developer
+     renumbered behind them, connection, settings and troubleshooting point to Plus. Checked in the prerendered
+     build at desktop and phone width. Open: privacy policy and AGB on slap-apps.de (relay, push, Plus).
 
 The `main` part of the pipeline (PR CI, previews, dev deploys) is set up in phase 0 and grows with each phase;
 phase 9 adds `release`.
