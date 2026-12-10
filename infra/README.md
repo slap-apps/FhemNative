@@ -26,6 +26,7 @@ Migrations are only added, never changed once on `main`. Function secrets and au
 | Supabase | Frankfurt, organisation FhemNative; custom SMTP (SendGrid) for the code mails |
 | Function secrets | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `SENDGRID_API_KEY`, `MAIL_FROM`, `MAIL_NOTIFY`; optional `STRIPE_TAX=off`, `APP_URL` |
 | Stripe | product with metadata `plan = supporter`, prices by lookup keys `supporter_month` / `supporter_year`; webhook to `<supabase>/functions/v1/stripe-webhook` with `checkout.session.completed` and `customer.subscription.created/updated/deleted/paused/resumed`; terms URL in the public details (Checkout asks for consent) |
+| Relay (Worker) | `apps/relay`: `fhemnative-relay-dev` (dev's Supabase) and `fhemnative-relay` (`--env production`, custom domain `relay.fhemnative.de`, prod's Supabase); secrets `SUPABASE_SECRET_KEY`, `VAPID_PRIVATE_KEY` per Worker (`pnpm wrangler secret put … [--env production]`), the VAPID public key in `wrangler.jsonc` (`node tools/vapid-keys.mjs` makes a pair) |
 | Cloudflare Pages | `fhemnative-app`: `pnpm nx build app` → `apps/app/dist`; `fhemnative-website`: `pnpm build:prd:website` → `apps/website/dist` (also publishes the FHEM bundle, `tools/fhem-bundle.mjs`); production branch `release`; production variables `NUXT_PUBLIC_SUPABASE_URL` / `_KEY` of prod |
 | GitHub | environments `dev` / `production` with the secret `SUPABASE_ACCESS_TOKEN`; `production` also with the variables `NUXT_PUBLIC_SUPABASE_URL` / `_KEY` |
 | DNS | the zone `fhemnative.de` is on Cloudflare; Pages manages the records of its custom domains |
@@ -39,4 +40,9 @@ Dev's Supabase URL and publishable key are the defaults in `apps/app/nuxt.config
 - `cancellations`: every cancellation sent through `/cancel` (§ 312k BGB), as proof of receipt. `outcome = 'review'`
   or `'none'` needs a person (the mail to `MAIL_NOTIFY` says why); rows go three years after the end of their year.
 
-Users read their own `customers` and `subscriptions` rows; nothing is written through the Data API.
+- `relay_instances`: a user's FHEM instances for remote access (at most 3), with the hash of the module's secret;
+  `relay_pairings`: single-use pairing codes (hashes, 10 minutes); `push_subscriptions`: the user's devices for push.
+
+Users read their own `customers` and `subscriptions` rows; they read, rename and delete their own instances (not the
+secret's hash) and manage their own push subscriptions. Everything else is written by the Edge Functions and the
+relay, with the secret key.

@@ -10,6 +10,8 @@ out-tsc
 *.env.vault
 
 .wrangler
+# local Worker secrets (wrangler dev)
+.dev.vars*
 
 # dependencies
 node_modules

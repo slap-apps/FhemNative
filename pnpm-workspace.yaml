@@ -32,6 +32,10 @@ catalogs:
   # accounts and the Supporter subscription (apps/app composables/useSupabase.ts); optional: no URL, no accounts
   supabase:
     '@supabase/supabase-js': ^2.119.2
+  # the relay for remote access and push (apps/relay): a Cloudflare Worker with Durable Objects
+  cloudflare:
+    '@cloudflare/workers-types': ^5.20261208.1
+    wrangler: ^4.172.1
   # the relay's end-to-end encryption (packages/fhem relay-crypto.ts): HMAC-SHA256, audited, no other dependencies
   crypto:
     '@noble/hashes': ^1.8.0

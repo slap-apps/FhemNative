@@ -475,8 +475,32 @@ Decided (2026-12-08), reviewed in `design/preview.html` (plain HTML, open in a b
      and host name checked (a wrong host, self-signed and expired certificates are refused). Still to test on a
      Raspberry Pi and against the real relay.
    - `apps/relay`: the Worker and Durable Object, auth (Supabase token + Plus, instance secret), limits.
+     *Done*: `apps/relay` (wrangler; `pnpm nx run relay:serve`, `relay:deploy`, without env dev's Supabase,
+     `--env production` relay.fhemnative.de). `/v1/fhem/<instance>` takes the module (secret, pairing code once),
+     `/v1/app/<instance>` the app (subprotocols `fhemnative.v1` and `fhemnative.auth.<access token>`; the user must
+     own the instance); both need the owner's Plus. One Durable Object per instance with websocket hibernation: one
+     module socket (a new one replaces it), up to 16 apps, each its own channel numbered by the relay; nothing is
+     sent to the module before its HELLO; 8 MB per message, 2 GB per instance and day, 60 pushes an hour; every hour
+     Plus, the instance, the module's secret and the apps' tokens are checked again and what no longer holds is
+     closed (close codes 4000 closed by FHEM, 4401 sign in or pair again, 4402 no Plus, 4404 FHEM offline, 4409
+     replaced, 4429 limits, 4504 FHEM didn't answer). Web Push with WebCrypto (RFC 8291, checked byte for byte
+     against the RFC's example; VAPID ES256), only to the browsers' push services, gone subscriptions deleted.
+     Secrets: `SUPABASE_SECRET_KEY`, `VAPID_PRIVATE_KEY` (`tools/vapid-keys.mjs` makes a pair). Tested end to end
+     with `wrangler dev`, the module in FHEM 6.5, a stand-in Supabase and push service (30 checks: pairing and
+     claims, every refusal at the door, jsonlist2/set/500 kB through the Worker, push with VAPID and both
+     encryptions, gone subscriptions, the check closing expired tokens and ended Plus for apps and module, FHEM
+     offline, 150 s idle with the module's pings answered, nothing secret in the Worker's log).
    - Supabase: `relay_instances`, `push_subscriptions`, a pairing function; Stripe: the Plus product
-     (`plan = plus`, lookup keys `plus_month` / `plus_year`) in sandbox and live.
+     (`plan = plus`, lookup keys `plus_month` / `plus_year`) in sandbox and live. *Done, on dev (2026-12-10)*:
+     migration `20261210100000_relay.sql` (`relay_instances`, `relay_pairings`, `push_subscriptions` with RLS;
+     `has_plus` and `relay_claim` for the secret key only) and the Edge Function `relay-pair` (a code for a new or
+     an own instance, at most 3 instances per user, 10 minutes, single use, only its hash kept). Tested on dev's
+     database in a rolled-back transaction (32 checks: `has_plus` for every subscription state, `relay_claim` fresh,
+     repeated, refused, expired and foreign codes, and as a signed-in user: only own instances, no secret hash, no
+     pairings, no calls of the functions, no direct inserts, rename and delete only own, push subscriptions only
+     own and https); `relay-pair` refuses without a user (401) and other methods (405). Open: a code issued to a real
+     Plus user (needs the Plus product), the Plus product in Stripe, the relay's Cloudflare setup (Worker, custom
+     domain, secrets) and its deploy in CI; prod gets the migration and function with the next release.
    - App: `useEntitlement`, the relay transport in `FhemClient`, "Fernzugriff" and "Benachrichtigungen" in settings
      (set up at home, add a device), web push in the service worker, Plus on `/account`.
    - Website: pricing with Plus, docs for remote access and push; privacy policy and AGB on slap-apps.de (relay,

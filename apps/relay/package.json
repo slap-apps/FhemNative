@@ -1,0 +1,25 @@
+{
+	"name": "@org/relay",
+	"version": "0.0.1",
+	"private": true,
+	"type": "module",
+	"nx": {
+		"name": "relay",
+		"targets": {
+			"typecheck": {
+				"command": "tsc --noEmit -p tsconfig.json"
+			},
+			"serve": {
+				"command": "wrangler dev",
+				"continuous": true
+			},
+			"deploy": {
+				"command": "wrangler deploy"
+			}
+		}
+	},
+	"devDependencies": {
+		"@cloudflare/workers-types": "catalog:cloudflare",
+		"wrangler": "catalog:cloudflare"
+	}
+}
