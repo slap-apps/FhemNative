@@ -24,9 +24,10 @@
 
 # Project rules
 
-- The migration plan is `MIGRATION.md`; keep its phases and decisions up to date when they change.
+- The project's rules are in `CONTRIBUTING.md` ("Rules"), the hosted setup in `infra/README.md`; keep both up to date
+  when they change.
 - `legacy/` is the old Angular app, for reference only: read it to port features, never build or change it.
 - Exported room configs and the shared-config reading from the old app must keep importing unchanged.
 - Public repository: no secrets, keys or tokens in code, configs or commits. Only publishable keys may be committed.
 - Don't create `*.spec.ts` / `*.test.ts` files (or other tests) unless explicitly asked, except in `packages/fhem`,
-  whose protocol code is tested with vitest (MIGRATION.md, phase 1).
+  whose protocol code is tested with vitest (CONTRIBUTING.md, "Rules").

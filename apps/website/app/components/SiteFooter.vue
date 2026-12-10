@@ -1,5 +1,5 @@
 <script setup lang="ts">
-	// Legal texts live on slap-apps.de (MIGRATION.md, Legal); the cancel page is in the app (§ 312k BGB).
+	// Legal texts live on slap-apps.de (CONTRIBUTING.md, Rules); the cancel page is in the app (§ 312k BGB).
 	const { t } = useI18n();
 	const localePath = useLocalePath();
 

@@ -206,7 +206,7 @@
 				</SettingsRow>
 			</div>
 
-			<!-- infos: the docs, the source and the legal texts (they live on slap-apps.de, MIGRATION.md "Legal") -->
+			<!-- infos: the docs, the source and the legal texts (they live on slap-apps.de, CONTRIBUTING.md "Rules") -->
 			<h2 class="mt-8 px-2 text-[13px] text-muted">{{ t('settings.about') }}</h2>
 			<div class="mt-3 overflow-hidden rounded-[22px] bg-elevated">
 				<SettingsRow v-for="link in links" :key="link.url" :title="link.title" :hint="link.hint" @click="openLink(link.url)">
