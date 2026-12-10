@@ -16,3 +16,5 @@ export {
 export { parseSharedConfig, writeSharedConfig } from './shared-config';
 export { createDemoSocket, demoProfile } from './demo';
 export { createExport, exportFileName, parseExport, type ExportFile } from './export';
+export { cipher, kdf, openPush, randomBytes, relaySession, sealPush } from './relay-crypto';
+export { relaySocket, type RelayTarget } from './relay-socket';

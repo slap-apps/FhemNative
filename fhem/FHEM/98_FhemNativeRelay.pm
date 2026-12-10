@@ -54,6 +54,9 @@ my %FNR_channels;
 
 sub FhemNativeRelay_Initialize {
     my ($hash) = @_;
+    # FHEM's reload (after an update) loads this file again, not the crypto it uses: load that again too
+    delete $INC{'FhemNativeCrypto.pm'};
+    require FhemNativeCrypto;
     $hash->{DefFn}    = 'FhemNativeRelay_Define';
     $hash->{UndefFn}  = 'FhemNativeRelay_Undef';
     $hash->{DeleteFn} = 'FhemNativeRelay_Delete';
@@ -609,7 +612,7 @@ sub FhemNativeRelay_Unframe {
   <b>Set</b>
   <ul>
     <li><code>push "&lt;title&gt;" "&lt;text&gt;"</code>: a notification on the owner's devices, e.g. in a notify:
-      <code>define door_push notify door:open set fhemnative push "Door" "The front door is open"</code></li>
+      <code>define door_push notify door:open set fhemnative_relay push "Door" "The front door is open"</code></li>
     <li><code>reconnect</code></li>
     <li><code>pair &lt;pairing code&gt;</code>, <code>unpair</code>: used by the app</li>
   </ul><br>

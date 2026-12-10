@@ -111,6 +111,8 @@
 					<UIcon name="i-lucide-plus" class="size-4"/>{{ t('settings.addProfile') }}
 				</button>
 			</div>
+			<!-- remote access through the relay (FhemNative Plus); only with accounts -->
+			<RemoteAccess v-if="accounts && !demo"/>
 
 			<!-- display -->
 			<h2 class="mt-8 px-2 text-[13px] text-muted">{{ t('settings.display') }}</h2>

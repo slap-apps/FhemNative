@@ -15,4 +15,13 @@ export const useSettings = createSharedComposable(() => ({
 	navigation: useLocalStorage<'dock' | 'menu'>(key('navigation'), 'dock'),
 	sharedConfig: useLocalStorage<SharedConfigSettings>(key('sharedConfig'), { enabled: false, device: '', reading: '' }),
 	informedVersion: useLocalStorage(key('informedVersion'), ''),
+	// remote access through the relay, set up on this device (useRemote); null: none
+	remote: useLocalStorage<RemoteAccess | null>(key('remote'), null, { serializer: { read: (v) => (v ? JSON.parse(v) : null), write: (v) => JSON.stringify(v) } }),
 }));
+
+/**
+ * Remote access on this device: the relay, the FHEM instance and its end-to-end key (as FHEM's `get … key` gives it),
+ * the relay module's device in FHEM, and FHEMWEB's login (from the profile it was set up with).
+ * shortcut: the key sits in localStorage like the profiles' passwords; whoever reads this device's storage has it
+ */
+export type RemoteAccess = { url: string, instance: string, key: string, device: string, basicAuth: boolean, USER: string, PASSW: string };

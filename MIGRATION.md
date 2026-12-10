@@ -513,6 +513,24 @@ Decided (2026-12-08), reviewed in `design/preview.html` (plain HTML, open in a b
      domain, secrets) and its deploy in CI; prod gets the migration and function with the next release.
    - App: `useEntitlement`, the relay transport in `FhemClient`, "Fernzugriff" and "Benachrichtigungen" in settings
      (set up at home, add a device), web push in the service worker, Plus on `/account`.
+     *Remote access done (2026-12-10)*: `relaySocket` in `packages/fhem` (a socket for FhemClient: the query and
+     login of the direct URL go to the module, handshake, sealed frames, heartbeat every 15 s, closes after three
+     missed or one frame that doesn't open; the relay's close codes reported) and `FhemClient.evaluate()` (a tagged
+     Perl expression's answer, for setting up). The app adds the relay as the last profile when remote access is on
+     and the user has Plus: home first, the relay when home is out of reach; the header says "Fernzugriff". Settings
+     "Fernzugriff": an offer without Plus; with Plus "einrichten" at home (code from `relay-pair`, FHEM's `update all`,
+     `reload`, `define`, `set … pair`, `get … key`, the module's link to the relay, a test through the relay; then
+     FHEM's `save` on request), "Dieses Gerät hinzufügen" when FHEM has it already (the key from FHEM), and removing
+     it from this device. `relayUrl` / `fhemUpdateUrl` in the app's public config (dev relay by default,
+     `NUXT_PUBLIC_RELAY_URL` for prod); dev builds can point FHEM's update elsewhere (`fhemnative.dev.updateUrl` in
+     localStorage). Tested: vitest for the socket and evaluate (62 tests); in the app against the test FHEM 6.5 and the
+     real dev relay: setup through every step, then with home unreachable the app connected through the relay and
+     its requests reached FHEMWEB. On the real FHEM (revision 29494, Perl 5.28) through the dev relay: set up from
+     the app, then with home unreachable the room loaded through the relay, `Steckdosen`/`Ente` switched from the app
+     and FHEM's own changes arrived in the app; everything removed again afterwards. The test found and fixed: the
+     relay device is `fhemnative_relay` (a free name; `fhemnative` is often the shared config's dummy), an instance
+     made for a failed setup is deleted again, and the module loads its crypto again on every reload (an update takes
+     effect without restart). Open: the key by QR code for a device away from home.
    - Website: pricing with Plus, docs for remote access and push; privacy policy and AGB on slap-apps.de (relay,
      push, Plus).
 

@@ -12,7 +12,8 @@ export interface SocketLike {
 	onerror: ((event: unknown) => void) | null;
 }
 
-export type SocketFactory = (url: string, protocol?: string) => SocketLike;
+/** `profile`: the profile being connected, so a factory can pick another transport (the relay) for some */
+export type SocketFactory = (url: string, protocol?: string, profile?: ConnectionProfile) => SocketLike;
 
 // WebSocket types its handlers with MessageEvent/CloseEvent, which are wider than SocketLike's; at runtime it is one
 const browserSocket: SocketFactory = (url, protocol) =>
@@ -83,6 +84,9 @@ export class FhemClient {
 	private readonly queue = new Set<string>();
 	private readonly inflight = new Map<string, { names: string[]; timer: ReturnType<typeof setTimeout> }>();
 	private batchTimer?: ReturnType<typeof setTimeout>;
+	// evaluate(): callers waiting for their answer, by the answer's tag
+	private readonly answers = new Map<string, (text: string | null) => void>();
+	private asked = 0;
 	// device listings (listDevices) by device spec: what arrived so far and who waits for it
 	private readonly listings = new Map<string, { devices: FhemDevice[]; promise: Promise<FhemDevice[]>; resolve: (devices: FhemDevice[]) => void; timer: ReturnType<typeof setTimeout> }>();
 
@@ -182,6 +186,30 @@ export class FhemClient {
 		return this.command(`setReading ${device} ${reading} ${escapeValue(value)}`);
 	}
 
+	/**
+	 * A Perl expression's value from FHEM (as `{ … }` in FHEMWEB), for setting things up: e.g. `fhem(q{get x key}, 1)`.
+	 * null when not connected, not FHEMWEB, or no answer within `timeout`. The answer is tagged, so it can't be
+	 * mixed up with other output; semicolons are doubled (FHEM splits command chains at single ones).
+	 */
+	evaluate(perl: string, timeout = this.timings.request): Promise<string | null> {
+		if (this.status !== 'connected' || this.profile?.type !== 'fhemweb') return Promise.resolve(null);
+		const tag = `fnanswer${++this.asked}`;
+		return new Promise((resolve) => {
+			const timer = setTimeout(() => this.answer(tag, null), timeout);
+			this.answers.set(tag, (text) => {
+				clearTimeout(timer);
+				resolve(text);
+			});
+			if (!this.send(`{ "${tag}:" . (${perl.replaceAll(';', ';;')}) }`)) this.answer(tag, null);
+		});
+	}
+
+	private answer(tag: string, text: string | null): void {
+		const done = this.answers.get(tag);
+		this.answers.delete(tag);
+		done?.(text);
+	}
+
 	/** A raw FHEM command, sent as it is (`;` chains commands). False when not connected. */
 	command(command: string): boolean {
 		const profile = this.profile;
@@ -213,7 +241,7 @@ export class FhemClient {
 
 		let socket: SocketLike;
 		try {
-			socket = this.createSocket(protocol.url(profile), protocol.subprotocol);
+			socket = this.createSocket(protocol.url(profile), protocol.subprotocol, profile);
 		} catch (error) {
 			// an address the browser rejects outright, e.g. ws:// from an https page
 			this.log('error', `Profile ${this.profileIndex + 1}: ${error instanceof Error ? error.message : String(error)}`);
@@ -259,6 +287,7 @@ export class FhemClient {
 		this.devices.clear();
 		this.subscribed.clear();
 		for (const arg of [...this.listings.keys()]) this.endListing(arg);
+		for (const tag of [...this.answers.keys()]) this.answer(tag, null);
 	}
 
 	private endListing(arg: string): void {
@@ -348,8 +377,11 @@ export class FhemClient {
 			}
 			case 'update':
 				return this.update(message.device, message.changes, message.times);
-			case 'reply':
+			case 'reply': {
+				const tagged = /^(fnanswer\d+):([\s\S]*)$/.exec(message.text);
+				if (tagged && this.answers.has(tagged[1]!)) return this.answer(tagged[1]!, tagged[2]!);
 				return this.log('warn', message.text);
+			}
 		}
 	}
 

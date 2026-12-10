@@ -6,6 +6,8 @@ package FhemNativeCrypto;
 
 use strict;
 use warnings;
+# loaded again on every reload of the relay module (98_FhemNativeRelay.pm)
+no warnings 'redefine';
 use Digest::SHA qw(hmac_sha256);
 
 my $VERSION = 'fhemnative/1';

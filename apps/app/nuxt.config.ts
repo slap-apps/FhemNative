@@ -33,6 +33,10 @@ export default defineNuxtConfig({
 			// Edge Functions guard the data); NUXT_PUBLIC_SUPABASE_URL / _KEY override them. Empty: every account feature
 			// hides itself
 			supabase: { url: 'https://ihysbgievdbggkxhelpe.supabase.co', key: 'sb_publishable_J-SyoCxG9veySALvVhyYMw_DO2UTn44' }, // gitleaks:allow (publishable key, public by design)
+			// remote access (FhemNative Plus): the dev relay; NUXT_PUBLIC_RELAY_URL=wss://relay.fhemnative.de for prod. And where
+			// FHEM's update gets the relay module from (the website publishes it with the FHEM bundle)
+			relayUrl: 'wss://relay-dev.fhemnative.de',
+			fhemUpdateUrl: 'https://fhemnative.de/fhem/controls_fhemnative.txt',
 		},
 	},
 	// dark by default; settings switch it per device

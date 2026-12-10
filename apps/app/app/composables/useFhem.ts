@@ -1,4 +1,4 @@
-import { type ConnectionProfile, type ConnectionStatus, type FhemDevice, type Room, FhemClient, parseSharedConfig, writeSharedConfig } from '@org/fhem';
+import { type ConnectionProfile, type ConnectionStatus, type FhemDevice, type Room, type SocketLike, FhemClient, parseSharedConfig, relaySocket, writeSharedConfig } from '@org/fhem';
 
 /**
  * The one connection to FHEM, started with the app (app.vue): status for the header, the client for components, and
@@ -13,11 +13,26 @@ export const useFhem = createSharedComposable(() => {
 	const { t } = useI18n();
 	const { fhemBundle } = useRuntimeConfig().public;
 
-	// served by FHEMWEB itself and nothing set up yet: connect to that FHEM, the browser already holds its login
+	// served by FHEMWEB itself and nothing set up yet: connect to that FHEM, the browser already holds its login. With
+	// remote access (and Plus), the relay comes last: home first, the relay when home is out of reach
+	const relayAllowed = useEntitlement('relay');
 	const profiles = computed<ConnectionProfile[]>(() => {
-		if (settings.profiles.value.length || !fhemBundle) return settings.profiles.value;
-		return [{ ...defaultProfile(), IP: location.hostname, PORT: location.port, WSS: location.protocol === 'https:' }];
+		const own = settings.profiles.value.length || !fhemBundle
+			? settings.profiles.value
+			: [{ ...defaultProfile(), IP: location.hostname, PORT: location.port, WSS: location.protocol === 'https:' }];
+		const remote = settings.remote.value;
+		if (!remote || !relayAllowed.value) return own;
+		return [...own, { ...defaultProfile(), IP: 'relay', PORT: '', WSS: true, basicAuth: remote.basicAuth, USER: remote.USER, PASSW: remote.PASSW, relay: true }];
 	});
+
+	// why the relay ended a connection, told once per reason (the client retries every few seconds)
+	let lastEnd = 0;
+	function relayEnded(code: number, reason: string) {
+		note('warn', `relay: ${code} ${reason}`);
+		const key = code === 4402 ? 'plus' : code === 4404 ? 'offline' : code === 4401 ? 'signIn' : code === 4500 && /401/.test(reason) ? 'login' : null;
+		if (key && code !== lastEnd) toast.add({ title: t('remote.title'), description: t(`remote.end.${key}`), color: 'warning' });
+		lastEnd = code;
+	}
 
 	// the last messages, for the log export in settings (FHEM's and uncaught errors); in memory only
 	const log: string[] = [];
@@ -32,6 +47,11 @@ export const useFhem = createSharedComposable(() => {
 	const realProfile = ref<ConnectionProfile>();
 	const client = new FhemClient({
 		profiles: profiles.value,
+		socket: (url, protocol, profile): SocketLike => {
+			const remote = settings.remote.value;
+			if (profile?.relay && remote) return relaySocket(relayTarget(remote, relayEnded), url);
+			return (protocol ? new WebSocket(url, protocol) : new WebSocket(url)) as unknown as SocketLike;
+		},
 		onLog(level, message) {
 			note(level, message);
 			if (!settings.allowToasts.value) return console[level === 'error' ? 'error' : 'info']('[FHEM]', message);
@@ -39,6 +59,7 @@ export const useFhem = createSharedComposable(() => {
 		},
 	});
 	client.onStatus((value) => {
+		if (value === 'connected') lastEnd = 0;
 		status.value = value;
 		realProfile.value = client.profile;
 	});

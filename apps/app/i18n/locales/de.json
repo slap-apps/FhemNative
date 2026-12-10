@@ -140,6 +140,59 @@
 			"valid": "Das Reading enthält keine Räume von FhemNative. Übertragen überschreibt es."
 		}
 	},
+	"remote": {
+		"title": "Fernzugriff",
+		"offer": "Mit FhemNative Plus: FHEM von unterwegs, ohne Portfreigabe und Ende-zu-Ende verschlüsselt",
+		"on": "Fernzugriff ist eingerichtet",
+		"now": {
+			"relay": "gerade über das Relay verbunden",
+			"home": "zuhause direkt verbunden; unterwegs über das Relay"
+		},
+		"setup": "Fernzugriff einrichten",
+		"setupAgain": "Fernzugriff neu einrichten",
+		"setupHint": "installiert das Relay-Modul in FHEM und koppelt es",
+		"setupAway": "geht nur zuhause, mit direkter Verbindung zu FHEM",
+		"setupText": "FhemNative installiert das Relay-Modul über FHEMs Update und koppelt es mit deinem Konto. Das dauert bis zu einer Minute.",
+		"step": {
+			"code": "Kopplungscode holen",
+			"install": "Modul in FHEM installieren",
+			"pair": "Modul koppeln",
+			"relay": "Verbindung zum Relay",
+			"test": "Test über das Relay"
+		},
+		"running": "Läuft …",
+		"close": "Schließen",
+		"retry": "Noch einmal",
+		"save": "In fhem.cfg speichern",
+		"saveText": "Fertig. Speichere FHEMs Konfiguration, damit das Modul einen Neustart übersteht.",
+		"saved": "Fertig und in fhem.cfg gespeichert.",
+		"add": "Dieses Gerät hinzufügen",
+		"addHint": "FHEM ist schon eingerichtet; der Schlüssel kommt von dort",
+		"added": "Fernzugriff ist auf diesem Gerät eingerichtet",
+		"forget": "Auf diesem Gerät entfernen",
+		"forgetHint": "FHEM und deine anderen Geräte behalten ihn",
+		"forgetText": "Dieses Gerät vergisst den Schlüssel und verbindet sich nur noch zuhause. Zum Wiederherstellen brauchst du eine Verbindung zu FHEM zuhause.",
+		"end": {
+			"plus": "Dein Plus-Abo ist nicht aktiv: unterwegs gibt es keine Verbindung.",
+			"offline": "FHEM ist gerade nicht mit dem Relay verbunden.",
+			"signIn": "Bitte melde dich in deinem Konto an.",
+			"login": "FHEMWEB verlangt eine Anmeldung: prüfe Benutzer und Passwort im Verbindungsprofil."
+		},
+		"error": {
+			"not-home": "Das geht nur mit direkter Verbindung zu FHEM.",
+			"no-answer": "FHEM antwortet nicht.",
+			"network": "Keine Verbindung zum Server. Bist du online?",
+			"not-signed-in": "Bitte melde dich in deinem Konto an.",
+			"no-plus": "Dafür brauchst du FhemNative Plus.",
+			"too-many-instances": "Du hast schon drei FHEM-Installationen mit Fernzugriff.",
+			"install-failed": "FHEMs Update hat das Modul nicht installiert. Prüfe in FHEM, ob es fhemnative.de erreicht.",
+			"no-key": "FHEM hat keinen Schlüssel geliefert.",
+			"no-module": "In diesem FHEM ist kein Fernzugriff eingerichtet.",
+			"relay-failed": "Das Modul hat sich nicht mit dem Relay verbunden.",
+			"timeout": "Der Test über das Relay hat zu lange gedauert.",
+			"other": "Das hat nicht geklappt: {message}"
+		}
+	},
 	"release": {
 		"title": "Neu in FhemNative {version}",
 		"ok": "Weiter"

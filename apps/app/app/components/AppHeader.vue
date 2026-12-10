@@ -7,7 +7,7 @@
 	const { t } = useI18n();
 	const demo = useDemoMode();
 	const { y: scrollY } = useWindowScroll();
-	const where = computed(() => (demo.value ? t('demo.title') : profile.value?.IP));
+	const where = computed(() => (demo.value ? t('demo.title') : profile.value?.relay ? t('remote.title') : profile.value?.IP));
 </script>
 
 <template>

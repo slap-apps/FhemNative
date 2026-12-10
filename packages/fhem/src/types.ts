@@ -10,6 +10,8 @@ export interface ConnectionProfile {
 	basicAuth: boolean;
 	USER: string;
 	PASSW: string;
+	/** runtime only, never stored: reach FHEMWEB through FhemNative's relay (the app adds this profile last) */
+	relay?: boolean;
 }
 
 export type ReadingValue = string | number | boolean | null | Record<string, unknown> | unknown[];
