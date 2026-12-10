@@ -8,7 +8,7 @@
 	},
 	"scripts": {
 		"test": "vitest run --passWithNoTests",
-		"build:fhem": "FHEM_BUNDLE=1 nuxi generate"
+		"build:fhem": "nuxi prepare && FHEM_BUNDLE=1 nuxi generate"
 	},
 	"dependencies": {
 		"@iconify-json/lucide": "catalog:icons",
