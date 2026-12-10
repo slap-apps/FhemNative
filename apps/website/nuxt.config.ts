@@ -52,6 +52,9 @@ export default defineNuxtConfig({
 		output: { publicDir: fileURLToPath(new URL('./dist', import.meta.url)) },
 		prerender: {
 			crawlLinks: true,
+			// docs/connection.html, not docs/connection/index.html: Cloudflare Pages answers a folder's index with a 308 to
+			// the address with a trailing slash
+			autoSubfolderIndex: false,
 			routes: ['/'],
 		},
 	},
