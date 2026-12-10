@@ -490,6 +490,9 @@ Decided (2026-12-08), reviewed in `design/preview.html` (plain HTML, open in a b
      claims, every refusal at the door, jsonlist2/set/500 kB through the Worker, push with VAPID and both
      encryptions, gone subscriptions, the check closing expired tokens and ended Plus for apps and module, FHEM
      offline, 150 s idle with the module's pings answered, nothing secret in the Worker's log).
+     Dev relay live (2026-12-10): `fhemnative-relay-dev` at `relay-dev.fhemnative.de` with both secrets and its VAPID
+     key; answers from outside checked (426, 400, 401 for a wrong secret, an unknown pairing code and an invalid
+     token, so it reaches dev's database and sign-in). A real module connection waits for a Plus user on dev.
    - Supabase: `relay_instances`, `push_subscriptions`, a pairing function; Stripe: the Plus product
      (`plan = plus`, lookup keys `plus_month` / `plus_year`) in sandbox and live. *Done, on dev (2026-12-10)*:
      migration `20261210100000_relay.sql` (`relay_instances`, `relay_pairings`, `push_subscriptions` with RLS;
@@ -506,7 +509,7 @@ Decided (2026-12-08), reviewed in `design/preview.html` (plain HTML, open in a b
      `plus` → relay, push, supporter, the badge shows Plus. On dev: a second abo is refused (409), the switch opens
      the portal's confirmation (also for a Supporter abo cancelled to its period end: confirming renews it as Plus;
      4,99 € a month, 2,93 € prorated that day in the test). Open: Plus in Stripe live, a code issued to a real
-     Plus user, the relay's Cloudflare setup (Worker, custom
+     Plus user, the prod relay's Cloudflare setup (Worker, custom
      domain, secrets) and its deploy in CI; prod gets the migration and function with the next release.
    - App: `useEntitlement`, the relay transport in `FhemClient`, "Fernzugriff" and "Benachrichtigungen" in settings
      (set up at home, add a device), web push in the service worker, Plus on `/account`.

@@ -14,7 +14,16 @@
 				"continuous": true
 			},
 			"deploy": {
-				"command": "wrangler deploy"
+				"executor": "nx:run-commands",
+				"options": {
+					"command": "wrangler deploy --env=''",
+					"cwd": "{projectRoot}"
+				},
+				"configurations": {
+					"production": {
+						"command": "wrangler deploy --env production"
+					}
+				}
 			}
 		}
 	},

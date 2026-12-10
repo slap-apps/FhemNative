@@ -1,17 +1,18 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	// The relay for FhemNative Plus (remote access and push), see src/index.ts. Without --env: dev (dev's Supabase);
-	// --env production: relay.fhemnative.de with prod's Supabase.
+	// The relay for FhemNative Plus (remote access and push), see src/index.ts. Without --env: dev, relay-dev.fhemnative.de
+	// with dev's Supabase; --env production: relay.fhemnative.de with prod's Supabase.
 	// Secrets (wrangler secret put [--env production]): SUPABASE_SECRET_KEY, VAPID_PRIVATE_KEY. Locally: .dev.vars.
 	"name": "fhemnative-relay-dev",
 	"main": "src/index.ts",
+	"routes": [{ "pattern": "relay-dev.fhemnative.de", "custom_domain": true }],
 	"compatibility_date": "2026-12-01",
 	"observability": { "enabled": true },
 	"durable_objects": { "bindings": [{ "name": "INSTANCE", "class_name": "Instance" }] },
 	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["Instance"] }],
 	"vars": {
 		"SUPABASE_URL": "https://ihysbgievdbggkxhelpe.supabase.co",
-		"VAPID_PUBLIC_KEY": "",
+		"VAPID_PUBLIC_KEY": "BG5lKTHFijv9FfH697cJ1aWLECI7X3sMGcSdCPdNMsnv1C4_Bfju2evH_-Xx1xgvGM_hF_Ly7k6DwB_OO6Uf2gM",
 		"VAPID_SUBJECT": "mailto:info@fhemnative.de"
 	},
 	"env": {
