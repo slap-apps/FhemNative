@@ -20,6 +20,14 @@
 		},
 		"edit": "Edit rooms"
 	},
+	"install": {
+		"title": "Install as an app",
+		"button": "Opens faster and without the browser bar.",
+		"ios": "Tap \"Share\", then \"Add to Home Screen\".",
+		"mac": "In Safari: File → Add to Dock.",
+		"action": "Install",
+		"close": "Close hint"
+	},
 	"rooms": {
 		"title": "Rooms",
 		"subtitle": "No rooms | One room | {n} rooms",

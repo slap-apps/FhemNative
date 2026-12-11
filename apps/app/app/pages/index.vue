@@ -52,6 +52,7 @@
 				<MenuToggle v-else v-model:open="roomsOpen" :label="t('rooms.open')"/>
 			</AppHeader>
 			<DemoBanner/>
+			<InstallHint class="mt-4"/>
 
 			<div v-if="!profiles.length && !fhemBundle && !demo" class="mt-6 flex flex-col items-start gap-4 rounded-[26px] bg-elevated p-6">
 				<p class="text-lg font-medium">{{ t('home.noProfile.title') }}</p>

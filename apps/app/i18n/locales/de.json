@@ -20,6 +20,14 @@
 		},
 		"edit": "Räume bearbeiten"
 	},
+	"install": {
+		"title": "Als App installieren",
+		"button": "Öffnet schneller und ohne Browserleiste.",
+		"ios": "Tippe auf „Teilen“ und dann auf „Zum Home-Bildschirm“.",
+		"mac": "In Safari: Ablage → Zum Dock hinzufügen.",
+		"action": "Installieren",
+		"close": "Hinweis schließen"
+	},
 	"rooms": {
 		"title": "Räume",
 		"subtitle": "Keine Räume | Ein Raum | {n} Räume",
