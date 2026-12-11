@@ -350,13 +350,21 @@ describe('shared config', () => {
 		}
 	});
 
-	it('writes it with set, semicolons escaped', () => {
+	it('writes it as base64 through Perl, past FHEM\'s set magic', () => {
 		const { client, last } = setup([home]);
 		client.connect();
 		last().open();
-		const withCss = { ...config, rooms: [{ ...config.rooms[0]!, color: 'a;b' }] };
-		expect(writeSharedConfig(client, { enabled: true, device: 'FN', reading: 'config' }, withCss)).toBe(true);
-		expect(last().sent[0]).toBe(`set FN config ${JSON.stringify(withCss).replaceAll(';', ';;')}`);
-		expect(writeSharedConfig(client, { enabled: false, device: 'FN', reading: 'config' }, withCss)).toBe(false);
+		// what set magic would have changed: [device:reading], {(perl)}, double spaces; and a semicolon, umlauts
+		const tricky = { ...config, rooms: [{ ...config.rooms[0]!, name: 'Küche  [lamp:state] {(1)}', color: 'a;b' }] };
+		expect(writeSharedConfig(client, { enabled: true, device: 'FN', reading: 'config' }, tricky)).toBe(true);
+		const sent = last().sent[0]!;
+		const encoded = sent.match(/decode_base64\('([A-Za-z0-9+/=]+)'\)/)![1]!;
+		expect(new TextDecoder().decode(Uint8Array.from(atob(encoded), (c) => c.charCodeAt(0)))).toBe(JSON.stringify(tricky));
+		expect(sent).toContain(`$defs{'FN'}`);
+		expect(sent).toContain(`readingsSingleUpdate($hash, 'config', decode_base64(`);
+		// FHEM splits command chains at single semicolons: the Perl's are doubled, the value holds none
+		expect(sent.replaceAll(';;', '')).not.toContain(';');
+		expect(writeSharedConfig(client, { enabled: false, device: 'FN', reading: 'config' }, tricky)).toBe(false);
+		expect(writeSharedConfig(client, { enabled: true, device: "FN'; system('x')", reading: 'config' }, tricky)).toBe(false);
 	});
 });
