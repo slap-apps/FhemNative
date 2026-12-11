@@ -27,7 +27,8 @@
 					</div>
 					<UButton v-if="!belowHeader" icon="i-lucide-x" color="neutral" variant="soft" :aria-label="closeLabel" @click="open = false"/>
 				</div>
-				<div class="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-4 pb-4">
+				<!-- *:shrink-0: blocks with overflow-hidden (the room list) would otherwise shrink to fit instead of scrolling -->
+				<div class="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-4 pb-4 *:shrink-0">
 					<slot/>
 				</div>
 				<div v-if="$slots.actions" class="flex flex-none items-center justify-end gap-2 border-t border-default px-4 py-3 whitespace-nowrap">
