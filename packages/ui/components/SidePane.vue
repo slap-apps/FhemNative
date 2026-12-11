@@ -20,15 +20,21 @@
 		}">
 		<template #content>
 			<component :is="as" class="flex h-full min-h-0 flex-col" @submit.prevent="emit('submit')">
-				<div class="flex flex-none items-start gap-3 px-6 pt-6 pb-3">
+				<div v-if="!belowHeader" class="flex flex-none items-start gap-3 px-6 pt-6 pb-3">
 					<div class="min-w-0 flex-1">
 						<h2 class="text-[22px] font-medium tracking-tight wrap-break-word">{{ title }}</h2>
 						<p v-if="subtitle" class="mt-0.5 text-[13px] text-muted">{{ subtitle }}</p>
 					</div>
-					<UButton v-if="!belowHeader" icon="i-lucide-x" color="neutral" variant="soft" :aria-label="closeLabel" @click="open = false"/>
+					<UButton icon="i-lucide-x" color="neutral" variant="soft" :aria-label="closeLabel" @click="open = false"/>
 				</div>
-				<!-- *:shrink-0: blocks with overflow-hidden (the room list) would otherwise shrink to fit instead of scrolling -->
-				<div class="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-4 pb-4 *:shrink-0">
+				<!-- *:shrink-0: blocks with overflow-hidden (the room list) would otherwise shrink to fit instead of scrolling.
+				     The side menu (belowHeader) scrolls as a whole, title included, clipped with the boxes' rounding (margin, not
+				     padding, so the clip lines up with them) instead of a sharp edge -->
+				<div class="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto *:shrink-0" :class="belowHeader ? 'mx-4 my-4 rounded-[22px]' : 'px-4 pb-4'">
+					<div v-if="belowHeader" class="px-2 pt-2">
+						<h2 class="text-[22px] font-medium tracking-tight wrap-break-word">{{ title }}</h2>
+						<p v-if="subtitle" class="mt-0.5 text-[13px] text-muted">{{ subtitle }}</p>
+					</div>
 					<slot/>
 				</div>
 				<div v-if="$slots.actions" class="flex flex-none items-center justify-end gap-2 border-t border-default px-4 py-3 whitespace-nowrap">
